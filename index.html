@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Build Your First LLM - A Hands-On Guide to Language Models</title>
-    <meta name="description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, and Greek.">
+    <meta name="description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, Greek, Spanish, Brazilian Portuguese, and French.">
     <meta name="theme-color" content="#0a1628">
     <link rel="canonical" href="https://llm.degismez.com/">
 
     <!-- Open Graph -->
     <meta property="og:title" content="Build Your First LLM">
-    <meta property="og:description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, and Greek.">
+    <meta property="og:description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, Greek, Spanish, Brazilian Portuguese, and French.">
     <meta property="og:image" content="https://llm.degismez.com/assets/covers/en-cover.jpg">
     <meta property="og:image:width" content="800">
     <meta property="og:image:height" content="1101">
@@ -21,7 +21,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Build Your First LLM">
-    <meta name="twitter:description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, and Greek.">
+    <meta name="twitter:description" content="Build and train a small Transformer from scratch. Available in English, Turkish, German, Russian, Greek, Spanish, Brazilian Portuguese, and French.">
     <meta name="twitter:image" content="https://llm.degismez.com/assets/covers/en-cover.jpg">
     <meta name="twitter:creator" content="@hasandz">
 
@@ -77,6 +77,19 @@
             position: relative;
             overflow: visible;
         }
+        .translation-card > div {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            overflow-wrap: anywhere;
+        }
+        .translation-card > div > div {
+            margin-top: auto;
+        }
+        a:focus-visible {
+            outline: 3px solid #97D6FF;
+            outline-offset: 4px;
+        }
         /* Scroll indicator bounce animation */
         @keyframes bounce {
             0%, 20%, 50%, 80%, 100% {
@@ -95,6 +108,10 @@
         .scroll-indicator:hover {
             animation-play-state: paused;
         }
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-indicator { animation: none; }
+            html.scroll-smooth { scroll-behavior: auto; }
+        }
         /* Social icons */
         .social-icon span {
             background-color: #6b7280;
@@ -108,13 +125,13 @@
 <body class="bg-book-dark text-gray-100 antialiased">
 
     <!-- HERO SECTION -->
-    <section class="hero-gradient min-h-screen flex items-center py-16 px-4 relative">
+    <section class="hero-gradient min-h-screen flex items-center pt-16 pb-28 px-4 relative">
         <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
 
             <!-- Book Cover -->
             <div class="flex justify-center">
                 <img src="assets/covers/en-cover.jpg"
-                     alt="Build Your First LLM Book Cover"
+                     alt="Build Your First LLM Book Cover" width="800" height="1101"
                      class="w-72 md:w-80 lg:w-96 rounded-lg shadow-2xl cover-hover">
             </div>
 
@@ -132,8 +149,8 @@
                 </p>
 
                 <!-- Purchase Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="https://leanpub.com/FirstLLM/" class="btn-glow bg-book-orange hover:bg-book-orange-light text-book-dark
+                <div class="flex flex-col sm:flex-row flex-wrap gap-4 justify-center md:justify-start">
+                    <a href="https://leanpub.com/FirstLLM" aria-label="Leanpub — English PDF and EPUB" class="btn-glow bg-book-orange hover:bg-book-orange-light text-book-dark
                                        font-bold py-3 px-6 rounded-lg transition-all duration-300 text-center
                                        inline-flex items-center justify-center gap-2">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -141,7 +158,7 @@
                         </svg>
                         Leanpub
                     </a>
-                    <a href="https://www.amazon.de/dp/B0DJRHXZPF" class="btn-glow bg-transparent border-2 border-book-teal text-book-teal
+                    <a href="https://www.amazon.de/dp/B0HW825SGR" class="btn-glow bg-transparent border-2 border-book-teal text-book-teal
                                        hover:bg-book-teal hover:text-book-dark
                                        font-bold py-3 px-6 rounded-lg transition-all duration-300 text-center
                                        inline-flex items-center justify-center gap-2">
@@ -150,7 +167,7 @@
                         </svg>
                         Kindle
                     </a>
-                    <a href="https://www.amazon.de/dp/B0GD7S5P2T" class="btn-glow bg-transparent border-2 border-amber-500 text-amber-400
+                    <a href="https://www.amazon.de/dp/B0HW7W59NT" class="btn-glow bg-transparent border-2 border-amber-500 text-amber-400
                                        hover:bg-amber-500 hover:text-book-dark
                                        font-bold py-3 px-6 rounded-lg transition-all duration-300 text-center
                                        inline-flex items-center justify-center gap-2">
@@ -164,10 +181,10 @@
         </div>
 
         <!-- Scroll Indicator -->
-        <a href="#translations" class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2
+        <a href="#translations" class="scroll-indicator absolute bottom-6 inset-x-0 mx-auto w-fit
                                         flex flex-col items-center gap-2 text-book-teal opacity-80
                                         hover:opacity-100 transition-opacity cursor-pointer">
-            <span class="text-sm font-medium tracking-wide">Translations Available</span>
+            <span class="text-sm font-medium tracking-wide">Browse all eight editions</span>
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
             </svg>
@@ -223,10 +240,11 @@
     <section id="translations" class="bg-book-dark py-20 px-4">
         <div class="max-w-6xl mx-auto">
             <h2 class="text-3xl font-bold text-center text-white mb-4">
-                Available in Multiple Languages
+                Available in Eight Languages
             </h2>
             <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-                Read the original English edition or choose the Turkish, German, Russian, or Greek translation.
+                Read in English, Turkish, German, Russian, Greek, Spanish, Brazilian Portuguese, or French.
+                All eight editions include PDF and EPUB on Leanpub. The English edition is also available on Kindle and in paperback.
             </p>
 
             <!-- 2-Column Grid -->
@@ -237,6 +255,7 @@
                             flex flex-col items-center text-center">
                     <img src="assets/covers/en-cover.jpg"
                          alt="English Original Cover"
+                         width="800" height="1101" loading="lazy"
                          class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
                     <div class="flex-1">
                         <h3 class="text-xl font-bold text-white mb-1">
@@ -244,13 +263,13 @@
                         </h3>
                         <p class="text-book-teal text-sm mb-2">🇬🇧 English (Original)</p>
                         <p class="text-gray-500 text-sm mb-3">
-                            By: <span class="text-gray-300">Hasan Degismez</span>
+                            By <span class="text-gray-300">Hasan Degismez</span>
                         </p>
                         <p class="text-gray-400 text-sm mb-4">
                             Build a small Transformer from scratch, train it on Shakespeare, and test a local API.
                         </p>
                         <div class="flex flex-wrap gap-2 justify-center">
-                            <a href="https://leanpub.com/FirstLLM/" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                            <a href="https://leanpub.com/FirstLLM" aria-label="Leanpub — English PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
                                               rounded font-semibold hover:bg-book-orange-light transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,7 +277,7 @@
                                 </svg>
                                 Leanpub
                             </a>
-                            <a href="https://www.amazon.de/dp/B0DJRHXZPF" class="text-sm border border-book-teal text-book-teal px-3 py-2
+                            <a href="https://www.amazon.de/dp/B0HW825SGR" class="text-sm border border-book-teal text-book-teal px-3 py-2
                                               rounded hover:bg-book-teal hover:text-book-dark transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -266,7 +285,7 @@
                                 </svg>
                                 Kindle
                             </a>
-                            <a href="https://www.amazon.de/dp/B0G8HVB249" class="text-sm border border-amber-500 text-amber-400 px-3 py-2
+                            <a href="https://www.amazon.de/dp/B0HW7W59NT" class="text-sm border border-amber-500 text-amber-400 px-3 py-2
                                               rounded hover:bg-amber-500 hover:text-book-dark transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -283,6 +302,7 @@
                             flex flex-col items-center text-center">
                     <img src="assets/covers/de-cover.jpg"
                          alt="German Edition Cover"
+                         width="800" height="1101" loading="lazy"
                          class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
                     <div class="flex-1">
                         <h3 lang="de" class="text-xl font-bold text-white mb-1">
@@ -293,7 +313,7 @@
                             Baue einen kleinen Transformer, trainiere ihn mit Shakespeare-Texten und teste eine lokale API.
                         </p>
                         <div class="flex flex-wrap gap-2 justify-center">
-                            <a href="https://leanpub.com/FirstLLM-German" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                            <a href="https://leanpub.com/FirstLLM-German" aria-label="Leanpub — German PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
                                               rounded font-semibold hover:bg-book-orange-light transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -301,22 +321,7 @@
                                 </svg>
                                 Leanpub
                             </a>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                                </svg>
-                                Kindle
-                            </span>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-                                </svg>
-                                Paperback
-                            </span>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
                         </div>
                     </div>
                 </div>
@@ -326,6 +331,7 @@
                             flex flex-col items-center text-center">
                     <img src="assets/covers/ru-cover.jpg"
                          alt="Russian Edition Cover"
+                         width="800" height="1101" loading="lazy"
                          class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
                     <div class="flex-1">
                         <h3 lang="ru" class="text-xl font-bold text-white mb-1">
@@ -336,7 +342,7 @@
                             Соберите небольшой Трансформер, обучите его на текстах Шекспира и протестируйте локальный API.
                         </p>
                         <div class="flex flex-wrap gap-2 justify-center">
-                            <a href="https://leanpub.com/FirstLLM-Russian" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                            <a href="https://leanpub.com/FirstLLM-Russian" aria-label="Leanpub — Russian PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
                                               rounded font-semibold hover:bg-book-orange-light transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -344,22 +350,7 @@
                                 </svg>
                                 Leanpub
                             </a>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                                </svg>
-                                Kindle
-                            </span>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-                                </svg>
-                                Paperback
-                            </span>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
                         </div>
                     </div>
                 </div>
@@ -369,6 +360,7 @@
                             flex flex-col items-center text-center">
                     <img src="assets/covers/tr-cover.jpg"
                          alt="Turkish Edition Cover"
+                         width="800" height="1101" loading="lazy"
                          class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
                     <div class="flex-1">
                         <h3 lang="tr" class="text-xl font-bold text-white mb-1">
@@ -379,7 +371,7 @@
                             Küçük bir Transformer kur, Shakespeare metinleriyle eğit ve yerel bir API’yi test et.
                         </p>
                         <div class="flex flex-wrap gap-2 justify-center">
-                            <a href="https://leanpub.com/FirstLLM-Turkish" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                            <a href="https://leanpub.com/FirstLLM-Turkish" aria-label="Leanpub — Turkish PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
                                               rounded font-semibold hover:bg-book-orange-light transition
                                               inline-flex items-center gap-1.5">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -387,22 +379,7 @@
                                 </svg>
                                 Leanpub
                             </a>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                                </svg>
-                                Kindle
-                            </span>
-                            <span class="text-sm border border-gray-600 text-gray-600 px-3 py-2
-                                              rounded cursor-not-allowed
-                                              inline-flex items-center gap-1.5 opacity-50">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
-                                </svg>
-                                Paperback
-                            </span>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
                         </div>
                     </div>
                 </div>
@@ -423,7 +400,94 @@
                             Φτιάξε έναν μικρό Transformer, εκπαίδευσέ τον σε κείμενα του Σαίξπηρ και δοκίμασε ένα τοπικό API.
                         </p>
                         <div class="flex flex-wrap gap-2 justify-center">
-                            <a href="https://leanpub.com/FirstLLM-Greek" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                            <a href="https://leanpub.com/FirstLLM-Greek" aria-label="Leanpub — Greek PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                                              rounded font-semibold hover:bg-book-orange-light transition
+                                              inline-flex items-center gap-1.5">
+                                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                                Leanpub
+                            </a>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spanish Edition -->
+                <div class="translation-card bg-book-darker p-6 pt-8 rounded-xl border border-gray-800
+                            flex flex-col items-center text-center">
+                    <img src="assets/covers/es-cover.jpg"
+                         alt="Spanish Edition Cover"
+                         width="800" height="1101" loading="lazy"
+                         class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
+                    <div class="flex-1">
+                        <h3 lang="es" class="text-xl font-bold text-white mb-1">
+                            Construye tu primer LLM
+                        </h3>
+                        <p class="text-book-teal text-sm mb-2">🇪🇸 Spanish Edition</p>
+                        <p lang="es" class="text-gray-400 text-sm mb-4">
+                            Construye y entrena un transformer pequeño con Python y PyTorch.
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <a href="https://leanpub.com/FirstLLM-Spanish" aria-label="Leanpub — Spanish PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                                              rounded font-semibold hover:bg-book-orange-light transition
+                                              inline-flex items-center gap-1.5">
+                                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                                Leanpub
+                            </a>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Brazilian Portuguese Edition -->
+                <div class="translation-card bg-book-darker p-6 pt-8 rounded-xl border border-gray-800
+                            flex flex-col items-center text-center">
+                    <img src="assets/covers/pt-br-cover.jpg"
+                         alt="Brazilian Portuguese Edition Cover"
+                         width="800" height="1101" loading="lazy"
+                         class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
+                    <div class="flex-1">
+                        <h3 lang="pt-BR" class="text-xl font-bold text-white mb-1">
+                            Construa seu primeiro modelo de linguagem de grande porte
+                        </h3>
+                        <p class="text-book-teal text-sm mb-2">🇧🇷 Brazilian Portuguese Edition</p>
+                        <p lang="pt-BR" class="text-gray-400 text-sm mb-4">
+                            Construa e treine um pequeno Transformer com Python e PyTorch.
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <a href="https://leanpub.com/FirstLLM-Brazilian-Portuguese" aria-label="Leanpub — Brazilian Portuguese PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
+                                              rounded font-semibold hover:bg-book-orange-light transition
+                                              inline-flex items-center gap-1.5">
+                                <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                                Leanpub
+                            </a>
+                            <span class="text-sm text-gray-400 px-3 py-2">PDF and EPUB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- French Edition -->
+                <div class="translation-card bg-book-darker p-6 pt-8 rounded-xl border border-gray-800
+                            flex flex-col items-center text-center">
+                    <img src="assets/covers/fr-cover.jpg"
+                         alt="French Edition Cover"
+                         width="800" height="1101" loading="lazy"
+                         class="translation-cover w-48 h-auto rounded-lg flex-shrink-0 -mt-14 mb-5">
+                    <div class="flex-1">
+                        <h3 lang="fr" class="text-xl font-bold text-white mb-1">
+                            Construisez votre premier grand modèle de langage
+                        </h3>
+                        <p class="text-book-teal text-sm mb-2">🇫🇷 French Edition</p>
+                        <p lang="fr" class="text-gray-400 text-sm mb-4">
+                            Construisez et entraînez un petit Transformer avec Python et PyTorch.
+                        </p>
+                        <div class="flex flex-wrap gap-2 justify-center">
+                            <a href="https://leanpub.com/FirstLLM-French" aria-label="Leanpub — French PDF and EPUB" class="text-sm bg-book-orange text-book-dark px-3 py-2
                                               rounded font-semibold hover:bg-book-orange-light transition
                                               inline-flex items-center gap-1.5">
                                 <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -460,7 +524,7 @@
     <!-- FOOTER -->
     <footer class="bg-book-dark border-t border-gray-800 py-8 px-4">
         <div class="max-w-4xl mx-auto text-center text-gray-500 text-sm">
-            <p>&copy; 2025 Hasan Degismez. All rights reserved.</p>
+            <p>&copy; 2025–2026 Hasan Degismez. All rights reserved.</p>
             <div class="mt-4 flex justify-center gap-4">
                 <a href="https://www.linkedin.com/in/hasandz/" class="social-icon" aria-label="LinkedIn">
                     <span class="w-6 h-6 block" style="-webkit-mask: url('assets/icons/linkedin.svg') no-repeat center; mask: url('assets/icons/linkedin.svg') no-repeat center; -webkit-mask-size: contain; mask-size: contain;"></span>
