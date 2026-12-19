@@ -1,0 +1,127 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was die Embedding-Schicht mit einer Token-ID macht · FirstLLM</title>
+  <meta name="description" content="Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.">
+  <link rel="canonical" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/embedding-tablosu/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/tablica-embeddingov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tabela-de-embeddings/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/embedding-tabelle/">
+  <meta property="og:title" content="Was die Embedding-Schicht mit einer Token-ID macht">
+  <meta property="og:description" content="Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Was die Embedding-Schicht mit einer Token-ID macht">
+  <meta name="twitter:description" content="Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Pr\u00fcfe mit PyTorch, ob du f\u00fcr dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.", "headline": "Was die Embedding-Schicht mit einer Token-ID macht", "image": "https://llm.degismez.com/assets/blog/ch09.png", "inLanguage": "de", "name": "Was die Embedding-Schicht mit einer Token-ID macht", "url": "https://llm.degismez.com/de/embedding-tabelle/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/embedding-lookup/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/embedding-tablosu/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/embedding-tabelle/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/tablica-embeddingov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/pinakas-embeddings/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tabla-de-embeddings/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/table-de-plongements/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tabela-de-embeddings/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 09</div>
+    <h1>Was die Embedding-Schicht mit einer Token-ID macht</h1><p>Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch09.png" alt="Zwei Zeilen der Embedding-Tabelle sind markiert. Eine davon wird zweimal ausgewählt.">
+  </div>
+  <div class="copy">
+    <p>Du lässt dieselbe Python-Zelle zweimal laufen und bekommst für die Token-ID 3 jedes Mal einen anderen Vektor. Ist beim Nachschlagen etwas schiefgegangen? Es kommt darauf an, ob du zweimal in derselben Tabelle nachgesehen oder jedes Mal eine neue angelegt hast.</p>
+<h2>Welche Zahl bestimmt welche Achse?</h2>
+<p>Die Abbildung zur Einbettungsschicht in Kapitel 9 zeigt, wie eine einzige Token-ID eine ganze Zeile auswählt. Für den Versuch verkleinern wir die Tabelle auf zehn Zeilen mit je vier Spalten. Das reicht für die IDs von null bis neun. Zu jeder dieser IDs gehören vier Zahlen, die gemeinsam das Token darstellen.</p>
+<p>Gib der Schicht nun drei IDs auf einmal. Die erste und die letzte sind gleich. Versuch vor dem Ausführen zu sagen, wie viele Zeilen die Ausgabe haben wird. Reicht eine Zeile pro unterschiedlicher ID oder brauchst du eine pro Stelle in der Eingabe?</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+table = torch.nn.Embedding(10, 4)
+ids = torch.tensor([3, 5, 3])
+vectors = table(ids)
+print(&quot;Form:&quot;, tuple(vectors.shape))
+print(&quot;Wie beim direkten Zugriff:&quot;, torch.equal(vectors, table.weight[ids]))
+print(&quot;Erste und dritte Zeile gleich:&quot;, torch.equal(vectors[0], vectors[2]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">Form: (3, 4)
+Wie beim direkten Zugriff: True
+Erste und dritte Zeile gleich: True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch09.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Prüfe die Zuordnung statt der Zufallszahlen</h2>
+<p>Die Ausgabe hat tatsächlich drei Zeilen. Du kannst dir den Vorgang so vorstellen, als würdest du mit dem Finger eine Liste abfahren und bei jeder Nummer die entsprechende Tabellenzeile abschreiben. Auch beim zweiten Auftreten der Drei schreibst du alle vier Werte auf. Der Vergleich mit dem direkten Zugriff auf <code>weight</code> prüft dabei auch die Reihenfolge.</p>
+<p>Wenn du die ganze Zelle erneut ausführst, legt PyTorch eine neue Tabelle mit zufälligen Anfangswerten an. Trotzdem bleiben alle drei Ausgabezeilen des Programms gleich. Du hast eine Eigenschaft des Nachschlagens geprüft. Ob die Vektoren schon eine nützliche Bedeutung tragen, geht daraus ebenso wenig hervor wie die spätere Darstellung eines Tokens im Satz. Bislang fehlen sowohl Positionsinformationen als auch der Kontext der Nachbarwörter.</p>
+<p>Hänge in der Eingabe eine weitere <code>5</code> an. Du solltest jetzt die Form <code>(4, 4)</code> sehen. Zusätzlich zur ersten und dritten Zeile stimmen nun auch die zweite und die vierte überein. Prüfe das mit <code>torch.equal(vectors[1], vectors[3])</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/zeichen-tokenizer/">← Vorheriger Artikel: Warum das H in «Hello» die Nummer 3 trägt</a>
+      <a rel="next" href="/de/kausale-aufmerksamkeit/">Nächster Artikel: Warum eine Null die Zukunft nicht ausblendet →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

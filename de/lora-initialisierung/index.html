@@ -1,0 +1,137 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warum LoRA am Anfang genau null addiert · FirstLLM</title>
+  <meta name="description" content="Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.">
+  <link rel="canonical" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/lora-initialisierung/">
+  <meta property="og:title" content="Warum LoRA am Anfang genau null addiert">
+  <meta property="og:description" content="Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Warum LoRA am Anfang genau null addiert">
+  <meta name="twitter:description" content="Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Baue einen LoRA-Adapter mit 14 trainierbaren Werten und pr\u00fcfe, warum seine zuf\u00e4llige Initialisierung die Ausgabe der Basisschicht unver\u00e4ndert l\u00e4sst.", "headline": "Warum LoRA am Anfang genau null addiert", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "de", "name": "Warum LoRA am Anfang genau null addiert", "url": "https://llm.degismez.com/de/lora-initialisierung/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 13</div>
+    <h1>Warum LoRA am Anfang genau null addiert</h1><p>Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="Neben dem eingefrorenen Hauptpfad verläuft ein schmaler zweiter Pfad für die LoRA-Korrektur.">
+  </div>
+  <div class="copy">
+    <p>Du baust einen Adapter in dein Modell ein und vergleichst die Ausgaben vor und nach dem Einbau. Sie stimmen bis auf die letzte Stelle überein. Hast du vergessen, den Adapter anzuschliessen?</p>
+<h2>Zwei Wege für dieselbe Eingabe</h2>
+<p>In Kapitel 13 baust du die Klasse <code>LoRALinear</code> schrittweise auf. Hier nehmen wir den ersten Vorwärtsdurchlauf auseinander. Auf dem direkten Weg verarbeitet eine lineare Schicht vier Eingabewerte und liefert drei Ausgabewerte. Ihre Gewichte frieren wir ein. Für die Rechnung lassen wir den Bias weg.</p>
+<p>Auf dem zweiten Weg verdichtet die Matrix A die vier Werte zunächst auf zwei. Diese Zwischenbreite nennt man bei LoRA den Rang des Adapters. Die Matrix B bringt das Ergebnis wieder auf drei Werte, damit du es zur ursprünglichen Ausgabe addieren kannst. Den Beitrag dieses Wegs skalierst du mit dem Verhältnis von Alpha zum Rang.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rank, alpha = 2, 4
+A = nn.Parameter(torch.empty(4, rank))
+B = nn.Parameter(torch.zeros(rank, 3))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+x = torch.tensor([[1., 2., 3., 4.]])
+original = base(x)
+delta = (x @ A @ B) * (alpha / rank)
+result = original + delta
+trainable = sum(p.numel() for p in (base.weight, A, B) if p.requires_grad)
+print(&quot;Ausgabe unverändert:&quot;, torch.equal(result, original))
+print(&quot;Trainierbare Werte:&quot;, trainable)
+assert torch.count_nonzero(delta) == 0 and trainable == 14
+</code></pre>
+<pre tabindex="0"><code class="language-text">Ausgabe unverändert: True
+Trainierbare Werte: 14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch13.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Wo die Zufallswerte verschwinden</h2>
+<p>Für die Kaiming-Initialisierung übergeben wir die transponierte Ansicht von A. PyTorch liest die Eingabebreite an der zweiten Achse ab. Dort soll die Vier stehen, nicht die Zwei. Die Zufallswerte landen über diese Ansicht direkt in A.</p>
+<p>Unabhängig davon, welche beiden Zahlen nach der ersten Multiplikation herauskommen, trifft jede auf lauter Nullen in B. Deshalb ist die Korrektur anfangs null. Auch der Skalierungsfaktor zwei ändert daran nichts. Das Einfrieren der Basisschicht allein hätte diesen Effekt nicht: Es bestimmt, welche Gewichte beim Training unverändert bleiben sollen.</p>
+<p>Spart dieser Aufbau schon Parameter beim Training? A enthält acht Werte, B sechs. Zusammen sind das sogar zwei mehr als die zwölf Gewichte der Basisschicht. Der Versuch zeigt das Startverhalten, keinen Effizienzgewinn.</p>
+<p>Setze den Rang auf eins und ändere in der Prüfung die erwartete Anzahl auf sieben. Jetzt entfallen vier Werte auf A und drei auf B. Die Ausgabe der Basisschicht bleibt auch mit Adapter dieselbe, obwohl sich der Skalierungsfaktor verdoppelt hat.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/naechstes-token/">← Vorheriger Artikel: Vier Tokens, drei Vorhersagen und eine nötige Kopie</a>
+      <a rel="next" href="/de/few-shot-prompts/">Nächster Artikel: Was drei Filmkritiken im Prompt vormachen →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

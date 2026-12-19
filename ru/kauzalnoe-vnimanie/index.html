@@ -1,0 +1,132 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как закрыть вниманию доступ к будущим токенам · FirstLLM</title>
+  <meta name="description" content="На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <meta property="og:title" content="Как закрыть вниманию доступ к будущим токенам">
+  <meta property="og:description" content="На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как закрыть вниманию доступ к будущим токенам">
+  <meta name="twitter:description" content="На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u041d\u0430 \u043c\u0430\u0442\u0440\u0438\u0446\u0435 \u0438\u0437 \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u0441\u0442\u0440\u043e\u043a \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u043c, \u043f\u043e\u0447\u0435\u043c\u0443 \u0434\u043b\u044f \u043c\u0430\u0441\u043a\u0438\u0440\u043e\u0432\u043a\u0438 \u0431\u0443\u0434\u0443\u0449\u0438\u0445 \u043f\u043e\u0437\u0438\u0446\u0438\u0439 \u043f\u0435\u0440\u0435\u0434 softmax \u043d\u0443\u0436\u0435\u043d \u043d\u0435 \u043d\u043e\u043b\u044c, \u0430 \u043c\u0438\u043d\u0443\u0441 \u0431\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u043e\u0441\u0442\u044c.", "headline": "\u041a\u0430\u043a \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u044e \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0431\u0443\u0434\u0443\u0449\u0438\u043c \u0442\u043e\u043a\u0435\u043d\u0430\u043c", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "ru", "name": "\u041a\u0430\u043a \u0437\u0430\u043a\u0440\u044b\u0442\u044c \u0432\u043d\u0438\u043c\u0430\u043d\u0438\u044e \u0434\u043e\u0441\u0442\u0443\u043f \u043a \u0431\u0443\u0434\u0443\u0449\u0438\u043c \u0442\u043e\u043a\u0435\u043d\u0430\u043c", "url": "https://llm.degismez.com/ru/kauzalnoe-vnimanie/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 10</div>
+    <h1>Как закрыть вниманию доступ к будущим токенам</h1><p>На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="В сетке четыре на четыре доступные позиции образуют ступеньки вдоль диагонали.">
+  </div>
+  <div class="copy">
+    <p>Вы обнулили все оценки внимания к будущим токенам. Почему же первая позиция по-прежнему получает сведения из конца фразы? Ошибка кроется в том, что оценка до применения функции <code>softmax</code> и вес после неё — разные числа.</p>
+<p>В главе 10 вы строите каузальную маску для трансформера. С её помощью модель обрабатывает сразу всю фразу, но на каждой позиции может опираться только на прочитанную часть, включая текущий токен. Проверим это правило на четырёх позициях с заведомо одинаковыми начальными оценками.</p>
+<h2>Как читать строку маски</h2>
+<p>Представьте квадратную таблицу. Выберите строку того токена, который сейчас рассматриваете. Столбцы слева направо соответствуют токенам, к которым он может обратиться, если маска разрешит. В третьей строке оставим открытыми первые три клетки. Четвёртая отвечает за будущее, и её нужно закрыть.</p>
+<p>Функция <code>tril</code> сохраняет нижнюю часть таблицы вместе с диагональю. У нас в этих клетках останется значение <code>True</code>. Знак <code>~</code> меняет логические значения на противоположные, так что под замену попадут как раз запрещённые клетки. Затем применим <code>softmax</code> по последней оси, отдельно для каждой строки.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+scores = torch.zeros(4, 4)
+allowed = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+masked = scores.masked_fill(~allowed, -torch.inf)
+weights = masked.softmax(dim=-1)
+expected = torch.tensor([1/3, 1/3, 1/3, 0.0])
+assert torch.allclose(weights[2], expected)
+print([round(x, 4) for x in weights[2].tolist()])
+print(torch.allclose(weights.sum(dim=-1), torch.ones(4)))
+print(torch.all(weights[~allowed] == 0).item())
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.3333, 0.3333, 0.3333, 0.0]
+True
+True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch10.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <h2>Куда делась четвёртая доля</h2>
+<p>При вычислении весов функция берёт экспоненту каждой оценки и делит её на сумму экспонент в строке. Экспонента нуля равна единице. Поэтому четыре нулевые оценки без маски дали бы каждой позиции по четверти. Минус бесконечность даёт в числителе ноль, и вся единица делится поровну между тремя открытыми клетками.</p>
+<p>Для печати мы округлили дроби, а сумму проверили до округления. Последняя проверка охватывает все клетки выше диагонали. Если сначала вычислить веса, а потом обнулить четвёртый, в третьей строке останется всего три четверти. Именно поэтому порядок операций важен.</p>
+<p>В обученной модели разрешённые веса обычно неодинаковы: маска лишь ограничивает выбор, а пропорции зависят от оценок.</p>
+<p>Замените в выводе <code>weights[2]</code> на <code>weights[0]</code>, не трогая проверок. В первой строке получится <code>[1.0, 0.0, 0.0, 0.0]</code>: первому токену доступен только он сам.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/ru/tablica-embeddingov/">← Предыдущая статья: Как слой эмбеддингов находит вектор токена</a>
+      <a rel="next" href="/ru/svyazyvanie-vesov/">Следующая статья: Как связать веса на входе и выходе модели →</a>
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

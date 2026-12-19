@@ -1,0 +1,185 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как работает языковая модель · FirstLLM</title>
+  <meta name="description" content="Разбирая короткие программы на Python, вы проследите путь от первых слов до прогноза следующего токена и научитесь проверять каждый шаг.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/ru/">
+  <meta property="og:title" content="Как работает языковая модель">
+  <meta property="og:description" content="Разбирая короткие программы на Python, вы проследите путь от первых слов до прогноза следующего токена и научитесь проверять каждый шаг.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как работает языковая модель">
+  <meta name="twitter:description" content="Разбирая короткие программы на Python, вы проследите путь от первых слов до прогноза следующего токена и научитесь проверять каждый шаг.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "\u0420\u0430\u0437\u0431\u0438\u0440\u0430\u044f \u043a\u043e\u0440\u043e\u0442\u043a\u0438\u0435 \u043f\u0440\u043e\u0433\u0440\u0430\u043c\u043c\u044b \u043d\u0430 Python, \u0432\u044b \u043f\u0440\u043e\u0441\u043b\u0435\u0434\u0438\u0442\u0435 \u043f\u0443\u0442\u044c \u043e\u0442 \u043f\u0435\u0440\u0432\u044b\u0445 \u0441\u043b\u043e\u0432 \u0434\u043e \u043f\u0440\u043e\u0433\u043d\u043e\u0437\u0430 \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0435\u0433\u043e \u0442\u043e\u043a\u0435\u043d\u0430 \u0438 \u043d\u0430\u0443\u0447\u0438\u0442\u0435\u0441\u044c \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0442\u044c \u043a\u0430\u0436\u0434\u044b\u0439 \u0448\u0430\u0433.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "ru", "name": "\u041a\u0430\u043a \u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u044f\u0437\u044b\u043a\u043e\u0432\u0430\u044f \u043c\u043e\u0434\u0435\u043b\u044c", "url": "https://llm.degismez.com/ru/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Как работает языковая модель</h1><p>Разбирая короткие программы на Python, вы проследите путь от первых слов до прогноза следующего токена и научитесь проверять каждый шаг.</p>
+    <a class="button" href="#articles">Все статьи ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    <p>Начните с бумаги и карандаша, соберите свой трансформер в PyTorch и обучите его на текстах Шекспира. Затем создайте приложение, которое ищет ответы в документах.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">С чего начать</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Глава 08 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/posimvolnyj-tokenizator/">Как превратить слово в числа и собрать его обратно</a></h3>
+    <p>Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 05 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/neznakomye-slova/">Почему у трёх разных слов один номер</a></h3>
+    <p>Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 07 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/dublikaty-dannyh/">Как посчитать дубликаты и не пропустить утечку</a></h3>
+    <p>На четырёх документах проверим, почему доля повторов в 25 % ничего не говорит о пересечении обучающей и тестовой выборок.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 09 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/tablica-embeddingov/">Как слой эмбеддингов находит вектор токена</a></h3>
+    <p>Подадим на вход три номера и сравним результат работы слоя PyTorch со строками, выбранными из таблицы весов вручную.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 10 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/kauzalnoe-vnimanie/">Как закрыть вниманию доступ к будущим токенам</a></h3>
+    <p>На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 11 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/svyazyvanie-vesov/">Как связать веса на входе и выходе модели</a></h3>
+    <p>Дадим двум слоям PyTorch одну общую матрицу и проверим, что число параметров уменьшилось вдвое, а оценок по словарю по-прежнему десять.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 12 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/sleduyushchij-token/">Как получить три задания из четырёх токенов</a></h3>
+    <p>Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 13 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/inicializaciya-lora/">Почему адаптер LoRA сначала ничего не меняет</a></h3>
+    <p>Добавим к замороженному слою две обучаемые матрицы и разберёмся, почему случайные числа в одной из них не влияют на первый результат.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 14 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/primery-v-prompte/">Сколько примеров видит модель в промпте</a></h3>
+    <p>Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Глава 15 · <time datetime="2026-12-19">19 декабря 2026</time></div>
+    <h3><a href="/ru/perekrytie-fragmentov/">Как сохранить смысл на стыке двух фрагментов</a></h3>
+    <p>Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

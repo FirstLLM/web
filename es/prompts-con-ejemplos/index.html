@@ -1,0 +1,150 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Una reseña sin etiqueta al final del prompt · FirstLLM</title>
+  <meta name="description" content="Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.">
+  <link rel="canonical" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <meta property="og:title" content="Una reseña sin etiqueta al final del prompt">
+  <meta property="og:description" content="Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Una reseña sin etiqueta al final del prompt">
+  <meta name="twitter:description" content="Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Prepara dos versiones de un prompt para clasificar rese\u00f1as de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.", "headline": "Una rese\u00f1a sin etiqueta al final del prompt", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "es", "name": "Una rese\u00f1a sin etiqueta al final del prompt", "url": "https://llm.degismez.com/es/prompts-con-ejemplos/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 14</div>
+    <h1>Una reseña sin etiqueta al final del prompt</h1><p>Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Tres bocadillos de diálogo completos y un cuarto que espera una respuesta.">
+  </div>
+  <div class="copy">
+    <p>«La música me encantó, pero el guion me aburrió». Si pides una valoración de esta película, quizá recibas un párrafo sobre sus virtudes y defectos. ¿Cómo dejar claro que quieres una sola etiqueta? Antes de probar un modelo, mira el texto exacto que tendría que completar.</p>
+<h2>Enseña el formato con reseñas resueltas</h2>
+<p>El capítulo 14 propone clasificar el sentimiento de reseñas de cine. Vamos a mantener fijos tanto el enunciado como la última reseña. En la primera versión del <em>prompt</em> resolvemos un único caso. En la segunda damos tres ejemplos, uno por etiqueta. Esta técnica de mostrar cómo se resuelven unos pocos casos se conoce como <em>few-shot</em>.</p>
+<p>Guarda cada ejemplo como una pareja de reseña y etiqueta. Deja la consulta fuera de esa lista: si la añadieras con su solución, estarías entregando la respuesta junto con la pregunta. Construye el último bloque por separado para que termine justo después de los dos puntos.</p>
+<pre tabindex="0"><code class="language-python">ejemplos = [
+    (&quot;Volvería a verla mañana.&quot;, &quot;positivo&quot;),
+    (&quot;Me aburrí desde el primer minuto.&quot;, &quot;negativo&quot;),
+    (&quot;Tiene tantos aciertos como fallos.&quot;, &quot;neutro&quot;),
+]
+consulta = &quot;La música me encantó, pero el guion me aburrió.&quot;
+
+def preparar(casos):
+    partes = [&quot;Completa con una etiqueta: positivo, negativo o neutro.&quot;]
+    for texto, etiqueta in casos:
+        partes.append(f&quot;Reseña: {texto}\nSentimiento: {etiqueta}&quot;)
+    partes.append(f&quot;Reseña: {consulta}\nSentimiento:&quot;)
+    return &quot;\n&quot;.join(partes)
+
+print(preparar(ejemplos[:1]))
+print()
+print(preparar(ejemplos))
+</code></pre>
+<pre tabindex="0"><code class="language-text">Completa con una etiqueta: positivo, negativo o neutro.
+Reseña: Volvería a verla mañana.
+Sentimiento: positivo
+Reseña: La música me encantó, pero el guion me aburrió.
+Sentimiento:
+
+Completa con una etiqueta: positivo, negativo o neutro.
+Reseña: Volvería a verla mañana.
+Sentimiento: positivo
+Reseña: Me aburrí desde el primer minuto.
+Sentimiento: negativo
+Reseña: Tiene tantos aciertos como fallos.
+Sentimiento: neutro
+Reseña: La música me encantó, pero el guion me aburrió.
+Sentimiento:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch14.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>¿Qué aporta el tercer ejemplo?</h2>
+<p>En la primera versión se nombran las tres etiquetas posibles, pero solo ves una en uso. La segunda muestra además cómo expresar el rechazo y qué hacer cuando se equilibran los elogios y las críticas. La tercera reseña resuelta es especialmente útil para explicar ese criterio: no hace falta que una película deje indiferente a quien la vio para que el balance sea neutro.</p>
+<p>Las dos líneas incompletas son intencionadas. Python solo ha ensamblado e impreso las cadenas. No hemos medido si un modelo sigue el formato ni si acierta más con tres ejemplos. Para comparar los aciertos necesitarías otras reseñas con valoraciones de referencia que no incluyeras entre los ejemplos resueltos.</p>
+<p>Sustituye <code>ejemplos[:1]</code> por <code>ejemplos[2:]</code> en la primera llamada. Seguirás mostrando un solo caso resuelto, pero ahora ilustrará el equilibrio entre elogio y crítica. Las dos versiones seguirán terminando con la misma consulta sin respuesta.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/inicializacion-lora/">← Artículo anterior: Por qué LoRA empieza sin cambiar la salida</a>
+      <a rel="next" href="/es/fragmentos-solapados/">Artículo siguiente: Cómo evitar que un corte separe dos palabras clave →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

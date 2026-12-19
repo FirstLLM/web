@@ -1,0 +1,135 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Décaler les cibles sans abîmer les entrées · FirstLLM</title>
+  <meta name="description" content="Préparez trois prédictions à partir de quatre jetons et vérifiez qu’une cible masquée ne modifie pas le texte de départ.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/prochain-token/">
+  <meta property="og:title" content="Décaler les cibles sans abîmer les entrées">
+  <meta property="og:description" content="Préparez trois prédictions à partir de quatre jetons et vérifiez qu’une cible masquée ne modifie pas le texte de départ.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Décaler les cibles sans abîmer les entrées">
+  <meta name="twitter:description" content="Préparez trois prédictions à partir de quatre jetons et vérifiez qu’une cible masquée ne modifie pas le texte de départ.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Pr\u00e9parez trois pr\u00e9dictions \u00e0 partir de quatre jetons et v\u00e9rifiez qu\u2019une cible masqu\u00e9e ne modifie pas le texte de d\u00e9part.", "headline": "D\u00e9caler les cibles sans ab\u00eemer les entr\u00e9es", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "fr", "name": "D\u00e9caler les cibles sans ab\u00eemer les entr\u00e9es", "url": "https://llm.degismez.com/fr/prochain-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 12</div>
+    <h1>Décaler les cibles sans abîmer les entrées</h1><p>Préparez trois prédictions à partir de quatre jetons et vérifiez qu’une cible masquée ne modifie pas le texte de départ.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="Deux rangées de jetons décalées d’une place alignent chaque entrée sur sa cible.">
+  </div>
+  <div class="copy">
+    <p>Vous remplacez une cible par la valeur spéciale <code>-100</code>. Un instant plus tard, cette valeur apparaît aussi au milieu des entrées du modèle. Pourtant, vous n’avez modifié qu’un seul tenseur. Pour retrouver l’origine de cette surprise, reprenez le décalage d’un jeton du chapitre 12 avec une séquence assez courte pour tenir sur un bout de papier.</p>
+<h2>Écrire les deux lignes à la main</h2>
+<p>Notez quatre identifiants dans l’ordre : 10, 20, 30 et 40. Sur une deuxième ligne, recopiez la suite en commençant par 20, juste sous le 10. Vous pouvez maintenant lire verticalement trois questions d’entraînement. Après 10, le modèle doit proposer 20. Après 10 puis 20, il doit proposer 30. La dernière réponse attendue est 40.</p>
+<p>En Python, gardez toutes les lignes du lot grâce au premier deux-points. Après la virgule, retirez la dernière colonne pour les entrées et la première pour les cibles. Avant de modifier une cible, faites une copie de cette seconde tranche avec <code>clone()</code>.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+entrees = ids[:, :-1]
+cibles = ids[:, 1:].clone()
+print(entrees.tolist())
+print(cibles.tolist())
+cibles[0, 0] = -100
+print(cibles.tolist())
+print(ids.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+assert entrees.tolist() == [[10, 20, 30]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[10, 20, 30]]
+[[20, 30, 40]]
+[[-100, 30, 40]]
+[[10, 20, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch12.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Une valeur, deux rôles</h2>
+<p>Le premier 20 à prédire sert aussi d’entrée pour la prédiction suivante. Une tranche ordinaire de ce tenseur PyTorch est une vue : elle donne accès aux mêmes données que l’original. Sans copie, effacer la cible reviendrait donc à écrire sur le 20 commun aux deux lignes.</p>
+<p>Ici, vous avez choisi arbitrairement d’ignorer la première réponse. Avec les réglages par défaut de la fonction d’entropie croisée de PyTorch, cette cible ne comptera pas dans la perte. Cela ne cache aucun mot au mécanisme d’attention. Pour un vrai lot de longueurs variables, le chapitre détermine les cibles à ignorer à partir du masque de remplissage décalé.</p>
+<h2>Déplacez la marque</h2>
+<p>Remplacez <code>cibles[0, 0]</code> par <code>cibles[0, 1]</code>. Cette fois, la troisième ligne affichera <code>[[20, -100, 40]]</code>. Vous écarterez la prédiction de 30, mais ce même 30 restera disponible en entrée pour prédire 40.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/partage-des-poids/">← Article précédent: Une seule matrice pour lire et prédire les jetons</a>
+      <a rel="next" href="/fr/initialisation-lora/">Article suivant: LoRA : ajouter quatorze paramètres sans changer la sortie →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

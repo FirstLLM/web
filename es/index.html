@@ -1,0 +1,185 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un LLM por dentro · FirstLLM</title>
+  <meta name="description" content="Descubre cómo un modelo pasa del texto a la predicción del siguiente token con diez ejemplos que puedes ejecutar y modificar en Python.">
+  <link rel="canonical" href="https://llm.degismez.com/es/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/es/">
+  <meta property="og:title" content="Un LLM por dentro">
+  <meta property="og:description" content="Descubre cómo un modelo pasa del texto a la predicción del siguiente token con diez ejemplos que puedes ejecutar y modificar en Python.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Un LLM por dentro">
+  <meta name="twitter:description" content="Descubre cómo un modelo pasa del texto a la predicción del siguiente token con diez ejemplos que puedes ejecutar y modificar en Python.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "Descubre c\u00f3mo un modelo pasa del texto a la predicci\u00f3n del siguiente token con diez ejemplos que puedes ejecutar y modificar en Python.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "es", "name": "Un LLM por dentro", "url": "https://llm.degismez.com/es/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Un LLM por dentro</h1><p>Descubre cómo un modelo pasa del texto a la predicción del siguiente token con diez ejemplos que puedes ejecutar y modificar en Python.</p>
+    <a class="button" href="#articles">Todos los artículos ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    <p>Empieza con papel y lápiz, construye un pequeño transformer en PyTorch y entrénalo con textos de Shakespeare. Después aprenderás a crear una aplicación con un modelo que sigue instrucciones.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">Artículo destacado</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Capítulo 08 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/tokenizador-por-caracteres/">De «Hello» a cinco números y de vuelta</a></h3>
+    <p>Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 05 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/palabras-desconocidas/">¿Por qué tres palabras distintas reciben el mismo ID?</a></h3>
+    <p>Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 07 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/datos-duplicados/">Dos filas iguales, ¿uno o dos duplicados?</a></h3>
+    <p>Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 09 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/tabla-de-embeddings/">¿Qué fila elige una capa de embeddings?</a></h3>
+    <p>Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 10 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/atencion-causal/">¿Por qué un cero no basta para ocultar el futuro?</a></h3>
+    <p>Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 11 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/pesos-compartidos/">Una sola matriz para leer y puntuar tokens</a></h3>
+    <p>Comparte los pesos de dos capas de PyTorch y comprueba por qué sigues obteniendo diez puntuaciones con la mitad de los parámetros.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 12 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/siguiente-token/">El siguiente token está una columna a la derecha</a></h3>
+    <p>Desplaza los objetivos una posición y descubre por qué al marcar una etiqueta podrías alterar también las entradas del modelo.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 13 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/inicializacion-lora/">Por qué LoRA empieza sin cambiar la salida</a></h3>
+    <p>Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 14 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/prompts-con-ejemplos/">Una reseña sin etiqueta al final del prompt</a></h3>
+    <p>Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Capítulo 15 · <time datetime="2026-12-19">19 de diciembre de 2026</time></div>
+    <h3><a href="/es/fragmentos-solapados/">Cómo evitar que un corte separe dos palabras clave</a></h3>
+    <p>Desliza una ventana de cuatro palabras y comprueba si una cifra y su unidad quedan juntas al solapar los fragmentos.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

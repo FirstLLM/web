@@ -1,0 +1,127 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Τι βρίσκει το μοντέλο στη γραμμή 3; · FirstLLM</title>
+  <meta name="description" content="Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.">
+  <link rel="canonical" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/embedding-tablosu/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/tablica-embeddingov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tabela-de-embeddings/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/pinakas-embeddings/">
+  <meta property="og:title" content="Τι βρίσκει το μοντέλο στη γραμμή 3;">
+  <meta property="og:description" content="Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Τι βρίσκει το μοντέλο στη γραμμή 3;">
+  <meta name="twitter:description" content="Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0394\u03ce\u03c3\u03b5 \u03c4\u03b1 \u03b1\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac 3, 5 \u03ba\u03b1\u03b9 3 \u03c3\u03b5 \u03ad\u03bd\u03b1 \u03b5\u03c0\u03af\u03c0\u03b5\u03b4\u03bf \u03b4\u03b9\u03b1\u03bd\u03c5\u03c3\u03bc\u03b1\u03c4\u03b9\u03ba\u03ce\u03bd \u03b1\u03bd\u03b1\u03c0\u03b1\u03c1\u03b1\u03c3\u03c4\u03ac\u03c3\u03b5\u03c9\u03bd \u03ba\u03b1\u03b9 \u03ad\u03bb\u03b5\u03b3\u03be\u03b5 \u03b3\u03b9\u03b1\u03c4\u03af \u03c4\u03bf \u03c0\u03c1\u03ce\u03c4\u03bf \u03b4\u03b9\u03ac\u03bd\u03c5\u03c3\u03bc\u03b1 \u03b5\u03bc\u03c6\u03b1\u03bd\u03af\u03b6\u03b5\u03c4\u03b1\u03b9 \u03be\u03b1\u03bd\u03ac \u03c3\u03c4\u03b7\u03bd \u03c4\u03c1\u03af\u03c4\u03b7 \u03b8\u03ad\u03c3\u03b7.", "headline": "\u03a4\u03b9 \u03b2\u03c1\u03af\u03c3\u03ba\u03b5\u03b9 \u03c4\u03bf \u03bc\u03bf\u03bd\u03c4\u03ad\u03bb\u03bf \u03c3\u03c4\u03b7 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae 3;", "image": "https://llm.degismez.com/assets/blog/ch09.png", "inLanguage": "el", "name": "\u03a4\u03b9 \u03b2\u03c1\u03af\u03c3\u03ba\u03b5\u03b9 \u03c4\u03bf \u03bc\u03bf\u03bd\u03c4\u03ad\u03bb\u03bf \u03c3\u03c4\u03b7 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae 3;", "url": "https://llm.degismez.com/el/pinakas-embeddings/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/embedding-lookup/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/embedding-tablosu/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/embedding-tabelle/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/tablica-embeddingov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/pinakas-embeddings/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/tabla-de-embeddings/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/table-de-plongements/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tabela-de-embeddings/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 09</div>
+    <h1>Τι βρίσκει το μοντέλο στη γραμμή 3;</h1><p>Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch09.png" alt="Δύο τονισμένες γραμμές σε πίνακα διανυσμάτων. Η ίδια γραμμή επιλέγεται δύο φορές.">
+  </div>
+  <div class="copy">
+    <p>Στη φράση «Το παιδί έκλεισε το βιβλίο» η ίδια λέξη εμφανίζεται δύο φορές, αν αγνοήσεις το αρχικό κεφαλαίο. Την πρώτη φορά συνοδεύει το «παιδί» και τη δεύτερη το «βιβλίο». Αν ο tokenizer δώσει το ίδιο αναγνωριστικό και στις δύο εμφανίσεις, θα πάρεις άραγε δύο διαφορετικά διανύσματα;</p>
+<p>Στο Κεφάλαιο 9 εξετάζεις το πρώτο στάδιο αυτής της διαδρομής, την αναζήτηση στον πίνακα διανυσματικών αναπαραστάσεων. Για να την παρακολουθήσεις, αρκεί να κρατήσεις τρεις θέσεις και να βάλεις το ίδιο αναγνωριστικό στην πρώτη και στην τελευταία. Οι αριθμοί εδώ είναι δική μας επιλογή, ανεξάρτητη από το λεξιλόγιο του GPT-2.</p>
+<h2>Άλλο η θέση κι άλλο η γραμμή</h2>
+<p>Με το <code>Embedding(10, 4)</code> φτιάχνεις έναν πίνακα με δέκα γραμμές, αριθμημένες από το μηδέν ως το εννέα. Κάθε γραμμή περιέχει τέσσερις αριθμούς. Το αναγνωριστικό 3 σε στέλνει στη γραμμή με δείκτη 3, δηλαδή στην τέταρτη γραμμή του πίνακα. Διάβασε τώρα τη λίστα από αριστερά προς τα δεξιά και πρόβλεψε πόσες γραμμές θα έχει η έξοδος.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+embedding = torch.nn.Embedding(10, 4)
+ids = torch.tensor([3, 5, 3])
+vectors = embedding(ids)
+print(tuple(vectors.shape))
+print(torch.equal(vectors, embedding.weight[ids]))
+print(torch.equal(vectors[0], vectors[2]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">(3, 4)
+True
+True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch09.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <p>Η έξοδος έχει μία γραμμή για κάθε θέση της εισόδου. Δεν συγχωνεύει τις δύο εμφανίσεις του 3. Η πρώτη σύγκριση δείχνει ότι παίρνεις ακριβώς το ίδιο αποτέλεσμα αν επιλέξεις τις γραμμές μόνος σου από τον πίνακα βαρών. Η δεύτερη συγκρίνει την πρώτη με την τρίτη γραμμή της εξόδου, στοιχείο προς στοιχείο.</p>
+<h2>Πότε μετράνε τα συμφραζόμενα;</h2>
+<p>Τα αρχικά βάρη είναι τυχαία. Αν εκτελέσεις ξανά το κελί, οι τιμές τους μπορεί να αλλάξουν, αλλά οι συγκρίσεις θα εξακολουθούν να ισχύουν. Ακόμη και με εκπαιδευμένα βάρη, η αναζήτηση από μόνη της δεν εξετάζει τις γειτονικές λέξεις. Στον Transformer η πληροφορία για τη θέση και ο μηχανισμός προσοχής επιτρέπουν στη συνέχεια να διαφοροποιηθούν οι αναπαραστάσεις.</p>
+<p>Δοκίμασε να προσθέσεις άλλο ένα 5 στο τέλος της λίστας. Θα πάρεις πίνακα με τέσσερις γραμμές και τέσσερις στήλες. Εκτός από την πρώτη και την τρίτη γραμμή, θα ταιριάζουν τώρα και η δεύτερη με την τέταρτη.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/tokenizer-charaktiron/">← Προηγούμενο άρθρο: Από το «Hello» σε πέντε αριθμούς και πάλι πίσω</a>
+      <a rel="next" href="/el/aitiaki-prosochi/">Επόμενο άρθρο: Πώς κρύβεις το επόμενο token από την προσοχή; →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

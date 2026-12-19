@@ -1,0 +1,123 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dos filas iguales, ¿uno o dos duplicados? · FirstLLM</title>
+  <meta name="description" content="Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.">
+  <link rel="canonical" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/tekrarlanan-veriler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/dublikaty-dannyh/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/donnees-en-double/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/datos-duplicados/">
+  <meta property="og:title" content="Dos filas iguales, ¿uno o dos duplicados?">
+  <meta property="og:description" content="Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dos filas iguales, ¿uno o dos duplicados?">
+  <meta name="twitter:description" content="Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Calcula por qu\u00e9 sobra una de cada cuatro filas y descubre c\u00f3mo una coincidencia entre entrenamiento y validaci\u00f3n puede pasar inadvertida.", "headline": "Dos filas iguales, \u00bfuno o dos duplicados?", "image": "https://llm.degismez.com/assets/blog/ch07.png", "inLanguage": "es", "name": "Dos filas iguales, \u00bfuno o dos duplicados?", "url": "https://llm.degismez.com/es/datos-duplicados/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/duplicate-data/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/tekrarlanan-veriler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/doppelte-daten/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/dublikaty-dannyh/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/diplotypa-dedomena/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/datos-duplicados/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/donnees-en-double/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/dados-duplicados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 07</div>
+    <h1>Dos filas iguales, ¿uno o dos duplicados?</h1><p>Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch07.png" alt="Cuatro documentos, dos de ellos con la misma figura para indicar una repetición.">
+  </div>
+  <div class="copy">
+    <p>En una muestra de cuatro textos hay dos copias de <code>alpha</code>. Tu compañero dice que la mitad de las filas están repetidas. Tú has calculado un 25 %. Antes de buscar un fallo en Python, conviene ponerse de acuerdo: ¿contáis las filas que tienen pareja o las que quitaríais para conservar un ejemplar de cada texto?</p>
+<h2>Cuenta las copias que sobran</h2>
+<p>La función <code>duplicate_rate</code> del capítulo 7 responde a la segunda pregunta. En el libro compara las huellas de los fragmentos. Aquí los textos son tan cortos que puedes trabajar directamente con ellos y comprobar el resultado a mano.</p>
+<p>Tacha la segunda aparición de <code>alpha</code>. Te quedan tres textos distintos y has tachado una sola fila. Un conjunto de Python hace ese recuento por ti: aunque le pases dos cadenas iguales, solo guarda una de ellas. Divide el número de textos distintos entre el total para obtener la fracción que conservarías. Lo que falta hasta llegar a uno es la tasa de duplicados.</p>
+<pre tabindex="0"><code class="language-python">textos = [&quot;alpha&quot;, &quot;beta&quot;, &quot;alpha&quot;, &quot;gamma&quot;]
+tasa = 1 - len(set(textos)) / len(textos)
+print(f&quot;{tasa:.0%}&quot;)
+assert tasa == 0.25
+</code></pre>
+<pre tabindex="0"><code class="language-text">25%
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch07.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>¿En qué partición está cada copia?</h2>
+<p>Reserva las dos últimas filas para validación y usa las dos primeras para entrenar. Dentro de cada pareja la tasa baja a cero. Sin embargo, al evaluar el modelo con <code>alpha</code> le estarías presentando un texto que ya vio durante el entrenamiento. Esa filtración puede hacer que la evaluación parezca mejor de lo que es.</p>
+<p>Para detectarla, compara los dos conjuntos con <code>set(textos[:2]) &amp; set(textos[2:])</code>. La intersección contiene <code>alpha</code>. Esta prueba solo detecta coincidencias exactas: si al cortar un documento dejas una frase de más en un fragmento, la comparación de cadenas completas puede pasar por alto el resto del pasaje compartido.</p>
+<p>Intercambia ahora la segunda fila y la tercera. La tasa global seguirá en el 25 %, pero ambas copias quedarán en entrenamiento y la intersección estará vacía. Con los mismos cuatro textos habrás cambiado el riesgo de filtración sin mover el porcentaje.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/palabras-desconocidas/">← Artículo anterior: ¿Por qué tres palabras distintas reciben el mismo ID?</a>
+      <a rel="next" href="/es/tokenizador-por-caracteres/">Artículo siguiente: De «Hello» a cinco números y de vuelta →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

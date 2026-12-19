@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un jeton répété donne-t-il deux vecteurs identiques ? · FirstLLM</title>
+  <meta name="description" content="Donnez trois identifiants à PyTorch et vérifiez que chaque vecteur provient de la ligne attendue dans la table.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/embedding-tablosu/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/tablica-embeddingov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tabela-de-embeddings/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/table-de-plongements/">
+  <meta property="og:title" content="Un jeton répété donne-t-il deux vecteurs identiques ?">
+  <meta property="og:description" content="Donnez trois identifiants à PyTorch et vérifiez que chaque vecteur provient de la ligne attendue dans la table.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Un jeton répété donne-t-il deux vecteurs identiques ?">
+  <meta name="twitter:description" content="Donnez trois identifiants à PyTorch et vérifiez que chaque vecteur provient de la ligne attendue dans la table.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Donnez trois identifiants \u00e0 PyTorch et v\u00e9rifiez que chaque vecteur provient de la ligne attendue dans la table.", "headline": "Un jeton r\u00e9p\u00e9t\u00e9 donne-t-il deux vecteurs identiques\u202f?", "image": "https://llm.degismez.com/assets/blog/ch09.png", "inLanguage": "fr", "name": "Un jeton r\u00e9p\u00e9t\u00e9 donne-t-il deux vecteurs identiques\u202f?", "url": "https://llm.degismez.com/fr/table-de-plongements/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/embedding-lookup/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/embedding-tablosu/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/embedding-tabelle/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/tablica-embeddingov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/pinakas-embeddings/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tabla-de-embeddings/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/table-de-plongements/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/tabela-de-embeddings/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 09</div>
+    <h1>Un jeton répété donne-t-il deux vecteurs identiques ?</h1><p>Donnez trois identifiants à PyTorch et vérifiez que chaque vecteur provient de la ligne attendue dans la table.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch09.png" alt="Deux lignes de la table sont mises en évidence, dont une sélectionnée deux fois.">
+  </div>
+  <div class="copy">
+    <p>Vous lancez deux fois votre programme et les nombres ont tous changé. Comment savoir si la couche de représentations vectorielles fonctionne ? Le chapitre 9 vous propose de refaire son travail à la main. Au lieu de comparer vos nombres à ceux d’une autre exécution, comparez deux façons de lire la même table.</p>
+<h2>Une adresse plutôt qu’une quantité</h2>
+<p>Dessinez un tableau de dix lignes et quatre colonnes. Chaque ligne représente un jeton du vocabulaire. Numérotez les lignes de zéro à neuf, puis inscrivez quatre nombres dans chacune. Si je vous donne l’identifiant 3, vous pouvez me rendre les quatre nombres de la quatrième ligne sans examiner les neuf autres.</p>
+<p>C’est ce que fait la couche <code>Embedding</code> de PyTorch. Ici, demandez la ligne d’indice 3, puis celle d’indice 5, puis de nouveau celle d’indice 3. Avant d’exécuter la cellule, comptez les lignes du résultat. Faut-il en prévoir deux, puisqu’il n’y a que deux identifiants distincts, ou trois ?</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+table = torch.nn.Embedding(10, 4)
+ids = torch.tensor([3, 5, 3])
+vecteurs = table(ids)
+print(tuple(vecteurs.shape))
+print(torch.equal(vecteurs, table.weight[ids]))
+print(torch.equal(vecteurs[0], vecteurs[2]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">(3, 4)
+True
+True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch09.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Deux comparaisons, deux enseignements</h2>
+<p>Vous obtenez trois vecteurs de quatre composantes, un par position de la séquence. La couche respecte donc les répétitions. La première comparaison vérifie que le résultat entier coïncide avec celui de l’indexation directe des poids. La seconde porte uniquement sur le premier et le dernier vecteur : leurs quatre composantes sont identiques deux à deux.</p>
+<p>Cette égalité ne vous apprend rien sur le sens des jetons. Vous venez de créer la table et ses valeurs sont encore aléatoires. Même après entraînement, consulter deux fois la même ligne d’une table inchangée fournira le même vecteur. Dans le Transformer du livre, les informations de position puis les échanges entre jetons permettront de distinguer les deux occurrences.</p>
+<h2>Élargissez la table</h2>
+<p>Remplacez les quatre colonnes par sept dans le constructeur de la couche, sans changer les identifiants. Vous lirez <code>(3, 7)</code>. Les deux comparaisons resteront vraies, même si les vecteurs n’ont plus la même taille que lors du premier essai.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/tokenisation-par-caractere/">← Article précédent: Comment retrouver « Hello » à partir de cinq nombres ?</a>
+      <a rel="next" href="/fr/attention-causale/">Article suivant: Pourquoi un score nul ne cache-t-il pas le mot suivant ? →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <title>Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren</title>
+  <id>https://llm.degismez.com/de/</id>
+  <link href="https://llm.degismez.com/de/" />
+  <link rel="self" href="https://llm.degismez.com/de/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/de/unbekannte-woerter/</id>
+    <link href="https://llm.degismez.com/de/unbekannte-woerter/" />
+    <title>Warum drei verschiedene Wörter dieselbe ID bekommen</title>
+    <summary>Ein Wörterbuch mit zwei Einträgen reicht, um einen ganzen Satz zu kodieren, aber beim Rückweg fehlen drei Wörter.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/doppelte-daten/</id>
+    <link href="https://llm.degismez.com/de/doppelte-daten/" />
+    <title>Wie viel von deinem Datensatz ist doppelt?</title>
+    <summary>An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/zeichen-tokenizer/</id>
+    <link href="https://llm.degismez.com/de/zeichen-tokenizer/" />
+    <title>Warum das H in «Hello» die Nummer 3 trägt</title>
+    <summary>Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/embedding-tabelle/</id>
+    <link href="https://llm.degismez.com/de/embedding-tabelle/" />
+    <title>Was die Embedding-Schicht mit einer Token-ID macht</title>
+    <summary>Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/kausale-aufmerksamkeit/</id>
+    <link href="https://llm.degismez.com/de/kausale-aufmerksamkeit/" />
+    <title>Warum eine Null die Zukunft nicht ausblendet</title>
+    <summary>An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/geteilte-gewichte/</id>
+    <link href="https://llm.degismez.com/de/geteilte-gewichte/" />
+    <title>Eine Gewichtsmatrix für Eingabe und Ausgabe</title>
+    <summary>Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/naechstes-token/</id>
+    <link href="https://llm.degismez.com/de/naechstes-token/" />
+    <title>Vier Tokens, drei Vorhersagen und eine nötige Kopie</title>
+    <summary>Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/lora-initialisierung/</id>
+    <link href="https://llm.degismez.com/de/lora-initialisierung/" />
+    <title>Warum LoRA am Anfang genau null addiert</title>
+    <summary>Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/few-shot-prompts/</id>
+    <link href="https://llm.degismez.com/de/few-shot-prompts/" />
+    <title>Was drei Filmkritiken im Prompt vormachen</title>
+    <summary>Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/de/ueberlappende-abschnitte/</id>
+    <link href="https://llm.degismez.com/de/ueberlappende-abschnitte/" />
+    <title>Was an der Grenze zwischen zwei Textabschnitten verloren geht</title>
+    <summary>Verschiebe ein Fenster mit vier Wörtern über einen Text und beobachte, wann zwei benachbarte Wörter wieder im selben Ausschnitt stehen.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

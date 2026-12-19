@@ -1,0 +1,138 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İki katman, tek ağırlık matrisi · FirstLLM</title>
+  <meta name="description" content="Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/svyazyvanie-vesov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/koina-vari/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/pesos-compartidos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <meta property="og:title" content="İki katman, tek ağırlık matrisi">
+  <meta property="og:description" content="Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="İki katman, tek ağırlık matrisi">
+  <meta name="twitter:description" content="Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "G\u00f6mme katman\u0131yla dil modeli ba\u015f\u0131n\u0131 ayn\u0131 parametreye ba\u011fla ve on skor \u00fcretmek i\u00e7in ka\u00e7 a\u011f\u0131rl\u0131k gerekti\u011fini say.", "headline": "\u0130ki katman, tek a\u011f\u0131rl\u0131k matrisi", "image": "https://llm.degismez.com/assets/blog/ch11.png", "inLanguage": "tr", "name": "\u0130ki katman, tek a\u011f\u0131rl\u0131k matrisi", "url": "https://llm.degismez.com/tr/agirlik-paylasimi/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/weight-tying/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/agirlik-paylasimi/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/geteilte-gewichte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/svyazyvanie-vesov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/koina-vari/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/pesos-compartidos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/partage-des-poids/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/pesos-compartilhados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 11</div>
+    <h1>İki katman, tek ağırlık matrisi</h1><p>Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch11.png" alt="Giriş ve çıkış yönündeki oklar tek bir ortak ağırlık matrisini gösteriyor.">
+  </div>
+  <div class="copy">
+    <p>Modelinin girişinde kırk, çıkışında da kırk ağırlık saydın. PyTorch ise bu iki katmanda toplam kırk ağırlık olduğunu söylüyor. Sayarken bir katmanı atlamış olabilir misin?</p>
+<p>Bölüm 11’deki ağırlık bağlama örneğinde aynı tabloyu iki farklı iş için kullanıyorsun. Önce elindeki token kimliğiyle bir satır seçiyorsun. Modelin öbür ucunda ise elinde bir vektör var. Bu vektörü tablonun her satırıyla karşılaştırarak sıradaki token için birer skor hesaplıyorsun. İkinci işlemde bütün satırlara ihtiyacın var ama bunun için tablonun ikinci bir kopyasına ihtiyacın yok.</p>
+<h2>Aynı değer mi, aynı nesne mi?</h2>
+<p>On token için dörder sayı tutan bir gömme katmanı kur. Karşısına da dört sayı alıp on skor üreten bir doğrusal katman koy. Ek bir sabit terim kullanma. Böylece sayarken yalnızca iki matrisi hesaba katacaksın.</p>
+<p>İki katmanı bir <code>ModuleList</code> içinde topladığında PyTorch bunların parametrelerini birlikte tarayabilir. Önce ayrı ayrı oluşturduğun matrislerdeki elemanları say. Sonra çıkış katmanının ağırlığını doğrudan gömme katmanının ağırlığına bağlayıp sayımı tekrarla.</p>
+<pre tabindex="0"><code class="language-python">import torch
+from torch import nn
+
+embedding = nn.Embedding(10, 4)
+head = nn.Linear(4, 10, bias=False)
+layers = nn.ModuleList([embedding, head])
+
+def count():
+    return sum(p.numel() for p in layers.parameters())
+
+print(count())
+head.weight = embedding.weight
+print(head.weight is embedding.weight)
+print(count())
+logits = head(embedding(torch.tensor(3)))
+print(logits.numel())
+</code></pre>
+<pre tabindex="0"><code class="language-text">80
+True
+40
+10
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch11.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>On adayın hepsi hâlâ orada</h2>
+<p>İkinci çıktı satırını üreten <code>is</code> karşılaştırması iki adın aynı nesneyi gösterdiğini doğruluyor. Yalnızca değerleri kopyalamış olsaydın sayılar başlangıçta eşit görünürdü ama bu karşılaştırmadan geçemezdin. Eğitim sırasında birbirinden bağımsız iki güncelleme de eşitliği bozabilirdi.</p>
+<p>Burada paylaşılan parametreyi PyTorch bir kez sayıyor. Doğrusal katman hesap yaparken matrisin devriğini kullandığı için atama sırasında satırlarla sütunların yerini değiştirmen gerekmiyor. Çıktıda yine her aday için bir sayı var. Bu ham skorlara logit deniyor.</p>
+<p>Araya herhangi bir transformer bloğu koymadık. Bu yüzden skorlar bir cümlenin devamı hakkında anlamlı bir tahmin sunmuyor. Ayrıca yarıya inen, yalnızca bu iki katmanın ortak parametre sayısı. Modeldeki diğer katmanlar kendi ağırlıklarını korur.</p>
+<p>Şimdi ağırlıkları bağlayan atama satırını kaldır. Nesne karşılaştırması yanlış çıkacak ve ikinci sayımda da seksen göreceksin. Peki son satır? Aday sayısını değiştirmediğin için yine on.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/nedensel-dikkat/">← Önceki yazı: Dikkat maskesinde sıfır neden yetmez?</a>
+      <a rel="next" href="/tr/sonraki-token/">Sonraki yazı: Hedefi değiştirince girdi neden bozuldu? →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

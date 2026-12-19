@@ -1,0 +1,138 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Γιατί η LoRA ξεκινά με μηδενική διόρθωση; · FirstLLM</title>
+  <meta name="description" content="Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.">
+  <link rel="canonical" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <meta property="og:title" content="Γιατί η LoRA ξεκινά με μηδενική διόρθωση;">
+  <meta property="og:description" content="Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Γιατί η LoRA ξεκινά με μηδενική διόρθωση;">
+  <meta name="twitter:description" content="Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0391\u03c1\u03c7\u03b9\u03ba\u03bf\u03c0\u03bf\u03af\u03b7\u03c3\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03b4\u03cd\u03bf \u03c0\u03af\u03bd\u03b1\u03ba\u03b5\u03c2 \u03b5\u03bd\u03cc\u03c2 \u03c0\u03c1\u03bf\u03c3\u03b1\u03c1\u03bc\u03bf\u03b3\u03ad\u03b1 LoRA \u03ba\u03b1\u03b9 \u03ad\u03bb\u03b5\u03b3\u03be\u03b5 \u03c0\u03ce\u03c2 \u03b3\u03af\u03bd\u03b5\u03c4\u03b1\u03b9 \u03bd\u03b1 \u03ad\u03c7\u03b5\u03b9 14 \u03b5\u03ba\u03c0\u03b1\u03b9\u03b4\u03b5\u03cd\u03c3\u03b9\u03bc\u03b5\u03c2 \u03c0\u03b1\u03c1\u03b1\u03bc\u03ad\u03c4\u03c1\u03bf\u03c5\u03c2 \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03b1\u03bb\u03bb\u03ac\u03b6\u03b5\u03b9 \u03b1\u03ba\u03cc\u03bc\u03b7 \u03c4\u03b7\u03bd \u03ad\u03be\u03bf\u03b4\u03bf.", "headline": "\u0393\u03b9\u03b1\u03c4\u03af \u03b7 LoRA \u03be\u03b5\u03ba\u03b9\u03bd\u03ac \u03bc\u03b5 \u03bc\u03b7\u03b4\u03b5\u03bd\u03b9\u03ba\u03ae \u03b4\u03b9\u03cc\u03c1\u03b8\u03c9\u03c3\u03b7;", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "el", "name": "\u0393\u03b9\u03b1\u03c4\u03af \u03b7 LoRA \u03be\u03b5\u03ba\u03b9\u03bd\u03ac \u03bc\u03b5 \u03bc\u03b7\u03b4\u03b5\u03bd\u03b9\u03ba\u03ae \u03b4\u03b9\u03cc\u03c1\u03b8\u03c9\u03c3\u03b7;", "url": "https://llm.degismez.com/el/archikopoiisi-lora/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 13</div>
+    <h1>Γιατί η LoRA ξεκινά με μηδενική διόρθωση;</h1><p>Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="Δίπλα στη διαδρομή με τα παγωμένα βάρη περνά μια στενότερη διαδρομή για τη διόρθωση της LoRA.">
+  </div>
+  <div class="copy">
+    <p>Προσθέτεις σε ένα γραμμικό επίπεδο δύο πίνακες, γεμίζεις τον έναν με τυχαίους αριθμούς και παίρνεις ακριβώς την ίδια έξοδο με πριν. Μήπως ξέχασες να συνδέσεις τον προσαρμογέα;</p>
+<p>Στην κατασκευή του <code>LoRALinear</code> στο Κεφάλαιο 13 αυτή είναι η συμπεριφορά που θέλεις πριν από το πρώτο βήμα εκπαίδευσης. Ξεκινάς από ό,τι κάνει ήδη το βασικό επίπεδο και αφήνεις τον προσαρμογέα χαμηλού βαθμού, τη LoRA, να μάθει πόσο χρειάζεται να το διορθώσει.</p>
+<h2>Ακολούθησε τις δύο διαδρομές</h2>
+<p>Στην πρώτη διαδρομή ένα γραμμικό επίπεδο παίρνει τέσσερις αριθμούς και δίνει τρεις. Παγώνεις τα βάρη του, δηλαδή τα εξαιρείς από τον υπολογισμό των κλίσεων. Για τη δοκιμή δεν χρειάζεσαι εκπαιδευμένα βάρη ούτε όρο μετατόπισης.</p>
+<p>Στη δεύτερη διαδρομή ο πίνακας <code>A</code> συμπιέζει τις τέσσερις διαστάσεις σε δύο. Ο <code>B</code> παίρνει αυτές τις δύο και δίνει τρεις, ώστε να μπορείς να προσθέσεις τη διόρθωση στην αρχική έξοδο. Με βαθμό 2 και <code>alpha</code> ίσο με 4, η διόρθωση πολλαπλασιάζεται επί δύο.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rank, alpha = 2, 4
+A = nn.Parameter(torch.empty(4, rank))
+B = nn.Parameter(torch.zeros(rank, 3))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+
+x = torch.tensor([[1., 2., 3., 4.]])
+original = base(x)
+delta = (x @ A @ B) * (alpha / rank)
+assert torch.count_nonzero(delta) == 0
+print(torch.equal(original + delta, original))
+params = (base.weight, A, B)
+print(sum(p.numel() for p in params if p.requires_grad))
+</code></pre>
+<pre tabindex="0"><code class="language-text">True
+14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch13.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <h2>Ποιος πίνακας μηδενίζει τη διόρθωση;</h2>
+<p>Η αρχικοποίηση Kaiming υπολογίζει την κλίμακα των τυχαίων τιμών με βάση το πλήθος των εισόδων. Της δίνεις τη μεταθεμένη όψη <code>A.T</code>, ώστε να διαβάσει στη δεύτερη διάσταση τις τέσσερις εισόδους και όχι τον βαθμό. Οι τιμές γράφονται στον ίδιο τον πίνακα <code>A</code>.</p>
+<p>Όποιες τιμές κι αν προκύψουν, ο επόμενος πολλαπλασιασμός γίνεται με έναν πίνακα γεμάτο μηδενικά. Γι’ αυτό η διόρθωση είναι μηδενική. Το πάγωμα του βασικού επιπέδου από μόνο του δεν θα εξασφάλιζε την ίδια έξοδο.</p>
+<p>Μέτρησε τώρα τα βάρη. Ο πρώτος πίνακας έχει οκτώ και ο δεύτερος έξι. Εδώ δεν εξοικονομείς παραμέτρους: οι δεκατέσσερις εκπαιδεύσιμες παράμετροι ξεπερνούν τις δώδεκα του αρχικού επιπέδου.</p>
+<p>Δοκίμασε να αλλάξεις μόνο τον βαθμό από 2 σε 1. Θα μείνουν τέσσερα βάρη στον πρώτο πίνακα και τρία στον δεύτερο. Η αρχική διόρθωση θα εξακολουθεί να είναι μηδενική, παρόλο που άλλαξε και ο συντελεστής της.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/epomeno-token/">← Προηγούμενο άρθρο: Τέσσερα token, τρεις προβλέψεις</a>
+      <a rel="next" href="/el/paradeigmata-sto-prompt/">Επόμενο άρθρο: Μία κριτική χωρίς απάντηση →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

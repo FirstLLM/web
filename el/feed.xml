@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="el">
+  <title>Πώς δουλεύει ένα γλωσσικό μοντέλο;</title>
+  <id>https://llm.degismez.com/el/</id>
+  <link href="https://llm.degismez.com/el/" />
+  <link rel="self" href="https://llm.degismez.com/el/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/el/agnostes-lexeis/</id>
+    <link href="https://llm.degismez.com/el/agnostes-lexeis/" />
+    <title>Τρεις άγνωστες λέξεις, ένας αριθμός</title>
+    <summary>Δες γιατί το μικρό σου λεξιλόγιο δίνει το ίδιο αναγνωριστικό στις λέξεις «neural», «network» και «learns» και τι χάνεται στην πορεία.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/diplotypa-dedomena/</id>
+    <link href="https://llm.degismez.com/el/diplotypa-dedomena/" />
+    <title>Πώς μετράς τα διπλότυπα στα δεδομένα σου;</title>
+    <summary>Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/tokenizer-charaktiron/</id>
+    <link href="https://llm.degismez.com/el/tokenizer-charaktiron/" />
+    <title>Από το «Hello» σε πέντε αριθμούς και πάλι πίσω</title>
+    <summary>Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/pinakas-embeddings/</id>
+    <link href="https://llm.degismez.com/el/pinakas-embeddings/" />
+    <title>Τι βρίσκει το μοντέλο στη γραμμή 3;</title>
+    <summary>Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/aitiaki-prosochi/</id>
+    <link href="https://llm.degismez.com/el/aitiaki-prosochi/" />
+    <title>Πώς κρύβεις το επόμενο token από την προσοχή;</title>
+    <summary>Εφάρμοσε μια αιτιακή μάσκα σε τέσσερις θέσεις και δες γιατί στην τρίτη γραμμή τρία βάρη είναι ίσα με το ένα τρίτο και το τέταρτο μηδενίζεται.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/koina-vari/</id>
+    <link href="https://llm.degismez.com/el/koina-vari/" />
+    <title>Ένας πίνακας βαρών για την είσοδο και την έξοδο</title>
+    <summary>Σύνδεσε δύο επίπεδα της PyTorch με την ίδια παράμετρο και μέτρησε πώς τα 80 βάρη γίνονται 40 χωρίς να χαθεί καμία από τις δέκα βαθμολογίες εξόδου.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/epomeno-token/</id>
+    <link href="https://llm.degismez.com/el/epomeno-token/" />
+    <title>Τέσσερα token, τρεις προβλέψεις</title>
+    <summary>Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/archikopoiisi-lora/</id>
+    <link href="https://llm.degismez.com/el/archikopoiisi-lora/" />
+    <title>Γιατί η LoRA ξεκινά με μηδενική διόρθωση;</title>
+    <summary>Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/paradeigmata-sto-prompt/</id>
+    <link href="https://llm.degismez.com/el/paradeigmata-sto-prompt/" />
+    <title>Μία κριτική χωρίς απάντηση</title>
+    <summary>Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/el/epikalypsi-tmimaton/</id>
+    <link href="https://llm.degismez.com/el/epikalypsi-tmimaton/" />
+    <title>Όταν μια απάντηση κόβεται στα δύο</title>
+    <summary>Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

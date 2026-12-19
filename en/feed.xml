@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Inside a language model</title>
+  <id>https://llm.degismez.com/en/</id>
+  <link href="https://llm.degismez.com/en/" />
+  <link rel="self" href="https://llm.degismez.com/en/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/en/unknown-words/</id>
+    <link href="https://llm.degismez.com/en/unknown-words/" />
+    <title>Where did three different words go?</title>
+    <summary>Trace four words through a Python dictionary to see exactly what survives an unknown-word lookup.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/duplicate-data/</id>
+    <link href="https://llm.degismez.com/en/duplicate-data/" />
+    <title>What does a 25% duplicate rate count?</title>
+    <summary>Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/character-tokenizer/</id>
+    <link href="https://llm.degismez.com/en/character-tokenizer/" />
+    <title>Turn Hello into five numbers and back</title>
+    <summary>Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/embedding-lookup/</id>
+    <link href="https://llm.degismez.com/en/embedding-lookup/" />
+    <title>Which row does a token get?</title>
+    <summary>Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/causal-attention/</id>
+    <link href="https://llm.degismez.com/en/causal-attention/" />
+    <title>Why zero won’t hide the next token</title>
+    <summary>Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/weight-tying/</id>
+    <link href="https://llm.degismez.com/en/weight-tying/" />
+    <title>One matrix, two jobs, forty weights</title>
+    <summary>Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/next-token/</id>
+    <link href="https://llm.degismez.com/en/next-token/" />
+    <title>Shift the targets without changing the inputs</title>
+    <summary>Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/lora-initialization/</id>
+    <link href="https://llm.degismez.com/en/lora-initialization/" />
+    <title>Why a new LoRA adapter adds exactly zero</title>
+    <summary>Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/few-shot-prompts/</id>
+    <link href="https://llm.degismez.com/en/few-shot-prompts/" />
+    <title>Where should a few-shot prompt stop?</title>
+    <summary>Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/en/overlapping-chunks/</id>
+    <link href="https://llm.degismez.com/en/overlapping-chunks/" />
+    <title>What falls between two chunks?</title>
+    <summary>Slide a four-word window across eight words to see which boundary pairs survive a one-word overlap.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

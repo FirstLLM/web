@@ -1,0 +1,127 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как сохранить смысл на стыке двух фрагментов · FirstLLM</title>
+  <meta name="description" content="Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ortusen-parcalar/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/ueberlappende-abschnitte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/fragmentos-solapados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <meta property="og:title" content="Как сохранить смысл на стыке двух фрагментов">
+  <meta property="og:description" content="Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как сохранить смысл на стыке двух фрагментов">
+  <meta name="twitter:description" content="Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0420\u0430\u0437\u0440\u0435\u0436\u0435\u043c \u0432\u043e\u0441\u0435\u043c\u044c \u0441\u043b\u043e\u0432 \u043d\u0430 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442\u044b \u0438 \u043f\u043e\u0441\u043c\u043e\u0442\u0440\u0438\u043c, \u043a\u0430\u043a \u043f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u0438\u0435 \u0432 \u043e\u0434\u043d\u043e \u0441\u043b\u043e\u0432\u043e \u043c\u0435\u043d\u044f\u0435\u0442 \u0433\u0440\u0430\u043d\u0438\u0446\u044b \u0438 \u043e\u0431\u044a\u0451\u043c \u0442\u0435\u043a\u0441\u0442\u0430 \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430.", "headline": "\u041a\u0430\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0441\u043c\u044b\u0441\u043b \u043d\u0430 \u0441\u0442\u044b\u043a\u0435 \u0434\u0432\u0443\u0445 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442\u043e\u0432", "image": "https://llm.degismez.com/assets/blog/ch15.png", "inLanguage": "ru", "name": "\u041a\u0430\u043a \u0441\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0441\u043c\u044b\u0441\u043b \u043d\u0430 \u0441\u0442\u044b\u043a\u0435 \u0434\u0432\u0443\u0445 \u0444\u0440\u0430\u0433\u043c\u0435\u043d\u0442\u043e\u0432", "url": "https://llm.degismez.com/ru/perekrytie-fragmentov/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/overlapping-chunks/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ortusen-parcalar/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/ueberlappende-abschnitte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/perekrytie-fragmentov/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/epikalypsi-tmimaton/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/fragmentos-solapados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/chevauchement-des-segments/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/trechos-sobrepostos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 15</div>
+    <h1>Как сохранить смысл на стыке двух фрагментов</h1><p>Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch15.png" alt="На перекрывающихся полосках отмечены общие элементы соседних фрагментов.">
+  </div>
+  <div class="copy">
+    <p>В справочнике написано: «На возврат даётся тридцать дней». Поиск нашёл отрывок, который заканчивается словом «тридцать». Дней, часов или месяцев? Даже если в следующем отрывке есть ответ, нет гарантии, что поиск вернёт и его.</p>
+<p>В главе 15 книги вы создаёте приложение, которое сначала находит подходящие фрагменты документов, а затем передаёт их языковой модели вместе с вопросом. Такой подход называют RAG. Разберём один шаг подготовки документов: как провести границы, чтобы соседние слова могли попасть в один результат поиска.</p>
+<h2>Окно и шаг</h2>
+<p>Обозначим восемь слов латинскими буквами. Пусть четвёртое и пятое, <code>D</code> и <code>E</code>, означают «тридцать дней». Будем читать за раз не больше четырёх слов. Это ширина окна. Чтобы получить следующий фрагмент, передвинем начало окна вправо.</p>
+<p>Если сдвигать окно на всю ширину, вторая четвёрка начнётся сразу после первой. Если хотим повторить последнее слово, сдвинем окно всего на три позиции. В общем случае для расчёта шага нужно вычесть величину перекрытия из ширины окна. Перекрытие должно быть меньше ширины, иначе мы не продвинемся вперёд.</p>
+<pre tabindex="0"><code class="language-python">words = &quot;A B C D E F G H&quot;.split()
+size = 4
+for overlap in (0, 1):
+    step = size - overlap
+    chunks = [&quot; &quot;.join(words[i:i + size])
+              for i in range(0, len(words), step)]
+    print(&quot; / &quot;.join(chunks))
+</code></pre>
+<pre tabindex="0"><code class="language-text">A B C D / E F G H
+A B C D / D E F G / G H
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch15.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <h2>Сколько стоит повтор</h2>
+<p>В первой строке искомая пара разделена косой чертой. Во второй она целиком попала в средний фрагмент. Последнее окно началось с седьмого слова, поэтому в нём всего два слова. Мы сохранили и этот короткий остаток, иначе потеряли бы конец документа.</p>
+<p>Теперь вместо восьми слов предстоит обработать десять, если считать все вхождения. К тому же для поиска понадобится хранить три вектора вместо двух. Мы убедились, что нужная пара осталась вместе, но пока не проверяли, найдёт ли её поисковая система.</p>
+<p>У энкодера, который переводит фрагмент в вектор, ограничение на длину входа задано в токенах. Одно длинное слово может занять несколько токенов. Чтобы конец отрывка не обрезался, считайте токены с помощью токенизатора этого энкодера и учитывайте место для служебных токенов.</p>
+<p>Замените единицу в паре значений перекрытия на двойку. Во второй строке окна начнутся со слов <code>A</code>, <code>C</code>, <code>E</code> и <code>G</code>. Появится четвёртый фрагмент, хотя новых слов в нём уже не будет.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/ru/primery-v-prompte/">← Предыдущая статья: Сколько примеров видит модель в промпте</a>
+      
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

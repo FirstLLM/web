@@ -1,0 +1,156 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une critique de film à classer : un ou trois exemples ? · FirstLLM</title>
+  <meta name="description" content="Assemblez deux consignes en Python pour comparer les réponses montrées au modèle et la place laissée à sa prédiction.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <meta property="og:title" content="Une critique de film à classer : un ou trois exemples ?">
+  <meta property="og:description" content="Assemblez deux consignes en Python pour comparer les réponses montrées au modèle et la place laissée à sa prédiction.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Une critique de film à classer : un ou trois exemples ?">
+  <meta name="twitter:description" content="Assemblez deux consignes en Python pour comparer les réponses montrées au modèle et la place laissée à sa prédiction.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Assemblez deux consignes en Python pour comparer les r\u00e9ponses montr\u00e9es au mod\u00e8le et la place laiss\u00e9e \u00e0 sa pr\u00e9diction.", "headline": "Une critique de film \u00e0 classer\u00a0: un ou trois exemples\u202f?", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "fr", "name": "Une critique de film \u00e0 classer\u00a0: un ou trois exemples\u202f?", "url": "https://llm.degismez.com/fr/prompts-avec-exemples/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 14</div>
+    <h1>Une critique de film à classer : un ou trois exemples ?</h1><p>Assemblez deux consignes en Python pour comparer les réponses montrées au modèle et la place laissée à sa prédiction.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Trois bulles avec une réponse précèdent une quatrième à compléter.">
+  </div>
+  <div class="copy">
+    <p>« Les images sont superbes, mais le scénario ne tient pas debout. » Comment classer cette critique de film ? Avant de demander au modèle de trancher, regardez ce que vous lui montrez. Si votre unique exemple est un éloge enthousiaste, comment saura-t-il quelle étiquette vous réservez à un avis mitigé ?</p>
+<h2>Séparer la règle des exemples</h2>
+<p>Dans le chapitre 14, une consigne accompagnée de quelques exemples associe chaque critique à une réponse courte. Reprenez ce principe en français. Fixez d’abord la liste des réponses possibles dans la consigne elle-même. Ainsi, même avec une seule critique déjà classée, les trois catégories sont annoncées. Ce que vous allez faire varier, c’est le nombre de cas qui les illustrent.</p>
+<p>Gardez la même critique à classer pour les deux essais. Pour éviter de lui donner une réponse par mégarde, placez-la à part, en dehors de la liste des exemples. Le dernier champ doit porter le même nom que les précédents et s’arrêter juste après les deux-points.</p>
+<pre tabindex="0"><code class="language-python">exemples = [
+    (&quot;J’y retournerais dès demain !&quot;, &quot;positive&quot;),
+    (&quot;Je suis parti avant la fin, excédé.&quot;, &quot;négative&quot;),
+    (&quot;Un film correct, sans plus.&quot;, &quot;neutre&quot;),
+]
+critique = &quot;Les images sont superbes, mais le scénario ne tient pas debout.&quot;
+regle = &quot;Classez la critique : positive, négative ou neutre.&quot;
+
+def consigne(n):
+    blocs = [regle]
+    for avis, reponse in exemples[:n]:
+        blocs.append(f&quot;Critique : {avis}\nRéponse : {reponse}&quot;)
+    blocs.append(f&quot;Critique : {critique}\nRéponse :&quot;)
+    return &quot;\n&quot;.join(blocs)
+
+for n in (1, 3):
+    texte = consigne(n)
+    assert texte.count(&quot;Réponse : &quot;) == n
+    assert texte.endswith(&quot;Réponse :&quot;)
+    if n == 3:
+        print()
+    print(texte)
+</code></pre>
+<pre tabindex="0"><code class="language-text">Classez la critique : positive, négative ou neutre.
+Critique : J’y retournerais dès demain !
+Réponse : positive
+Critique : Les images sont superbes, mais le scénario ne tient pas debout.
+Réponse :
+
+Classez la critique : positive, négative ou neutre.
+Critique : J’y retournerais dès demain !
+Réponse : positive
+Critique : Je suis parti avant la fin, excédé.
+Réponse : négative
+Critique : Un film correct, sans plus.
+Réponse : neutre
+Critique : Les images sont superbes, mais le scénario ne tient pas debout.
+Réponse :
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch14.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Lire les consignes comme un annotateur</h2>
+<p>Dans la seconde version, vous voyez ce que l’auteur entend par une critique neutre : le film n’a guère marqué son public. La critique à compléter pose un problème différent. Elle exprime deux jugements très nets, mais de signes opposés. Faut-il les traiter comme une absence d’opinion ? Les trois exemples laissent encore cette décision ouverte.</p>
+<p>La cellule n’a fait qu’assembler du texte. Elle n’a interrogé aucun modèle et ne permet pas de conclure que trois exemples conduisent à de meilleures réponses. Pour mesurer un tel effet, il vous faudrait notamment un ensemble de critiques distinctes, classées à l’avance selon une règle commune.</p>
+<h2>Précisez le cas limite</h2>
+<p>Remplacez le troisième avis par « J’ai adoré les acteurs et détesté la mise en scène. » Gardez l’étiquette neutre. La première consigne restera identique. Dans la seconde, vous montrerez désormais comment traiter une appréciation contrastée, sans souffler la réponse dans le dernier champ.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/initialisation-lora/">← Article précédent: LoRA : ajouter quatorze paramètres sans changer la sortie</a>
+      <a rel="next" href="/fr/chevauchement-des-segments/">Article suivant: Quand la réponse tombe entre deux passages →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

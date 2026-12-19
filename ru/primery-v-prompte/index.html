@@ -1,0 +1,148 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сколько примеров видит модель в промпте · FirstLLM</title>
+  <meta name="description" content="Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/primery-v-prompte/">
+  <meta property="og:title" content="Сколько примеров видит модель в промпте">
+  <meta property="og:description" content="Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сколько примеров видит модель в промпте">
+  <meta name="twitter:description" content="Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0421\u043e\u0431\u0435\u0440\u0451\u043c \u0434\u0432\u0430 \u043f\u0440\u043e\u043c\u043f\u0442\u0430 \u0434\u043b\u044f \u043e\u0446\u0435\u043d\u043a\u0438 \u043e\u0442\u0437\u044b\u0432\u043e\u0432 \u043e \u043a\u0438\u043d\u043e \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u043c, \u0433\u0434\u0435 \u0437\u0430\u043a\u0430\u043d\u0447\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u0433\u043e\u0442\u043e\u0432\u044b\u0435 \u043f\u0440\u0438\u043c\u0435\u0440\u044b \u0438 \u043d\u0430\u0447\u0438\u043d\u0430\u0435\u0442\u0441\u044f \u0432\u043e\u043f\u0440\u043e\u0441.", "headline": "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0438\u043c\u0435\u0440\u043e\u0432 \u0432\u0438\u0434\u0438\u0442 \u043c\u043e\u0434\u0435\u043b\u044c \u0432 \u043f\u0440\u043e\u043c\u043f\u0442\u0435", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "ru", "name": "\u0421\u043a\u043e\u043b\u044c\u043a\u043e \u043f\u0440\u0438\u043c\u0435\u0440\u043e\u0432 \u0432\u0438\u0434\u0438\u0442 \u043c\u043e\u0434\u0435\u043b\u044c \u0432 \u043f\u0440\u043e\u043c\u043f\u0442\u0435", "url": "https://llm.degismez.com/ru/primery-v-prompte/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 14</div>
+    <h1>Сколько примеров видит модель в промпте</h1><p>Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="За тремя заполненными репликами следует четвёртая с местом для ответа.">
+  </div>
+  <div class="copy">
+    <p>У вас четыре отзыва о фильмах. У трёх уже указана тональность, а четвёртый только предстоит оценить. Сколько примеров вы покажете модели, если отправите ей все четыре отзыва? При подсчёте легко принять сам вопрос за ещё один образец ответа.</p>
+<p>В главе 14 книги вы составляете промпты с примерами. Приём называют <em>few-shot</em>: несколько готовых пар показывают, как перейти от входного текста к ответу. Для сравнения соберём и вариант с одной парой. Прежде чем обращаться к модели, прочитаем оба промпта сами.</p>
+<h2>Как оставить место для ответа</h2>
+<p>Сложим готовые пары в отдельный список. В каждой паре за отзывом следует метка тональности. У нового отзыва метки пока нет. Если держать его отдельно, то при выборе первых нескольких примеров он случайно не попадёт в их число.</p>
+<p>Начнём оба промпта с одной инструкции. Для каждой готовой пары добавим две строки с одинаковыми подписями. В самом конце повторим эти подписи, но после последнего двоеточия уже ничего не напишем.</p>
+<pre tabindex="0"><code class="language-python">examples = [
+    (&quot;Пересмотрим всей семьёй!&quot;, &quot;позитивная&quot;),
+    (&quot;Еле досидел до конца.&quot;, &quot;негативная&quot;),
+    (&quot;Обычный детектив на один вечер.&quot;, &quot;нейтральная&quot;),
+]
+review = &quot;Снято красиво, а за героев не переживаешь.&quot;
+
+def prompt(n):
+    lines = [&quot;Определите тональность отзыва о фильме.&quot;]
+    for text, label in examples[:n]:
+        lines.extend([f&quot;Отзыв: {text}&quot;, f&quot;Тональность: {label}&quot;])
+    lines.extend([f&quot;Отзыв: {review}&quot;, &quot;Тональность:&quot;])
+    return &quot;\n&quot;.join(lines)
+
+print(prompt(1), prompt(3), sep=&quot;\n\n&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">Определите тональность отзыва о фильме.
+Отзыв: Пересмотрим всей семьёй!
+Тональность: позитивная
+Отзыв: Снято красиво, а за героев не переживаешь.
+Тональность:
+
+Определите тональность отзыва о фильме.
+Отзыв: Пересмотрим всей семьёй!
+Тональность: позитивная
+Отзыв: Еле досидел до конца.
+Тональность: негативная
+Отзыв: Обычный детектив на один вечер.
+Тональность: нейтральная
+Отзыв: Снято красиво, а за героев не переживаешь.
+Тональность:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch14.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <h2>Что подсказывают дополнительные пары</h2>
+<p>Сравните последние две строки каждого блока. Они совпадают, так что вопрос остался прежним. Зато во втором варианте теперь видно, какими словами мы обозначаем недовольство зрителя и сдержанную оценку. В первом варианте об этих двух метках приходилось догадываться. В обоих случаях готовый ответ умещается в одно слово, без пояснений и оценок по десятибалльной шкале.</p>
+<p>Новый отзыв нарочно неоднозначен. Зритель хвалит работу оператора, но равнодушен к судьбе героев. Достаточно ли этого для нейтральной оценки? В готовых парах нет правила для смешанных впечатлений. Если такое различие для вас важно, его стоит оговорить в инструкции.</p>
+<p>Мы проверили только состав и порядок строк. Модель не запускали, поэтому судить о точности классификации по этому выводу нельзя.</p>
+<p>Замените в первом вызове <code>prompt(1)</code> на <code>prompt(0)</code>. После инструкции сразу появится новый отзыв и пустое поле тональности. Получится промпт без единого готового примера, но с тем же вопросом.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/ru/inicializaciya-lora/">← Предыдущая статья: Почему адаптер LoRA сначала ничего не меняет</a>
+      <a rel="next" href="/ru/perekrytie-fragmentov/">Следующая статья: Как сохранить смысл на стыке двух фрагментов →</a>
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

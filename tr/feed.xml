@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
+  <title>Dil modelinin içinde neler oluyor?</title>
+  <id>https://llm.degismez.com/tr/</id>
+  <link href="https://llm.degismez.com/tr/" />
+  <link rel="self" href="https://llm.degismez.com/tr/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/tr/bilinmeyen-kelimeler/</id>
+    <link href="https://llm.degismez.com/tr/bilinmeyen-kelimeler/" />
+    <title>Üç ayrı kelime nasıl aynı sayıya dönüşür?</title>
+    <summary>Dört kelimelik bir cümleyi kodla ve bilinmeyen kelimelerin yerini tek bir sayı aldığında hangi ipuçlarının kaybolduğunu gör.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/tekrarlanan-veriler/</id>
+    <link href="https://llm.degismez.com/tr/tekrarlanan-veriler/" />
+    <title>Dört belgeden ikisi aynıysa tekrar oranı neden %25?</title>
+    <summary>Fazladan tutulan kopyaları say ve aynı tekrar oranının iki farklı veri bölüşümünde ne anlama geldiğini karşılaştır.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/karakter-tokenizer/</id>
+    <link href="https://llm.degismez.com/tr/karakter-tokenizer/" />
+    <title>Hello’yu beş sayıya çevirip geri al</title>
+    <summary>On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/embedding-tablosu/</id>
+    <link href="https://llm.degismez.com/tr/embedding-tablosu/" />
+    <title>Gömme tablosunda aynı satırı iki kez seçersen</title>
+    <summary>Üç token kimliğinden nasıl üç satırlı bir tensör çıktığını PyTorch tablosundaki satırlarla karşılaştırarak denetle.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/nedensel-dikkat/</id>
+    <link href="https://llm.degismez.com/tr/nedensel-dikkat/" />
+    <title>Dikkat maskesinde sıfır neden yetmez?</title>
+    <summary>Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/agirlik-paylasimi/</id>
+    <link href="https://llm.degismez.com/tr/agirlik-paylasimi/" />
+    <title>İki katman, tek ağırlık matrisi</title>
+    <summary>Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/sonraki-token/</id>
+    <link href="https://llm.degismez.com/tr/sonraki-token/" />
+    <title>Hedefi değiştirince girdi neden bozuldu?</title>
+    <summary>Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/lora-baslangici/</id>
+    <link href="https://llm.degismez.com/tr/lora-baslangici/" />
+    <title>LoRA ilk adımda çıktıyı neden değiştirmez?</title>
+    <summary>İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/ornekli-istemler/</id>
+    <link href="https://llm.degismez.com/tr/ornekli-istemler/" />
+    <title>Film yorumunu yaz, son etiketi boş bırak</title>
+    <summary>Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/tr/ortusen-parcalar/</id>
+    <link href="https://llm.degismez.com/tr/ortusen-parcalar/" />
+    <title>Parçanın sınırı tam iki kelimenin arasına düşerse</title>
+    <summary>Sekiz kelimeyi dörderli parçalara ayır ve bir kelimelik örtüşmenin hangi komşuları yeniden bir araya getirdiğini gör.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

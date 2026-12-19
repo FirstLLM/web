@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>Por dentro de um modelo de linguagem</title>
+  <id>https://llm.degismez.com/pt-br/</id>
+  <link href="https://llm.degismez.com/pt-br/" />
+  <link rel="self" href="https://llm.degismez.com/pt-br/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/palavras-desconhecidas/</id>
+    <link href="https://llm.degismez.com/pt-br/palavras-desconhecidas/" />
+    <title>Por que três palavras diferentes viram o mesmo número?</title>
+    <summary>Um dicionário com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/dados-duplicados/</id>
+    <link href="https://llm.degismez.com/pt-br/dados-duplicados/" />
+    <title>Um quarto dos textos se repete. Houve vazamento?</title>
+    <summary>Conte as cópias extras em quatro registros e mude a divisão entre treino e validação sem alterar a taxa de duplicatas.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/tokenizador-de-caracteres/</id>
+    <link href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/" />
+    <title>Como transformar Hello em cinco números e voltar ao texto</title>
+    <summary>Monte um vocabulário de dez caracteres e use duas tabelas para recuperar até a letra repetida na posição certa.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/tabela-de-embeddings/</id>
+    <link href="https://llm.degismez.com/pt-br/tabela-de-embeddings/" />
+    <title>O que acontece quando você consulta o mesmo token duas vezes?</title>
+    <summary>Compare uma camada de embeddings com a seleção direta de linhas e veja por que dois vetores da saída coincidem.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/atencao-causal/</id>
+    <link href="https://llm.degismez.com/pt-br/atencao-causal/" />
+    <title>Como impedir que a atenção leia a resposta</title>
+    <summary>Aplique uma máscara triangular a quatro posições e confira por que o último peso da terceira linha precisa ser zero.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/pesos-compartilhados/</id>
+    <link href="https://llm.degismez.com/pt-br/pesos-compartilhados/" />
+    <title>Uma matriz para ler tokens e calcular dez pontuações</title>
+    <summary>Use o teste de identidade do Python para conferir se a entrada e a saída de um Transformer compartilham os mesmos pesos.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/proximo-token/</id>
+    <link href="https://llm.degismez.com/pt-br/proximo-token/" />
+    <title>Como criar três previsões com quatro tokens</title>
+    <summary>Desloque os alvos em uma posição e veja como uma cópia evita que a edição de um rótulo altere a entrada.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/inicializacao-lora/</id>
+    <link href="https://llm.degismez.com/pt-br/inicializacao-lora/" />
+    <title>Por que o LoRA começa sem mudar a saída?</title>
+    <summary>Congele uma camada linear e conte os 14 parâmetros de um adaptador cuja correção inicial é exatamente zero.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/prompts-com-exemplos/</id>
+    <link href="https://llm.degismez.com/pt-br/prompts-com-exemplos/" />
+    <title>Uma resenha de exemplo ou três? Leia o prompt antes de enviar</title>
+    <summary>Monte duas versões de um pedido de classificação de filmes e confira quais rótulos aparecem antes da pergunta final.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/pt-br/trechos-sobrepostos/</id>
+    <link href="https://llm.degismez.com/pt-br/trechos-sobrepostos/" />
+    <title>Como evitar que um corte separe duas palavras importantes</title>
+    <summary>Desloque uma janela de quatro palavras e veja quando a sobreposição preserva uma expressão na fronteira entre trechos.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

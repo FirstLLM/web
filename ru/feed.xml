@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ru">
+  <title>Как работает языковая модель</title>
+  <id>https://llm.degismez.com/ru/</id>
+  <link href="https://llm.degismez.com/ru/" />
+  <link rel="self" href="https://llm.degismez.com/ru/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/ru/neznakomye-slova/</id>
+    <link href="https://llm.degismez.com/ru/neznakomye-slova/" />
+    <title>Почему у трёх разных слов один номер</title>
+    <summary>Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/dublikaty-dannyh/</id>
+    <link href="https://llm.degismez.com/ru/dublikaty-dannyh/" />
+    <title>Как посчитать дубликаты и не пропустить утечку</title>
+    <summary>На четырёх документах проверим, почему доля повторов в 25 % ничего не говорит о пересечении обучающей и тестовой выборок.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/posimvolnyj-tokenizator/</id>
+    <link href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/" />
+    <title>Как превратить слово в числа и собрать его обратно</title>
+    <summary>Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/tablica-embeddingov/</id>
+    <link href="https://llm.degismez.com/ru/tablica-embeddingov/" />
+    <title>Как слой эмбеддингов находит вектор токена</title>
+    <summary>Подадим на вход три номера и сравним результат работы слоя PyTorch со строками, выбранными из таблицы весов вручную.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/kauzalnoe-vnimanie/</id>
+    <link href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/" />
+    <title>Как закрыть вниманию доступ к будущим токенам</title>
+    <summary>На матрице из четырёх строк проверим, почему для маскировки будущих позиций перед softmax нужен не ноль, а минус бесконечность.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/svyazyvanie-vesov/</id>
+    <link href="https://llm.degismez.com/ru/svyazyvanie-vesov/" />
+    <title>Как связать веса на входе и выходе модели</title>
+    <summary>Дадим двум слоям PyTorch одну общую матрицу и проверим, что число параметров уменьшилось вдвое, а оценок по словарю по-прежнему десять.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/sleduyushchij-token/</id>
+    <link href="https://llm.degismez.com/ru/sleduyushchij-token/" />
+    <title>Как получить три задания из четырёх токенов</title>
+    <summary>Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/inicializaciya-lora/</id>
+    <link href="https://llm.degismez.com/ru/inicializaciya-lora/" />
+    <title>Почему адаптер LoRA сначала ничего не меняет</title>
+    <summary>Добавим к замороженному слою две обучаемые матрицы и разберёмся, почему случайные числа в одной из них не влияют на первый результат.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/primery-v-prompte/</id>
+    <link href="https://llm.degismez.com/ru/primery-v-prompte/" />
+    <title>Сколько примеров видит модель в промпте</title>
+    <summary>Соберём два промпта для оценки отзывов о кино и проверим, где заканчиваются готовые примеры и начинается вопрос.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/ru/perekrytie-fragmentov/</id>
+    <link href="https://llm.degismez.com/ru/perekrytie-fragmentov/" />
+    <title>Как сохранить смысл на стыке двух фрагментов</title>
+    <summary>Разрежем восемь слов на фрагменты и посмотрим, как перекрытие в одно слово меняет границы и объём текста для поиска.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

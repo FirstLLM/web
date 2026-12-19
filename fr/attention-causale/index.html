@@ -1,0 +1,132 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pourquoi un score nul ne cache-t-il pas le mot suivant ? · FirstLLM</title>
+  <meta name="description" content="Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/attention-causale/">
+  <meta property="og:title" content="Pourquoi un score nul ne cache-t-il pas le mot suivant ?">
+  <meta property="og:description" content="Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pourquoi un score nul ne cache-t-il pas le mot suivant ?">
+  <meta name="twitter:description" content="Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.", "headline": "Pourquoi un score nul ne cache-t-il pas le mot suivant\u202f?", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "fr", "name": "Pourquoi un score nul ne cache-t-il pas le mot suivant\u202f?", "url": "https://llm.degismez.com/fr/attention-causale/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 10</div>
+    <h1>Pourquoi un score nul ne cache-t-il pas le mot suivant ?</h1><p>Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="Dans une grille de quatre cases de côté, chaque ligne autorise une case de plus que la précédente.">
+  </div>
+  <div class="copy">
+    <p>Après « Le train arrive », le modèle doit prédire « demain ». Pendant l’entraînement, les quatre mots figurent pourtant sur la même ligne de texte. Comment empêcher le modèle de lire le quatrième mot au moment de le prédire ? On pourrait donner à « demain » un score d’attention de zéro. Essayez de raisonner sur un cas où tous les autres scores valent déjà zéro.</p>
+<h2>Lire la grille dans le bon sens</h2>
+<p>Pour cette adaptation du masque causal du chapitre 10, supposez qu’un mot corresponde à un jeton. Chaque ligne de la grille indique qui consulte le texte et chaque colonne, quelle position est consultée. Sur la troisième ligne, gardez les trois premières colonnes. La diagonale est permise : le modèle connaît déjà le mot courant.</p>
+<p>La fonction <code>softmax</code> transforme les scores d’une ligne en poids dont la somme vaut un. Elle commence par prendre des exponentielles. Or l’exponentielle de zéro vaut un : avec quatre scores nuls, chaque colonne recevrait un quart du poids, y compris celle de la réponse. Remplacez plutôt les scores interdits par moins l’infini avant la normalisation.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+scores = torch.zeros(4, 4)
+permis = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+masques = scores.masked_fill(~permis, float(&quot;-inf&quot;))
+poids = torch.softmax(masques, dim=-1)
+print([round(p, 4) for p in poids[2].tolist()])
+print(poids.sum(dim=-1).tolist())
+assert torch.allclose(poids[2], torch.tensor([1/3, 1/3, 1/3, 0]))
+assert torch.allclose(poids.sum(dim=-1), torch.ones(4))
+assert torch.all(poids[~permis] == 0)
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.3333, 0.3333, 0.3333, 0.0]
+[1.0, 1.0, 1.0, 1.0]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch10.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Trois tiers et un zéro</h2>
+<p>Le signe <code>~</code> inverse le masque booléen : le remplacement ne touche que les cases situées au-dessus de la diagonale. Sur la troisième ligne, le dernier mot ne reçoit plus rien. Les trois autres se partagent le poids à parts égales. L’affichage arrondi de chaque tiers explique pourquoi leur addition sur papier donne 0,9999. La deuxième ligne de sortie additionne les poids avant cet arrondi.</p>
+<p>Le masque ne commande pas le partage à parts égales. Cette symétrie vient de notre choix de scores identiques. Une tête d’attention entraînée peut accorder bien plus de poids à « train » qu’à « Le ».</p>
+<h2>Tentez de favoriser la réponse</h2>
+<p>Insérez <code>scores[2, 3] = 100</code> juste après la création des scores. Malgré cette préférence considérable pour « demain », vous retrouverez les deux mêmes lignes de sortie : le masque remplace aussi les très grands scores interdits.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/table-de-plongements/">← Article précédent: Un jeton répété donne-t-il deux vecteurs identiques ?</a>
+      <a rel="next" href="/fr/partage-des-poids/">Article suivant: Une seule matrice pour lire et prédire les jetons →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

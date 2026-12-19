@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello’yu beş sayıya çevirip geri al · FirstLLM</title>
+  <meta name="description" content="On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <meta property="og:title" content="Hello’yu beş sayıya çevirip geri al">
+  <meta property="og:description" content="On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hello’yu beş sayıya çevirip geri al">
+  <meta name="twitter:description" content="On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "On karakterlik bir da\u011farc\u0131k kur ve yan yana gelen iki l harfinin kodu \u00e7\u00f6zerken nas\u0131l korundu\u011funu izle.", "headline": "Hello\u2019yu be\u015f say\u0131ya \u00e7evirip geri al", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "tr", "name": "Hello\u2019yu be\u015f say\u0131ya \u00e7evirip geri al", "url": "https://llm.degismez.com/tr/karakter-tokenizer/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 08</div>
+    <h1>Hello’yu beş sayıya çevirip geri al</h1><p>On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Karakterler numaralı bloklarla eşleşiyor; tekrarlanan harf aynı numarayı alıyor.">
+  </div>
+  <div class="copy">
+    <p>Bir kelimede yan yana iki tane l var. Python kümesi ise aynı harfi yalnızca bir kez saklıyor. Karakterleri kümeye atarak bir tokenizer kurarsan ikinci l kaybolmaz mı?</p>
+<p>Bölüm 8’deki karakter düzeyinde tokenizasyon örneğinde iki ayrı metinle çalışacaksın. Uzun olanı hangi karakterlere numara vereceğini belirler. Kısa olanı ise bu numaralarla yazıp tekrar okuyacaksın. İkisini birbirinden ayırırsan hangi aşamada tekrarları silmenin güvenli olduğunu görebilirsin.</p>
+<h2>H neden sıfır değil?</h2>
+<p>Önce <code>Hello, world!</code> metnini bir kâğıda yaz. Her karakteri ilk gördüğünde altını çiz. Virgülü, boşluğu ve ünlemi de saymayı unutma. On farklı işaret bulacaksın. Artık bunları hangi sırayla gördüğünün önemi yok. Ama numara verirken herkesin aynı sırayı kullanması gerekiyor.</p>
+<p>Python’da kümenin elemanlarını dolaşırken belirli bir sıraya güvenemezsin. Bu yüzden önce <code>sorted</code> ile karakterleri Unicode kod noktalarına göre sırala. Bu örnekte ilk üç sırayı boşluk, ünlem ve virgül alır. Saymaya sıfırdan başladığında büyük H harfine üç kalır.</p>
+<pre tabindex="0"><code class="language-python">chars = sorted(set(&quot;Hello, world!&quot;))
+to_id = {c: i for i, c in enumerate(chars)}
+to_char = {i: c for c, i in to_id.items()}
+word = &quot;Hello&quot;
+ids = [to_id[c] for c in word]
+decoded = &quot;&quot;.join(to_char[i] for i in ids)
+print(len(chars))
+print(ids)
+print(decoded)
+assert decoded == word
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch08.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>İkinci l nerede saklandı?</h2>
+<p>İlk sözlük bir karakteri alıp numarasını verir. İkinci sözlük aynı eşleşmeleri ters yönde okur. İkisinde de l için tek kayıt var. Buna karşılık kodlama sırasında küme üzerinde değil, kelimenin kendisi üzerinde ilerliyorsun. Üçüncü ve dördüncü adımda aynı kayda başvurduğun için listeye iki kez altı yazıyorsun.</p>
+<p>Geri dönerken listedeki her sayının karşılığını bulup araya boşluk koymadan birleştiriyorsun. Son satırdaki karşılaştırma bu kelimenin harfi harfine geri geldiğini doğruluyor. Yine de her kelimeyi yazabileceğini düşünme. Küçük h dağarcıkta yok. Onunla başlayan bir kelimeyi kodlamaya çalışırsan ilk aramada hata alırsın.</p>
+<p>Yalnızca dağarcığı kurduğun metinden ünlemi çıkar. Bu kez dağarcıkta dokuz karakter kaldı. Dönüşte okuyacağın kelimeyi ise hiç değiştirmedin. Sıralamada onun ardından gelen her karakter bir basamak öne geçecek. Beş sayının her biri bir azalacak ama iki sözlüğü birlikte yenilediğin için ekranda yine aynı kelimeyi okuyacaksın.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/tekrarlanan-veriler/">← Önceki yazı: Dört belgeden ikisi aynıysa tekrar oranı neden %25?</a>
+      <a rel="next" href="/tr/embedding-tablosu/">Sonraki yazı: Gömme tablosunda aynı satırı iki kez seçersen →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

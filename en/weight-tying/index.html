@@ -1,0 +1,135 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One matrix, two jobs, forty weights · FirstLLM</title>
+  <meta name="description" content="Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.">
+  <link rel="canonical" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/svyazyvanie-vesov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/koina-vari/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/pesos-compartidos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:title" content="One matrix, two jobs, forty weights">
+  <meta property="og:description" content="Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One matrix, two jobs, forty weights">
+  <meta name="twitter:description" content="Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.", "headline": "One matrix, two jobs, forty weights", "image": "https://llm.degismez.com/assets/blog/ch11.png", "inLanguage": "en", "name": "One matrix, two jobs, forty weights", "url": "https://llm.degismez.com/en/weight-tying/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/weight-tying/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/agirlik-paylasimi/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/geteilte-gewichte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/svyazyvanie-vesov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/koina-vari/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/pesos-compartidos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/partage-des-poids/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/pesos-compartilhados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 11</div>
+    <h1>One matrix, two jobs, forty weights</h1><p>Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch11.png" alt="Two paths use the same matrix to look up tokens and score predictions.">
+  </div>
+  <div class="copy">
+    <p>Can you cut the number of weights in two layers in half and still score every word in the vocabulary? Try it with ten tokens. Each token gets four coordinates on the way into the model, and every hidden state has four coordinates on the way out.</p>
+<p>Chapter 11 calls the last layer the language modeling head. It produces one raw score, or logit, per possible next token. If you had to write down a formula for each score, you’d need four coefficients per token. That should sound familiar: the embedding table already has a row of four numbers for each token.</p>
+<h2>Check which way the matrix faces</h2>
+<p>PyTorch’s <code>Linear</code> takes the input width first and the output width second. It stores one row per output, so its weight has exactly the same shape as the embedding table. The layer handles the transpose during multiplication. You can hand it the original parameter directly.</p>
+<pre tabindex="0"><code class="language-python">from torch import nn
+
+embedding = nn.Embedding(10, 4)
+head = nn.Linear(4, 10, bias=False)
+layers = nn.ModuleList([embedding, head])
+
+def count():
+    return sum(p.numel() for p in layers.parameters())
+
+print(count())
+head.weight = embedding.weight
+print(head.weight is embedding.weight)
+print(count())
+logits = head(embedding.weight[3])
+print(logits.numel())
+</code></pre>
+<pre tabindex="0"><code class="language-text">80
+True
+40
+10
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch11.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Count each parameter once</h2>
+<p>Before the assignment, each layer owns forty numbers. Afterward, <code>is</code> checks that both names refer to the very same object. Merely copying the values would leave two objects that could drift apart during training. Walking the parameters of the enclosing module counts a shared parameter only once.</p>
+<p>For a quick shape check, we borrowed a row as a stand-in for a hidden state. The head computes its dot product with every row. Getting ten scores says nothing about which token should come next; we skipped the transformer entirely.</p>
+<p>Turn on <code>bias=True</code> in the head. You should count ninety numbers before tying and fifty afterward. Each output gets its own extra scalar, and none of those ten biases has a counterpart in the embedding table.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/causal-attention/">← Previous article: Why zero won’t hide the next token</a>
+      <a rel="next" href="/en/next-token/">Next article: Shift the targets without changing the inputs →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

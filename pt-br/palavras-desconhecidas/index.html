@@ -1,0 +1,125 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por que três palavras diferentes viram o mesmo número? · FirstLLM</title>
+  <meta name="description" content="Um dicionário com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.">
+  <link rel="canonical" href="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Feed Atom" href="https://llm.degismez.com/pt-br/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/unknown-words/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/bilinmeyen-kelimeler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/unbekannte-woerter/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/neznakomye-slova/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/agnostes-lexeis/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/palabras-desconocidas/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/mots-inconnus/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/unknown-words/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <meta property="og:title" content="Por que três palavras diferentes viram o mesmo número?">
+  <meta property="og:description" content="Um dicionário com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Por que três palavras diferentes viram o mesmo número?">
+  <meta name="twitter:description" content="Um dicionário com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Um dicion\u00e1rio com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.", "headline": "Por que tr\u00eas palavras diferentes viram o mesmo n\u00famero?", "image": "https://llm.degismez.com/assets/blog/ch05.png", "inLanguage": "pt-BR", "name": "Por que tr\u00eas palavras diferentes viram o mesmo n\u00famero?", "url": "https://llm.degismez.com/pt-br/palavras-desconhecidas/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/pt-br/">Blog</a>
+  <a href="/pt-br/#book">Livro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/unknown-words/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/bilinmeyen-kelimeler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/unbekannte-woerter/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/neznakomye-slova/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/agnostes-lexeis/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/palabras-desconocidas/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/mots-inconnus/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/palavras-desconhecidas/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/pt-br/">Blog</a> / Capítulo 05</div>
+    <h1>Por que três palavras diferentes viram o mesmo número?</h1><p>Um dicionário com duas entradas basta para descobrir o que se perde quando uma palavra recebe o ID de desconhecida.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de dezembro de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch05.png" alt="Quatro palavras seguem para dois IDs. Três delas recebem o mesmo ID.">
+  </div>
+  <div class="copy">
+    <p>Você lê uma frase de quatro palavras, confere os quatro números que o programa devolveu e estranha o final: o mesmo número aparece três vezes seguidas. Será que o laço ficou preso na segunda palavra? Antes de mexer no laço, vale conferir quais respostas o dicionário pode dar.</p>
+<p>No capítulo 5, você escreve seu primeiro programa em Python. Vamos aproveitar a consulta ao vocabulário desse capítulo para acompanhar o caminho de cada palavra. A frase está em inglês para que você possa comparar os IDs com os do livro.</p>
+<h2>Uma saída para a chave ausente</h2>
+<p>Nosso dicionário conhece uma única palavra, escrita em minúsculas. A outra entrada, <code>&lt;UNK&gt;</code>, é um marcador reservado para qualquer palavra desconhecida. O método <code>lower()</code> resolve a diferença entre a inicial maiúscula da frase e a chave registrada. Em seguida, <code>split()</code> separa as palavras pelos espaços em branco.</p>
+<p>Para cada palavra, <code>get</code> procura a chave e devolve o número correspondente. O segundo argumento indica o valor a devolver se a chave faltar. A consulta não cadastra a palavra nova.</p>
+<pre tabindex="0"><code class="language-python">vocab = {&quot;the&quot;: 2, &quot;&lt;UNK&gt;&quot;: 1}
+sentence = &quot;The neural network learns&quot;
+words = sentence.lower().split()
+ids = [vocab.get(word, vocab[&quot;&lt;UNK&gt;&quot;]) for word in words]
+print(ids)
+</code></pre>
+<pre tabindex="0"><code class="language-text">[2, 1, 1, 1]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemplo adaptado do livro <cite>Construa seu primeiro modelo de linguagem de grande porte</cite> · Hasan Degismez</strong>
+      <p>Para testar só o exemplo, copie a célula acima para um notebook novo. No notebook completo, comece pela seção Configuração (Setup). A primeira execução pode baixar pacotes e dados. O Colab não garante acesso a uma GPU. As chamadas a serviços na nuvem são opcionais.</p>
+      
+      <p class="preview">O link para a versão main é só uma prévia. Antes de abrir ou executar o notebook, confira se a revisão do registro corresponde à sua edição. Baixe o arquivo do commit indicado e verifique o SHA-256 da cópia de trabalho com o manifesto conferido, conforme as instruções do registro. <a href="https://github.com/FirstLLM/code/tree/main/releases/pt-br/colab-2026-12-18/">Registro dos arquivos complementares</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/pt-br/ch05.ipynb">Ver o notebook completo do capítulo no Colab ↗</a>
+    </aside>
+    <h2>O que dá para ler de volta?</h2>
+<p>Você sabe que o programa reconheceu a primeira palavra e que as três seguintes ficaram de fora do vocabulário. Mas tente reconstruir a frase só com os números. Como distinguir três termos diferentes de uma única palavra repetida três vezes? As duas situações produzem a mesma sequência. Até a maiúscula inicial se perdeu, dessa vez antes da consulta.</p>
+<p>Essa distinção importa na hora de investigar um erro. Se você guardar apenas os IDs, vai conseguir contar as ocorrências do marcador, mas não descobrir qual palavra ausente aparece com mais frequência. Para isso, conte as palavras desconhecidas enquanto ainda tiver a lista de palavras à mão.</p>
+<p>Experimente acrescentar <code>&quot;network&quot;: 3</code> ao dicionário. Só o terceiro número vai mudar. O resultado será <code>[2, 1, 3, 1]</code>, embora a frase e o laço continuem iguais.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/pt-br-cover.jpg" alt="Capa do livro Construa seu primeiro modelo de linguagem de grande porte" width="800" height="1101">
+  <div><h2>Construa seu primeiro modelo de linguagem de grande porte</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Brazilian-Portuguese">Comprar na Leanpub (PDF e EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      
+      <a rel="next" href="/pt-br/dados-duplicados/">Próximo artigo: Um quarto dos textos se repete. Houve vazamento? →</a>
+      <a href="/pt-br/#articles">Todos os artigos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/pt-br/feed.xml">Feed Atom</a>
+  <a href="/assets/blog/code-license.txt">Licença MIT dos exemplos de código</a>
+  <a href="/#translations">Edições em outros idiomas</a>
+</div></footer>
+</body>
+</html>

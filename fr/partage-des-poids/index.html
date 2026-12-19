@@ -1,0 +1,141 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Une seule matrice pour lire et prédire les jetons · FirstLLM</title>
+  <meta name="description" content="Partagez les poids de deux couches PyTorch pour passer de 80 à 40 paramètres tout en gardant dix scores en sortie.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/svyazyvanie-vesov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/koina-vari/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/pesos-compartidos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/partage-des-poids/">
+  <meta property="og:title" content="Une seule matrice pour lire et prédire les jetons">
+  <meta property="og:description" content="Partagez les poids de deux couches PyTorch pour passer de 80 à 40 paramètres tout en gardant dix scores en sortie.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Une seule matrice pour lire et prédire les jetons">
+  <meta name="twitter:description" content="Partagez les poids de deux couches PyTorch pour passer de 80 à 40 paramètres tout en gardant dix scores en sortie.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Partagez les poids de deux couches PyTorch pour passer de 80 \u00e0 40 param\u00e8tres tout en gardant dix scores en sortie.", "headline": "Une seule matrice pour lire et pr\u00e9dire les jetons", "image": "https://llm.degismez.com/assets/blog/ch11.png", "inLanguage": "fr", "name": "Une seule matrice pour lire et pr\u00e9dire les jetons", "url": "https://llm.degismez.com/fr/partage-des-poids/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/weight-tying/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/agirlik-paylasimi/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/geteilte-gewichte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/svyazyvanie-vesov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/koina-vari/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/pesos-compartidos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/partage-des-poids/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/pesos-compartilhados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 11</div>
+    <h1>Une seule matrice pour lire et prédire les jetons</h1><p>Partagez les poids de deux couches PyTorch pour passer de 80 à 40 paramètres tout en gardant dix scores en sortie.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch11.png" alt="Une seule matrice sert à la fois à lire les vecteurs en entrée et à calculer les scores en sortie.">
+  </div>
+  <div class="copy">
+    <p>Vous ouvrez le modèle et repérez deux tableaux de dix lignes et quatre colonnes. Le premier fournit un vecteur à partir d’un identifiant. Le second fait presque le trajet inverse : il donne dix scores à partir d’un vecteur. Faut-il vraiment apprendre deux fois quarante nombres ?</p>
+<h2>Deux emplois pour les mêmes lignes</h2>
+<p>Dans la tête de prédiction du chapitre 11, chaque ligne correspond à un candidat pour le prochain jeton. Pour noter un candidat, multipliez les composantes de son vecteur par celles de l’état caché, puis additionnez les quatre produits. Répétez ce calcul pour les dix candidats. Vous venez de décrire le travail d’une couche linéaire sans biais.</p>
+<p>À l’entrée, les lignes représentent déjà ces mêmes jetons, dans le même ordre. Utilisez donc directement la table d’entrée pour le calcul de sortie. Inutile de transposer ses poids vous-même : la couche linéaire s’en charge lors du calcul.</p>
+<pre tabindex="0"><code class="language-python">import torch
+from torch import nn
+
+entree = nn.Embedding(10, 4)
+sortie = nn.Linear(4, 10, bias=False)
+couches = nn.ModuleList([entree, sortie])
+
+def compter():
+    return sum(p.numel() for p in couches.parameters())
+
+print(compter())
+sortie.weight = entree.weight
+print(sortie.weight is entree.weight)
+print(compter())
+etat = torch.tensor([1., 0., 0., 0.])
+logits = sortie(etat)
+print(logits.numel())
+assert torch.allclose(logits, entree.weight @ etat)
+</code></pre>
+<pre tabindex="0"><code class="language-text">80
+True
+40
+10
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch11.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Un partage durable ou une simple copie ?</h2>
+<p>La première mesure porte sur les deux couches réunies, avant le partage. Pour la seconde, PyTorch parcourt les paramètres du même ensemble de couches sans compter deux fois le même objet. Entre les deux mesures, une seule affectation a suffi. Le test <code>is</code> vérifie l’identité de l’objet et non l’égalité passagère de deux tableaux de nombres.</p>
+<p>Si vous aviez copié les valeurs, une correction apportée à la table d’entrée aurait pu laisser intacte celle de sortie. Ici, toute modification du paramètre commun concerne les deux usages. Vous économisez la moitié des paramètres de ces deux couches, pas la moitié du Transformer entier. Et les dix scores bruts, ou logits, ne disent encore rien de la qualité des prédictions.</p>
+<h2>Ajoutez un biais</h2>
+<p>Passez à <code>bias=True</code> et ajoutez <code>sortie.bias</code> au produit dans la dernière vérification. La tête possède désormais un nombre supplémentaire par candidat. Vous compterez 90 paramètres avant le partage et 50 après, toujours pour dix scores.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/attention-causale/">← Article précédent: Pourquoi un score nul ne cache-t-il pas le mot suivant ?</a>
+      <a rel="next" href="/fr/prochain-token/">Article suivant: Décaler les cibles sans abîmer les entrées →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

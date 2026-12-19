@@ -1,0 +1,132 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De «Hello» a cinco números y de vuelta · FirstLLM</title>
+  <meta name="description" content="Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.">
+  <link rel="canonical" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <meta property="og:title" content="De «Hello» a cinco números y de vuelta">
+  <meta property="og:description" content="Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="De «Hello» a cinco números y de vuelta">
+  <meta name="twitter:description" content="Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Construye un tokenizador por caracteres y averigua por qu\u00e9 la H recibe el n\u00famero 3 aunque sea la primera letra del saludo.", "headline": "De \u00abHello\u00bb a cinco n\u00fameros y de vuelta", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "es", "name": "De \u00abHello\u00bb a cinco n\u00fameros y de vuelta", "url": "https://llm.degismez.com/es/tokenizador-por-caracteres/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 08</div>
+    <h1>De «Hello» a cinco números y de vuelta</h1><p>Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Caracteres y bloques numerados muestran la correspondencia entre cada símbolo y su ID.">
+  </div>
+  <div class="copy">
+    <p>Si empiezas a numerar por cero y la primera letra de <code>Hello, world!</code> es la <code>H</code>, ¿por qué le toca el 3? Para resolver el acertijo, separa dos operaciones que a menudo hacemos de un tirón: decidir qué número corresponde a cada carácter y recorrer el texto que queremos codificar.</p>
+<p>En el capítulo 8 la clase <code>CharTokenizer</code> se encarga de ambas tareas. Vamos a reproducir el recorrido con los dos diccionarios que usa la clase. Utilizaremos el saludo entero para construir el vocabulario, pero solo la primera palabra para comprobar la ida y vuelta.</p>
+<h2>¿Qué hay antes de la H?</h2>
+<p>Al formar un conjunto con los caracteres del saludo, las tres apariciones de la <code>l</code> ocupan una sola entrada. También cuentan el espacio, la coma y el signo de exclamación. ¿En qué orden los numeramos? Con <code>sorted</code> los colocamos según el valor de su punto de código Unicode. Así no dependemos del orden en que Python recorra el conjunto.</p>
+<p>Primero va el espacio, luego el signo de exclamación y después la coma. Ya tenemos ocupados los puestos cero, uno y dos. Ahora sí le toca el turno a la mayúscula.</p>
+<pre tabindex="0"><code class="language-python">simbolos = sorted(set(&quot;Hello, world!&quot;))
+a_id = {c: i for i, c in enumerate(simbolos)}
+a_texto = {i: c for c, i in a_id.items()}
+palabra = &quot;Hello&quot;
+ids = [a_id[c] for c in palabra]
+resultado = &quot;&quot;.join(a_texto[i] for i in ids)
+print(len(simbolos))
+print(ids)
+print(resultado)
+assert resultado == palabra
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch08.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>Una entrada, dos apariciones</h2>
+<p>Para codificar recorres la palabra original, no el conjunto. Por eso encuentras dos veces seguidas el 6. Al volver, el segundo diccionario recupera una letra por cada número y <code>join</code> las une sin añadir nada entre ellas. Si hubiera un espacio en la entrada, tendría su propio número.</p>
+<p>La prueba solo garantiza la vuelta para esta palabra con este vocabulario. Una <code>h</code> minúscula, por ejemplo, provocaría un error de búsqueda: en el saludo solo aparece la mayúscula.</p>
+<p>Cambia únicamente <code>palabra</code> por <code>&quot;Hello!&quot;</code>. Antes de ejecutar la celda, predice el último número. Será el 1, justo después del espacio en el vocabulario. Seguirás teniendo diez símbolos y recuperarás también la exclamación.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/datos-duplicados/">← Artículo anterior: Dos filas iguales, ¿uno o dos duplicados?</a>
+      <a rel="next" href="/es/tabla-de-embeddings/">Artículo siguiente: ¿Qué fila elige una capa de embeddings? →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

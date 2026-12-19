@@ -1,0 +1,185 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren · FirstLLM</title>
+  <meta name="description" content="Mit kurzen Python-Beispielen findest du heraus, wie aus Text Zahlen werden und wie ein Transformer das nächste Token vorhersagt.">
+  <link rel="canonical" href="https://llm.degismez.com/de/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/de/">
+  <meta property="og:title" content="Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren">
+  <meta property="og:description" content="Mit kurzen Python-Beispielen findest du heraus, wie aus Text Zahlen werden und wie ein Transformer das nächste Token vorhersagt.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren">
+  <meta name="twitter:description" content="Mit kurzen Python-Beispielen findest du heraus, wie aus Text Zahlen werden und wie ein Transformer das nächste Token vorhersagt.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "Mit kurzen Python-Beispielen findest du heraus, wie aus Text Zahlen werden und wie ein Transformer das n\u00e4chste Token vorhersagt.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "de", "name": "Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren", "url": "https://llm.degismez.com/de/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Der FirstLLM-Blog: Sprachmodelle zum Ausprobieren</h1><p>Mit kurzen Python-Beispielen findest du heraus, wie aus Text Zahlen werden und wie ein Transformer das nächste Token vorhersagt.</p>
+    <a class="button" href="#articles">Alle Artikel ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    <p>Baue Schritt für Schritt einen Transformer, prüfe ihn mit den Gewichten von GPT-2 und trainiere dein eigenes kleines Modell mit Texten von Shakespeare.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">Lesetipp</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Kapitel 08 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/zeichen-tokenizer/">Warum das H in «Hello» die Nummer 3 trägt</a></h3>
+    <p>Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 05 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/unbekannte-woerter/">Warum drei verschiedene Wörter dieselbe ID bekommen</a></h3>
+    <p>Ein Wörterbuch mit zwei Einträgen reicht, um einen ganzen Satz zu kodieren, aber beim Rückweg fehlen drei Wörter.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 07 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/doppelte-daten/">Wie viel von deinem Datensatz ist doppelt?</a></h3>
+    <p>An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 09 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/embedding-tabelle/">Was die Embedding-Schicht mit einer Token-ID macht</a></h3>
+    <p>Prüfe mit PyTorch, ob du für dieselbe Token-ID an zwei Stellen einer Folge genau denselben Vektor bekommst.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 10 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/kausale-aufmerksamkeit/">Warum eine Null die Zukunft nicht ausblendet</a></h3>
+    <p>An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 11 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/geteilte-gewichte/">Eine Gewichtsmatrix für Eingabe und Ausgabe</a></h3>
+    <p>Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 12 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/naechstes-token/">Vier Tokens, drei Vorhersagen und eine nötige Kopie</a></h3>
+    <p>Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 13 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/lora-initialisierung/">Warum LoRA am Anfang genau null addiert</a></h3>
+    <p>Baue einen LoRA-Adapter mit 14 trainierbaren Werten und prüfe, warum seine zufällige Initialisierung die Ausgabe der Basisschicht unverändert lässt.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 14 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/few-shot-prompts/">Was drei Filmkritiken im Prompt vormachen</a></h3>
+    <p>Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Kapitel 15 · <time datetime="2026-12-19">19. Dezember 2026</time></div>
+    <h3><a href="/de/ueberlappende-abschnitte/">Was an der Grenze zwischen zwei Textabschnitten verloren geht</a></h3>
+    <p>Verschiebe ein Fenster mit vier Wörtern über einen Text und beobachte, wann zwei benachbarte Wörter wieder im selben Ausschnitt stehen.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

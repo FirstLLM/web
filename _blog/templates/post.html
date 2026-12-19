@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="{{ ui.home }}">{{ ui.blog }}</a> / {{ ui.chapter }} {{ post.number }}</div>
+    <h1>{{ post.title }}</h1><p>{{ post.summary }}</p>
+    <strong>{{ author }}</strong> · <time datetime="{{ post.published }}">{{ post.display }}</time>
+    <img width="1200" height="630" src="{{ post.image }}" alt="{{ post.alt }}">
+  </div>
+  <div class="copy">
+    {{ post.example|safe }}
+    <aside class="lab">
+      <strong>{{ ui.adapted }} <cite>{{ ui.book }}</cite> · {{ author }}</strong>
+      <p>{{ ui.setup }}</p>
+      {% if ui.release is defined %}
+      <p class="preview">{{ ui.preview }} <a href="{{ ui.release }}">{{ ui.record }}</a></p>
+      {% endif %}
+      <a class="button" href="{{ post.colab }}">{{ ui.colab }} ↗</a>
+    </aside>
+    {{ post.discussion|safe }}
+    {{ book(true) }}
+    <nav class="series">
+      {% if previous %}<a rel="prev" href="{{ previous.url }}">← {{ ui.previous }}: {{ previous.title }}</a>{% endif %}
+      {% if following %}<a rel="next" href="{{ following.url }}">{{ ui.next }}: {{ following.title }} →</a>{% endif %}
+      <a href="{{ ui.home }}#articles">{{ ui.articles }}</a>
+    </nav>
+  </div>
+</article>
+{% endblock %}

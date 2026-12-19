@@ -1,0 +1,137 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eine Gewichtsmatrix für Eingabe und Ausgabe · FirstLLM</title>
+  <meta name="description" content="Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.">
+  <link rel="canonical" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/svyazyvanie-vesov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/koina-vari/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/pesos-compartidos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/geteilte-gewichte/">
+  <meta property="og:title" content="Eine Gewichtsmatrix für Eingabe und Ausgabe">
+  <meta property="og:description" content="Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Eine Gewichtsmatrix für Eingabe und Ausgabe">
+  <meta name="twitter:description" content="Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Mit dem Python-Operator \u00abis\u00bb pr\u00fcfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.", "headline": "Eine Gewichtsmatrix f\u00fcr Eingabe und Ausgabe", "image": "https://llm.degismez.com/assets/blog/ch11.png", "inLanguage": "de", "name": "Eine Gewichtsmatrix f\u00fcr Eingabe und Ausgabe", "url": "https://llm.degismez.com/de/geteilte-gewichte/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/weight-tying/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/agirlik-paylasimi/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/geteilte-gewichte/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/svyazyvanie-vesov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/koina-vari/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/pesos-compartidos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/partage-des-poids/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/pesos-compartilhados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 11</div>
+    <h1>Eine Gewichtsmatrix für Eingabe und Ausgabe</h1><p>Mit dem Python-Operator «is» prüfst du, ob zwei PyTorch-Schichten wirklich dieselben 40 Gewichte verwenden.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch11.png" alt="Zwei Pfeilrichtungen zeigen, wie Eingabe und Ausgabe dieselbe Gewichtsmatrix nutzen.">
+  </div>
+  <div class="copy">
+    <p>Du zählst in der Eingabeschicht 40 Gewichte und im Ausgabekopf noch einmal 40. PyTorch meldet für beide zusammen aber nur 40. Wo ist die andere Hälfte geblieben?</p>
+<p>Kapitel 11 nutzt beim Bau des Transformers einen Trick namens <em>Weight Tying</em>. Die Idee lässt sich schon ohne einen einzigen Attention-Kopf prüfen. Dafür brauchst du nur ein Vokabular mit zehn Tokens und eine Darstellung mit vier Zahlen pro Token.</p>
+<h2>Die gleiche Zeile zweimal nutzen</h2>
+<p>Am Eingang dient jede Zeile der Tabelle als Vektor für eine bestimmte ID. Am Ausgang liegt ein Vektor mit vier Werten vor. Um für jedes mögliche nächste Token einen Score zu berechnen, bildet die lineare Schicht das Skalarprodukt des Vektors mit jeder ihrer zehn Gewichtszeilen. Diese zehn noch nicht in Wahrscheinlichkeiten umgerechneten Scores heissen Logits.</p>
+<p>Wir verzichten auf einen zusätzlichen Bias und fassen beide Schichten in einer gemeinsamen Liste von Modulen zusammen. So kannst du PyTorch die Parameter vor und nach der entscheidenden Zuweisung zählen lassen.</p>
+<pre tabindex="0"><code class="language-python">import torch
+from torch import nn
+
+embedding = nn.Embedding(10, 4)
+head = nn.Linear(4, 10, bias=False)
+layers = nn.ModuleList([embedding, head])
+
+def count():
+    return sum(p.numel() for p in layers.parameters())
+
+print(&quot;Vorher:&quot;, count())
+head.weight = embedding.weight
+print(&quot;Dasselbe Objekt:&quot;, head.weight is embedding.weight)
+print(&quot;Nachher:&quot;, count())
+logits = head(embedding(torch.tensor(3)))
+print(&quot;Logits:&quot;, logits.numel())
+</code></pre>
+<pre tabindex="0"><code class="language-text">Vorher: 80
+Dasselbe Objekt: True
+Nachher: 40
+Logits: 10
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch11.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Gleich oder identisch?</h2>
+<p>Eine Kopie der Tabelle hätte zunächst genau dieselben Zahlen enthalten. Beim nächsten Trainingsschritt hätten sich die beiden Tabellen aber schon unterschiedlich entwickeln können. Der Operator <code>is</code> prüft etwas Strengeres als die Übereinstimmung der Zahlen: Beide Namen müssen auf dasselbe Objekt verweisen. Dann wirkt sich eine Änderung an einer Zeile auf beide Aufgaben aus.</p>
+<p>Die Zahl der Logits hat sich dabei nicht halbiert. Nach wie vor gibt es für jedes Token einen Wert. In unserem Versuch geben wir den nachgeschlagenen Vektor direkt an den Ausgabekopf weiter. Im Transformer liegen dazwischen die Blöcke, die Informationen aus dem Kontext einarbeiten. Die zehn Werte hier sind deshalb noch keine brauchbare Vorhersage.</p>
+<p>Kommentiere die Zuweisung an <code>head.weight</code> aus. Die Identitätsprüfung ergibt nun <code>False</code>. Du solltest zweimal 80 Gewichte zählen und am Ende trotzdem wieder zehn Logits erhalten.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/kausale-aufmerksamkeit/">← Vorheriger Artikel: Warum eine Null die Zukunft nicht ausblendet</a>
+      <a rel="next" href="/de/naechstes-token/">Nächster Artikel: Vier Tokens, drei Vorhersagen und eine nötige Kopie →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

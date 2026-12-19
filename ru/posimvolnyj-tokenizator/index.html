@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как превратить слово в числа и собрать его обратно · FirstLLM</title>
+  <meta name="description" content="Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <meta property="og:title" content="Как превратить слово в числа и собрать его обратно">
+  <meta property="og:description" content="Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как превратить слово в числа и собрать его обратно">
+  <meta name="twitter:description" content="Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0421\u043e\u0441\u0442\u0430\u0432\u0438\u043c \u0441\u043b\u043e\u0432\u0430\u0440\u044c \u0438\u0437 \u0434\u0435\u0441\u044f\u0442\u0438 \u0441\u0438\u043c\u0432\u043e\u043b\u043e\u0432, \u0437\u0430\u043a\u043e\u0434\u0438\u0440\u0443\u0435\u043c Hello \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u043c, \u0447\u0442\u043e \u043f\u0440\u0438 \u043e\u0431\u0440\u0430\u0442\u043d\u043e\u043c \u043f\u0440\u0435\u043e\u0431\u0440\u0430\u0437\u043e\u0432\u0430\u043d\u0438\u0438 \u043e\u0431\u0435 \u0431\u0443\u043a\u0432\u044b l \u043e\u0441\u0442\u0430\u043b\u0438\u0441\u044c \u043d\u0430 \u043c\u0435\u0441\u0442\u0435.", "headline": "\u041a\u0430\u043a \u043f\u0440\u0435\u0432\u0440\u0430\u0442\u0438\u0442\u044c \u0441\u043b\u043e\u0432\u043e \u0432 \u0447\u0438\u0441\u043b\u0430 \u0438 \u0441\u043e\u0431\u0440\u0430\u0442\u044c \u0435\u0433\u043e \u043e\u0431\u0440\u0430\u0442\u043d\u043e", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "ru", "name": "\u041a\u0430\u043a \u043f\u0440\u0435\u0432\u0440\u0430\u0442\u0438\u0442\u044c \u0441\u043b\u043e\u0432\u043e \u0432 \u0447\u0438\u0441\u043b\u0430 \u0438 \u0441\u043e\u0431\u0440\u0430\u0442\u044c \u0435\u0433\u043e \u043e\u0431\u0440\u0430\u0442\u043d\u043e", "url": "https://llm.degismez.com/ru/posimvolnyj-tokenizator/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 08</div>
+    <h1>Как превратить слово в числа и собрать его обратно</h1><p>Составим словарь из десяти символов, закодируем Hello и проверим, что при обратном преобразовании обе буквы l остались на месте.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Каждому символу соответствует свой пронумерованный блок.">
+  </div>
+  <div class="copy">
+    <p>В слове <code>Hello</code> пять букв, но разных среди них всего четыре. Если при составлении словаря убрать повторы, откуда при расшифровке возьмётся вторая <code>l</code>? Чтобы ответить, проследим, на каком шаге мы читаем словарь, а на каком — само слово.</p>
+<p>В главе 8 вы создаёте посимвольный токенизатор. Воспользуемся тем же приветствием, что и в книге. Для словаря нам понадобится вся строка с запятой и восклицательным знаком, а для первой проверки хватит одного слова.</p>
+<h2>Почему у первой буквы номер три</h2>
+<p>Сначала соберём все разные символы в множество. Пробел тоже считается. Порядок обхода множества нам не подходит: при следующем запуске он может измениться. Отсортируем символы по их кодам в Юникоде и пронумеруем с нуля. Перед заглавной <code>H</code> в этом списке окажутся пробел, восклицательный знак и запятая.</p>
+<p>Заведём два словаря. В первом по символу можно найти его номер. Во втором ключом служит номер, а значением — сам символ. Чтобы при построении второй таблицы не перепутать порядок, просто поменяем местами ключ и значение в каждой паре из первой.</p>
+<pre tabindex="0"><code class="language-python">chars = sorted(set(&quot;Hello, world!&quot;))
+char_to_id = {c: i for i, c in enumerate(chars)}
+id_to_char = {i: c for c, i in char_to_id.items()}
+word = &quot;Hello&quot;
+ids = [char_to_id[c] for c in word]
+restored = &quot;&quot;.join(id_to_char[i] for i in ids)
+print(len(chars))
+print(ids)
+print(restored)
+assert restored == word
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch08.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <h2>Одна запись, два обращения</h2>
+<p>Посмотрите на две шестёрки в середине списка. Когда мы кодируем слово, мы перебираем его буквы по порядку, не пропуская повторов. В словаре всего одна запись для <code>l</code>, но обращаемся мы к ней дважды. При чтении номеров в обратном словаре тоже дважды находим одну и ту же букву. Метод <code>join</code> склеивает найденные символы без разделителя.</p>
+<p>Проверка в последней строке сравнивает восстановленное слово с исходным, вплоть до регистра. Она ничего не обещает для букв, которых в приветствии не было. Например, строчную <code>h</code> наш токенизатор пока не знает.</p>
+<p>Замените только значение <code>word</code> на <code>&quot;Hello!&quot;</code>. Словарь останется прежним, к списку чисел справа добавится единица, а в конце восстановленного слова появится восклицательный знак. Хотя при первом опыте мы его не кодировали, место в словаре он получил с самого начала.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/ru/dublikaty-dannyh/">← Предыдущая статья: Как посчитать дубликаты и не пропустить утечку</a>
+      <a rel="next" href="/ru/tablica-embeddingov/">Следующая статья: Как слой эмбеддингов находит вектор токена →</a>
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

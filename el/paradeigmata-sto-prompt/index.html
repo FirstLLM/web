@@ -1,0 +1,149 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Μία κριτική χωρίς απάντηση · FirstLLM</title>
+  <meta name="description" content="Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.">
+  <link rel="canonical" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <meta property="og:title" content="Μία κριτική χωρίς απάντηση">
+  <meta property="og:description" content="Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Μία κριτική χωρίς απάντηση">
+  <meta name="twitter:description" content="Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u03a3\u03cd\u03b3\u03ba\u03c1\u03b9\u03bd\u03b5 \u03b4\u03cd\u03bf \u03c0\u03c1\u03bf\u03c4\u03c1\u03bf\u03c0\u03ad\u03c2 \u03b3\u03b9\u03b1 \u03ba\u03c1\u03b9\u03c4\u03b9\u03ba\u03ad\u03c2 \u03c4\u03b1\u03b9\u03bd\u03b9\u03ce\u03bd, \u03c4\u03b7 \u03bc\u03af\u03b1 \u03bc\u03b5 \u03ad\u03bd\u03b1 \u03bb\u03c5\u03bc\u03ad\u03bd\u03bf \u03c0\u03b1\u03c1\u03ac\u03b4\u03b5\u03b9\u03b3\u03bc\u03b1 \u03ba\u03b1\u03b9 \u03c4\u03b7\u03bd \u03ac\u03bb\u03bb\u03b7 \u03bc\u03b5 \u03c4\u03c1\u03af\u03b1, \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03ba\u03b1\u03bb\u03ad\u03c3\u03b5\u03b9\u03c2 \u03bc\u03bf\u03bd\u03c4\u03ad\u03bb\u03bf.", "headline": "\u039c\u03af\u03b1 \u03ba\u03c1\u03b9\u03c4\u03b9\u03ba\u03ae \u03c7\u03c9\u03c1\u03af\u03c2 \u03b1\u03c0\u03ac\u03bd\u03c4\u03b7\u03c3\u03b7", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "el", "name": "\u039c\u03af\u03b1 \u03ba\u03c1\u03b9\u03c4\u03b9\u03ba\u03ae \u03c7\u03c9\u03c1\u03af\u03c2 \u03b1\u03c0\u03ac\u03bd\u03c4\u03b7\u03c3\u03b7", "url": "https://llm.degismez.com/el/paradeigmata-sto-prompt/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 14</div>
+    <h1>Μία κριτική χωρίς απάντηση</h1><p>Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Τρία συννεφάκια με συμπληρωμένες απαντήσεις και ένα τέταρτο με κενή θέση για την απάντηση.">
+  </div>
+  <div class="copy">
+    <p>«Υπέροχη μουσική, αλλά η πλοκή με κούρασε». Αν σου ζητήσω να σχολιάσεις αυτή την κριτική, ίσως μου εξηγήσεις τι άρεσε στον θεατή και τι τον ενόχλησε. Αν όμως περιμένω να συμπληρώσεις ένα πεδίο με μία μόνο λέξη, πώς θα σου δείξω τι εννοώ;</p>
+<p>Στο Κεφάλαιο 14 δοκιμάζεις μια προτροπή με λίγα παραδείγματα. Η ιδέα είναι να δείξεις την εργασία ήδη λυμένη για άλλες κριτικές. Στην τελευταία επαναλαμβάνεις την ίδια διάταξη, αλλά σταματάς ακριβώς εκεί που θα άρχιζε η απάντηση.</p>
+<h2>Κράτησε σταθερή τη νέα κριτική</h2>
+<p>Γράψε κάθε λυμένο παράδειγμα ως ζευγάρι. Το πρώτο στοιχείο είναι τα λόγια του θεατή και το δεύτερο το συναίσθημα που εκφράζουν. Η συνάρτηση που ακολουθεί παίρνει όσα ζευγάρια της δώσεις και προσθέτει στο τέλος την ίδια νέα κριτική. Έτσι μπορείς να διαβάσεις τις δύο προτροπές όπως ακριβώς θα τις έστελνες σε ένα μοντέλο.</p>
+<pre tabindex="0"><code class="language-python">examples = [
+    (&quot;Θα την ξανάβλεπα απόψε!&quot;, &quot;θετικό&quot;),
+    (&quot;Με το ζόρι έμεινα ως το τέλος.&quot;, &quot;αρνητικό&quot;),
+    (&quot;Ούτε καλή ούτε κακή.&quot;, &quot;ουδέτερο&quot;),
+]
+review = &quot;Υπέροχη μουσική, αλλά η πλοκή με κούρασε.&quot;
+
+def prompt(pairs):
+    lines = [&quot;Ποιο συναίσθημα εκφράζει η κριτική της ταινίας;&quot;]
+    for text, label in pairs:
+        lines.extend([f&quot;Κριτική: {text}&quot;, f&quot;Συναίσθημα: {label}&quot;])
+    lines.extend([f&quot;Κριτική: {review}&quot;, &quot;Συναίσθημα:&quot;])
+    return &quot;\n&quot;.join(lines)
+
+print(prompt(examples[:1]))
+print()
+print(prompt(examples))
+</code></pre>
+<pre tabindex="0"><code class="language-text">Ποιο συναίσθημα εκφράζει η κριτική της ταινίας;
+Κριτική: Θα την ξανάβλεπα απόψε!
+Συναίσθημα: θετικό
+Κριτική: Υπέροχη μουσική, αλλά η πλοκή με κούρασε.
+Συναίσθημα:
+
+Ποιο συναίσθημα εκφράζει η κριτική της ταινίας;
+Κριτική: Θα την ξανάβλεπα απόψε!
+Συναίσθημα: θετικό
+Κριτική: Με το ζόρι έμεινα ως το τέλος.
+Συναίσθημα: αρνητικό
+Κριτική: Ούτε καλή ούτε κακή.
+Συναίσθημα: ουδέτερο
+Κριτική: Υπέροχη μουσική, αλλά η πλοκή με κούρασε.
+Συναίσθημα:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch14.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <h2>Τι μαθαίνεις διαβάζοντας τις ετικέτες;</h2>
+<p>Στην πρώτη εκδοχή βλέπεις πού μπαίνει η απάντηση και πόσο σύντομη είναι. Δεν βλέπεις όμως πώς θα χαρακτήριζες μια ταινία που άφησε τον θεατή αδιάφορο. Στη δεύτερη εκδοχή υπάρχει και τέτοιο παράδειγμα. Το «ουδέτερο» ξεχωρίζει τώρα από το «αρνητικό» και το «θετικό».</p>
+<p>Μένει μια ουσιαστική ασάφεια. Είναι το ίδιο να μην έχεις ιδιαίτερη γνώμη για μια ταινία και να σου αρέσει πολύ η μουσική της αλλά να βαριέσαι την ιστορία; Ούτε η δεύτερη προτροπή δείχνει ρητά πώς χειρίζεσαι μια ανάμεικτη κριτική.</p>
+<p>Το κελί φτιάχνει μόνο κείμενο. Δεν ζητά πρόβλεψη και δεν μετρά αν με τρία παραδείγματα θα πάρεις περισσότερες σωστές απαντήσεις. Για να το κρίνεις αυτό, θα χρειαζόσουν νέες κριτικές με γνωστές ετικέτες και σαφή κανόνα για τις αμφίβολες περιπτώσεις.</p>
+<p>Δοκίμασε να προσθέσεις στο τέλος της λίστας το ζευγάρι <code>(&quot;Γέλασα πολύ, μα το τέλος με απογοήτευσε.&quot;, &quot;ανάμεικτο&quot;)</code>. Η πρώτη προτροπή θα μείνει ίδια. Η δεύτερη θα δείχνει πλέον τέσσερις δυνατές ετικέτες, αλλά το τελευταίο πεδίο θα παραμείνει κενό.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/archikopoiisi-lora/">← Προηγούμενο άρθρο: Γιατί η LoRA ξεκινά με μηδενική διόρθωση;</a>
+      <a rel="next" href="/el/epikalypsi-tmimaton/">Επόμενο άρθρο: Όταν μια απάντηση κόβεται στα δύο →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

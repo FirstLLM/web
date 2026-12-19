@@ -1,0 +1,124 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does a 25% duplicate rate count? · FirstLLM</title>
+  <meta name="description" content="Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.">
+  <link rel="canonical" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/tekrarlanan-veriler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/dublikaty-dannyh/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/donnees-en-double/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:title" content="What does a 25% duplicate rate count?">
+  <meta property="og:description" content="Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What does a 25% duplicate rate count?">
+  <meta name="twitter:description" content="Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Count extra copies in four documents, then check whether the repeated text crosses a train\u2013test boundary.", "headline": "What does a 25% duplicate rate count?", "image": "https://llm.degismez.com/assets/blog/ch07.png", "inLanguage": "en", "name": "What does a 25% duplicate rate count?", "url": "https://llm.degismez.com/en/duplicate-data/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/duplicate-data/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/tekrarlanan-veriler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/doppelte-daten/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/dublikaty-dannyh/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/diplotypa-dedomena/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/datos-duplicados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/donnees-en-double/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/dados-duplicados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 07</div>
+    <h1>What does a 25% duplicate rate count?</h1><p>Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch07.png" alt="Four document cards carry three distinct patterns, with one pattern repeated.">
+  </div>
+  <div class="copy">
+    <p>Two of your four documents match. Would you report a duplicate rate of 50% or 25%? Both numbers describe something useful. Half the documents belong to a matching pair. But if you want to keep one copy of every distinct document, only a quarter of the collection needs to go.</p>
+<p>Chapter 7 uses the second definition when checking a cleaned dataset. Its <code>duplicate_rate</code> function works with fingerprints of text chunks. Here the documents are short enough to compare directly. Treat each string as a complete document, even though it’s only one word long.</p>
+<h2>Count the copies you could drop</h2>
+<p>A Python set keeps one instance of each distinct value. Divide its size by the original count to find the fraction you’d retain. Subtract that fraction from one to get the share you could discard. For this calculation you need at least one document.</p>
+<pre tabindex="0"><code class="language-python">docs = [&quot;alpha&quot;, &quot;beta&quot;, &quot;alpha&quot;, &quot;gamma&quot;]
+duplicate_rate = 1 - len(set(docs)) / len(docs)
+print(f&quot;{duplicate_rate:.0%}&quot;)
+
+train, test = docs[:2], docs[2:]
+print(sorted(set(train) &amp; set(test)))
+</code></pre>
+<pre tabindex="0"><code class="language-text">25%
+['alpha']
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch07.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Ask which side saw the answer</h2>
+<p>Look at the first two documents as training material and the last two as a test. Neither pair contains a repeat. You could run the duplicate check on each split separately, get zero twice and still have a problem.</p>
+<p>The second line of output names the problem. The intersection operator <code>&amp;</code> finds text present on both sides. A model could get credit on the test for remembering <code>alpha</code> from training. This check flags exposure, though it can’t tell you whether the model actually memorized anything. It also misses near matches such as a paragraph with one sentence rewritten.</p>
+<p>Move the split one place to the right: use <code>docs[:3]</code> and <code>docs[3:]</code>. The overall rate should stay at 25%, but the intersection should print as <code>[]</code>. Both copies now sit in training.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/unknown-words/">← Previous article: Where did three different words go?</a>
+      <a rel="next" href="/en/character-tokenizer/">Next article: Turn Hello into five numbers and back →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

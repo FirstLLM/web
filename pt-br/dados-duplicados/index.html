@@ -1,0 +1,125 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Um quarto dos textos se repete. Houve vazamento? · FirstLLM</title>
+  <meta name="description" content="Conte as cópias extras em quatro registros e mude a divisão entre treino e validação sem alterar a taxa de duplicatas.">
+  <link rel="canonical" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Feed Atom" href="https://llm.degismez.com/pt-br/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/tekrarlanan-veriler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/dublikaty-dannyh/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/donnees-en-double/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <meta property="og:title" content="Um quarto dos textos se repete. Houve vazamento?">
+  <meta property="og:description" content="Conte as cópias extras em quatro registros e mude a divisão entre treino e validação sem alterar a taxa de duplicatas.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Um quarto dos textos se repete. Houve vazamento?">
+  <meta name="twitter:description" content="Conte as cópias extras em quatro registros e mude a divisão entre treino e validação sem alterar a taxa de duplicatas.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Conte as c\u00f3pias extras em quatro registros e mude a divis\u00e3o entre treino e valida\u00e7\u00e3o sem alterar a taxa de duplicatas.", "headline": "Um quarto dos textos se repete. Houve vazamento?", "image": "https://llm.degismez.com/assets/blog/ch07.png", "inLanguage": "pt-BR", "name": "Um quarto dos textos se repete. Houve vazamento?", "url": "https://llm.degismez.com/pt-br/dados-duplicados/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/pt-br/">Blog</a>
+  <a href="/pt-br/#book">Livro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/duplicate-data/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/tekrarlanan-veriler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/doppelte-daten/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/dublikaty-dannyh/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/diplotypa-dedomena/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/datos-duplicados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/donnees-en-double/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/dados-duplicados/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/pt-br/">Blog</a> / Capítulo 07</div>
+    <h1>Um quarto dos textos se repete. Houve vazamento?</h1><p>Conte as cópias extras em quatro registros e mude a divisão entre treino e validação sem alterar a taxa de duplicatas.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de dezembro de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch07.png" alt="Entre quatro fichas de documentos, duas têm o mesmo desenho.">
+  </div>
+  <div class="copy">
+    <p>Você recebe quatro registros e percebe que dois têm o mesmo texto. Ao rodar a verificação do capítulo 7, a taxa de duplicatas dá 25%. Por que não 50%, se a repetição envolve dois dos quatro registros?</p>
+<p>A diferença está na pergunta. Para saber quantos registros fazem parte de um grupo repetido, você contaria os dois. Para saber quantos poderia retirar mantendo uma cópia de cada texto, conte apenas o que sobra. É essa segunda conta que a função <code>duplicate_rate</code> faz na preparação dos dados.</p>
+<h2>Faça a conta pelo complemento</h2>
+<p>Escreva cada texto em uma ficha. Agora empilhe as fichas iguais. A quantidade de pilhas corresponde ao número de textos distintos, que o Python calcula com <code>len(set(texts))</code>. Divida esse número pelo total de fichas para descobrir a fração que você manteria. Subtraia essa fração de um para obter a parte que sairia.</p>
+<pre tabindex="0"><code class="language-python">def duplicate_rate(texts):
+    return 1 - len(set(texts)) / len(texts) if texts else 0.0
+
+texts = [&quot;alpha&quot;, &quot;beta&quot;, &quot;alpha&quot;, &quot;gamma&quot;]
+print(f&quot;{duplicate_rate(texts):.0%}&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">25%
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemplo adaptado do livro <cite>Construa seu primeiro modelo de linguagem de grande porte</cite> · Hasan Degismez</strong>
+      <p>Para testar só o exemplo, copie a célula acima para um notebook novo. No notebook completo, comece pela seção Configuração (Setup). A primeira execução pode baixar pacotes e dados. O Colab não garante acesso a uma GPU. As chamadas a serviços na nuvem são opcionais.</p>
+      
+      <p class="preview">O link para a versão main é só uma prévia. Antes de abrir ou executar o notebook, confira se a revisão do registro corresponde à sua edição. Baixe o arquivo do commit indicado e verifique o SHA-256 da cópia de trabalho com o manifesto conferido, conforme as instruções do registro. <a href="https://github.com/FirstLLM/code/tree/main/releases/pt-br/colab-2026-12-18/">Registro dos arquivos complementares</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/pt-br/ch07.ipynb">Ver o notebook completo do capítulo no Colab ↗</a>
+    </aside>
+    <p>São três pilhas e quatro fichas. Se a lista estiver vazia, a função devolve zero por convenção, sem tentar dividir por zero. E só agrupa textos exatamente iguais: um espaço a mais no fim já cria outra pilha.</p>
+<h2>Descubra onde ficaram as cópias</h2>
+<p>Imagine que os dois primeiros registros foram para o treino e os dois últimos para a validação. Cada conjunto, examinado separadamente, tem taxa zero. Ainda assim, o modelo será avaliado em um texto que já viu no treino. Esse vazamento pode dar uma impressão enganosa de como ele se sai com textos novos.</p>
+<p>Na prática, guarde a origem de cada registro. Se um documento deu origem a vários trechos parecidos, mantenha o grupo no mesmo conjunto, mesmo quando os trechos não forem idênticos.</p>
+<p>Agora troque o segundo registro de lugar com o terceiro e mantenha o corte depois do segundo. A taxa geral continuará em 25%, mas as duas cópias ficarão no treino. Nenhum texto idêntico atravessará a divisão.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/pt-br-cover.jpg" alt="Capa do livro Construa seu primeiro modelo de linguagem de grande porte" width="800" height="1101">
+  <div><h2>Construa seu primeiro modelo de linguagem de grande porte</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Brazilian-Portuguese">Comprar na Leanpub (PDF e EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/pt-br/palavras-desconhecidas/">← Artigo anterior: Por que três palavras diferentes viram o mesmo número?</a>
+      <a rel="next" href="/pt-br/tokenizador-de-caracteres/">Próximo artigo: Como transformar Hello em cinco números e voltar ao texto →</a>
+      <a href="/pt-br/#articles">Todos os artigos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/pt-br/feed.xml">Feed Atom</a>
+  <a href="/assets/blog/code-license.txt">Licença MIT dos exemplos de código</a>
+  <a href="/#translations">Edições em outros idiomas</a>
+</div></footer>
+</body>
+</html>

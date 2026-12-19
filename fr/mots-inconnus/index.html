@@ -1,0 +1,126 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trois mots différents, un seul identifiant · FirstLLM</title>
+  <meta name="description" content="Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu’il efface.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/mots-inconnus/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/unknown-words/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/bilinmeyen-kelimeler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/unbekannte-woerter/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/neznakomye-slova/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/agnostes-lexeis/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/palabras-desconocidas/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/mots-inconnus/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/unknown-words/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/mots-inconnus/">
+  <meta property="og:title" content="Trois mots différents, un seul identifiant">
+  <meta property="og:description" content="Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu’il efface.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trois mots différents, un seul identifiant">
+  <meta name="twitter:description" content="Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu’il efface.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu\u2019il efface.", "headline": "Trois mots diff\u00e9rents, un seul identifiant", "image": "https://llm.degismez.com/assets/blog/ch05.png", "inLanguage": "fr", "name": "Trois mots diff\u00e9rents, un seul identifiant", "url": "https://llm.degismez.com/fr/mots-inconnus/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/unknown-words/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/bilinmeyen-kelimeler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/unbekannte-woerter/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/neznakomye-slova/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/agnostes-lexeis/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/palabras-desconocidas/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/mots-inconnus/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/palavras-desconhecidas/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 05</div>
+    <h1>Trois mots différents, un seul identifiant</h1><p>Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu’il efface.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch05.png" alt="Quatre mots aboutissent à deux identifiants, dont un commun aux trois mots inconnus.">
+  </div>
+  <div class="copy">
+    <p>Votre programme affiche trois fois le nombre 1 à la suite. Auriez-vous lu trois fois le même mot ? Reprenez la phrase du chapitre 5, « The neural network learns ». Aucun de ses quatre mots ne se répète. Pour comprendre le résultat, il faut regarder le vocabulaire, pas la boucle.</p>
+<h2>Une place pour l’inconnu</h2>
+<p>Imaginez que vous ayez dressé votre liste de mots à partir de quelques phrases seulement. Vous y avez rencontré l’article anglais <code>the</code>, mais aucun des trois mots qui le suivent ici. De tout le dictionnaire du chapitre, gardez donc les deux entrées utiles à cet essai : l’article et le jeton spécial <code>&lt;UNK&gt;</code>, réservé aux mots inconnus.</p>
+<p>Commencez par passer la phrase en minuscules pour que la majuscule initiale ne fasse pas échouer la première recherche. La méthode <code>split()</code> découpe ensuite la chaîne aux espaces. Pour chaque mot, demandez son identifiant au dictionnaire. Avec un accès direct par crochets, Python s’arrêterait dès le deuxième mot. La méthode <code>get</code> vous permet de préciser quoi renvoyer en l’absence de la clé.</p>
+<pre tabindex="0"><code class="language-python">vocab = {&quot;the&quot;: 2, &quot;&lt;UNK&gt;&quot;: 1}
+phrase = &quot;The neural network learns&quot;
+mots = phrase.lower().split()
+ids = [vocab.get(mot, vocab[&quot;&lt;UNK&gt;&quot;]) for mot in mots]
+print(ids)
+assert ids == [2, 1, 1, 1]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[2, 1, 1, 1]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch05.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Que reste-t-il de la phrase ?</h2>
+<p>Vous pouvez encore compter les mots et situer l’article. En revanche, si l’on vous donne uniquement la liste des nombres et le dictionnaire, impossible de retrouver le verbe. Vous ne pouvez même pas savoir si les mots inconnus étaient différents. La phrase inventée « The network network network » aurait produit exactement la même liste.</p>
+<p>Le passage en minuscules a aussi effacé une information, cette fois sur le premier mot : la liste ne dit plus si la phrase commençait par une majuscule. Agrandir le vocabulaire ne réparera pas cette perte.</p>
+<h2>À vous de choisir la prochaine entrée</h2>
+<p>Ajoutez <code>&quot;network&quot;: 3</code> au dictionnaire et relancez la cellule en adaptant la vérification finale. Seul le troisième nombre changera : vous obtiendrez <code>[2, 1, 3, 1]</code>. Le jeton de remplacement restera utile aux deux autres positions.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      
+      <a rel="next" href="/fr/donnees-en-double/">Article suivant: Deux exemplaires, combien de doublons ? →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

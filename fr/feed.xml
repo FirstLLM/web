@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr">
+  <title>Les ateliers du blog FirstLLM</title>
+  <id>https://llm.degismez.com/fr/</id>
+  <link href="https://llm.degismez.com/fr/" />
+  <link rel="self" href="https://llm.degismez.com/fr/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/fr/mots-inconnus/</id>
+    <link href="https://llm.degismez.com/fr/mots-inconnus/" />
+    <title>Trois mots différents, un seul identifiant</title>
+    <summary>Un dictionnaire Python suffit pour voir ce que le jeton de remplacement conserve et ce qu’il efface.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/donnees-en-double/</id>
+    <link href="https://llm.degismez.com/fr/donnees-en-double/" />
+    <title>Deux exemplaires, combien de doublons ?</title>
+    <summary>Calculez le taux de doublons de quatre textes, puis cherchez une fuite entre entraînement et test.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/tokenisation-par-caractere/</id>
+    <link href="https://llm.degismez.com/fr/tokenisation-par-caractere/" />
+    <title>Comment retrouver « Hello » à partir de cinq nombres ?</title>
+    <summary>Construisez un segmenteur réversible et découvrez pourquoi le premier caractère de la phrase reçoit le numéro 3.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/table-de-plongements/</id>
+    <link href="https://llm.degismez.com/fr/table-de-plongements/" />
+    <title>Un jeton répété donne-t-il deux vecteurs identiques ?</title>
+    <summary>Donnez trois identifiants à PyTorch et vérifiez que chaque vecteur provient de la ligne attendue dans la table.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/attention-causale/</id>
+    <link href="https://llm.degismez.com/fr/attention-causale/" />
+    <title>Pourquoi un score nul ne cache-t-il pas le mot suivant ?</title>
+    <summary>Sur une grille de quatre positions, appliquez le masque causal avant la normalisation pour donner un poids nul au futur.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/partage-des-poids/</id>
+    <link href="https://llm.degismez.com/fr/partage-des-poids/" />
+    <title>Une seule matrice pour lire et prédire les jetons</title>
+    <summary>Partagez les poids de deux couches PyTorch pour passer de 80 à 40 paramètres tout en gardant dix scores en sortie.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/prochain-token/</id>
+    <link href="https://llm.degismez.com/fr/prochain-token/" />
+    <title>Décaler les cibles sans abîmer les entrées</title>
+    <summary>Préparez trois prédictions à partir de quatre jetons et vérifiez qu’une cible masquée ne modifie pas le texte de départ.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/initialisation-lora/</id>
+    <link href="https://llm.degismez.com/fr/initialisation-lora/" />
+    <title>LoRA : ajouter quatorze paramètres sans changer la sortie</title>
+    <summary>Initialisez les deux matrices d’un adaptateur de faible rang et mesurez sa correction avant tout entraînement.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/prompts-avec-exemples/</id>
+    <link href="https://llm.degismez.com/fr/prompts-avec-exemples/" />
+    <title>Une critique de film à classer : un ou trois exemples ?</title>
+    <summary>Assemblez deux consignes en Python pour comparer les réponses montrées au modèle et la place laissée à sa prédiction.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/fr/chevauchement-des-segments/</id>
+    <link href="https://llm.degismez.com/fr/chevauchement-des-segments/" />
+    <title>Quand la réponse tombe entre deux passages</title>
+    <summary>Faites glisser une fenêtre de quatre mots et observez comment un mot en commun relie deux extraits.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shift the targets without changing the inputs · FirstLLM</title>
+  <meta name="description" content="Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.">
+  <link rel="canonical" href="https://llm.degismez.com/en/next-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/next-token/">
+  <meta property="og:title" content="Shift the targets without changing the inputs">
+  <meta property="og:description" content="Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shift the targets without changing the inputs">
+  <meta name="twitter:description" content="Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.", "headline": "Shift the targets without changing the inputs", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "en", "name": "Shift the targets without changing the inputs", "url": "https://llm.degismez.com/en/next-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 12</div>
+    <h1>Shift the targets without changing the inputs</h1><p>Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="Two strips of tokens line up one position apart to pair each input with its target.">
+  </div>
+  <div class="copy">
+    <p>You mark one training label to be ignored. Then a negative number turns up in the input to your embedding layer. How did editing the answers change the question?</p>
+<p>The shifted sequences in Chapter 12 offer a quick way to reproduce the conditions for this bug. Write four token IDs in a row. Under each one, write the ID immediately to its right. You’ll have three complete pairs and one blank at the end. Drop that last input, since you have no answer for it in this sample.</p>
+<h2>Two slices share a middle</h2>
+<p>The first colon in each slice keeps every example in the batch. The second part selects positions within each example. Stopping before the last position gives you the inputs. Starting at position one gives you the targets.</p>
+<p>Now find the number 20 on your paper. It’s both the answer to the first question and the input at the second position. With ordinary PyTorch slicing, those two appearances point to the same storage. Make a separate copy of the targets before writing to them.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+inputs = ids[:, :-1]
+targets = ids[:, 1:].clone()
+print(inputs.tolist())
+print(targets.tolist())
+targets[0, 0] = -100
+print(targets.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[10, 20, 30]]
+[[20, 30, 40]]
+[[-100, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch12.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Ignore a prediction, keep its context</h2>
+<p>Read down the last column of the first two lines. The model sees 30 there and should predict 40. Masking the first label leaves that last pair intact.</p>
+<p>PyTorch’s <code>CrossEntropyLoss</code> uses <code>-100</code> as its default ignore index for class targets. With that loss, the first prediction won’t contribute to the training objective. The token 20 still belongs in the input so the model can use it when predicting 30. The cell checks the data preparation only; it doesn’t compute a loss.</p>
+<p>Change the assignment to <code>targets[0, 1] = -100</code>. You should see <code>[[20, -100, 40]]</code> on the last line. The original sequence should still pass the assertion, and the final input should still be 30.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/weight-tying/">← Previous article: One matrix, two jobs, forty weights</a>
+      <a rel="next" href="/en/lora-initialization/">Next article: Why a new LoRA adapter adds exactly zero →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where should a few-shot prompt stop? · FirstLLM</title>
+  <meta name="description" content="Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.">
+  <link rel="canonical" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:title" content="Where should a few-shot prompt stop?">
+  <meta property="og:description" content="Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Where should a few-shot prompt stop?">
+  <meta name="twitter:description" content="Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.", "headline": "Where should a few-shot prompt stop?", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "en", "name": "Where should a few-shot prompt stop?", "url": "https://llm.degismez.com/en/few-shot-prompts/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 14</div>
+    <h1>Where should a few-shot prompt stop?</h1><p>Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Three speech bubbles contain completed examples and a fourth awaits an answer.">
+  </div>
+  <div class="copy">
+    <p>You ask for a movie review’s sentiment and get another movie review instead. Before changing the model settings, look at the last line of the prompt. Did you actually leave a place for the answer?</p>
+<p>Chapter 14 introduces few-shot prompting with a movie classification task. You show the model several completed cases in the format you want it to continue. A single demonstration is called a one-shot prompt. Let’s build both versions from the same material so you can see exactly what changes.</p>
+<h2>Give the unanswered review its own place</h2>
+<p>Keep the instruction and the new review separate from the labeled examples. That way, taking a shorter slice of the examples can’t accidentally drop the question. Use the same field names throughout, and leave one blank line between records so you can inspect the boundaries by eye.</p>
+<pre tabindex="0"><code class="language-python">examples = [
+    (&quot;I’d watch it again tonight.&quot;, &quot;positive&quot;),
+    (&quot;I wanted my two hours back.&quot;, &quot;negative&quot;),
+    (&quot;It was fine, nothing special.&quot;, &quot;neutral&quot;),
+]
+query = &quot;Great cast, but the ending fell flat.&quot;
+
+def prompt(n):
+    blocks = [&quot;Label each review positive, negative or neutral.&quot;]
+    for review, label in examples[:n]:
+        blocks.append(f&quot;Review: {review}\nSentiment: {label}&quot;)
+    blocks.append(f&quot;Review: {query}\nSentiment:&quot;)
+    return &quot;\n\n&quot;.join(blocks)
+
+print(prompt(1), prompt(3), sep=&quot;\n---\n&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">Label each review positive, negative or neutral.
+
+Review: I’d watch it again tonight.
+Sentiment: positive
+
+Review: Great cast, but the ending fell flat.
+Sentiment:
+---
+Label each review positive, negative or neutral.
+
+Review: I’d watch it again tonight.
+Sentiment: positive
+
+Review: I wanted my two hours back.
+Sentiment: negative
+
+Review: It was fine, nothing special.
+Sentiment: neutral
+
+Review: Great cast, but the ending fell flat.
+Sentiment:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch14.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Compare the evidence, not the answers</h2>
+<p>The divider comes from <code>print</code>. It belongs to neither prompt. Above it, the instruction names three possible labels, but the only worked example shows praise. Below it, you can see how a disappointed viewer sounds and what counts as an unremarkable experience. Each demonstration ends with exactly one lowercase label.</p>
+<p>Notice a gap in both versions. Our new reviewer likes the cast and dislikes the ending. None of the examples settles whether mixed opinions should count as neutral or whether a complaint about the ending should carry more weight. If that distinction matters to your application, decide on a rule before you evaluate any responses.</p>
+<p>We’ve only built strings. There’s no model call here, so the longer prompt hasn’t earned a better accuracy score.</p>
+<p>Replace <code>prompt(1)</code> with <code>prompt(0)</code>. Above the divider, you should now get just the instruction and the unanswered review. The final <code>Sentiment:</code> cue will survive even with no demonstrations.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/lora-initialization/">← Previous article: Why a new LoRA adapter adds exactly zero</a>
+      <a rel="next" href="/en/overlapping-chunks/">Next article: What falls between two chunks? →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

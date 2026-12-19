@@ -1,0 +1,128 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why zero won’t hide the next token · FirstLLM</title>
+  <meta name="description" content="Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.">
+  <link rel="canonical" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:title" content="Why zero won’t hide the next token">
+  <meta property="og:description" content="Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why zero won’t hide the next token">
+  <meta name="twitter:description" content="Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.", "headline": "Why zero won\u2019t hide the next token", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "en", "name": "Why zero won\u2019t hide the next token", "url": "https://llm.degismez.com/en/causal-attention/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 10</div>
+    <h1>Why zero won’t hide the next token</h1><p>Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="A staircase of allowed positions fills the lower triangle of a four-by-four attention grid.">
+  </div>
+  <div class="copy">
+    <p>Suppose you’re training a model on “The cat sat down.” At the word “sat,” you want it to predict “down.” All four words are already in memory. How do you keep the model from looking straight at the answer?</p>
+<p>Chapter 10 uses a causal mask to control which positions can contribute to each prediction. Draw a square with one row per query and one column per possible source of information. In the third row, keep the first three columns, including the current position. Block the fourth.</p>
+<h2>Start with a tie</h2>
+<p>Make every attention score zero. This removes any preference for particular words and exposes a trap: replacing a forbidden score with zero would leave the entire grid unchanged.</p>
+<p>Softmax turns each finite score into a positive weight by exponentiating it and dividing by the total for that row. The exponential of zero is one. To give a blocked column no share at all, put negative infinity in its score before taking softmax. The exponential of negative infinity is zero.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+scores = torch.zeros(4, 4)
+keep = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+masked = scores.masked_fill(~keep, -torch.inf)
+weights = masked.softmax(dim=-1)
+print([round(x, 4) for x in weights[2].tolist()])
+print(weights.sum(dim=-1).tolist())
+assert torch.all(weights[~keep] == 0)
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.3333, 0.3333, 0.3333, 0.0]
+[1.0, 1.0, 1.0, 1.0]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch10.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Read across, then down</h2>
+<p>The third row splits its weight into thirds. The printed decimals are rounded; the sums use the original values. Each row has at least one place to put its weight because the diagonal stays open. Even the first word can attend to itself.</p>
+<p>The mask determines which positions are available. The equal shares come from our choice of scores. A trained model could favor one of the three allowed words over the others.</p>
+<p>Insert <code>scores[2, 3] = 100</code> just before the <code>masked_fill</code> line. That puts a huge score on the answer. Both printed lines should stay exactly the same because the mask replaces that score before normalization.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/embedding-lookup/">← Previous article: Which row does a token get?</a>
+      <a rel="next" href="/en/weight-tying/">Next article: One matrix, two jobs, forty weights →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

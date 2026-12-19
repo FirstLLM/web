@@ -1,0 +1,137 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Por qué LoRA empieza sin cambiar la salida · FirstLLM</title>
+  <meta name="description" content="Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.">
+  <link rel="canonical" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/inicializacion-lora/">
+  <meta property="og:title" content="Por qué LoRA empieza sin cambiar la salida">
+  <meta property="og:description" content="Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Por qué LoRA empieza sin cambiar la salida">
+  <meta name="twitter:description" content="Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Inicializa un adaptador de rango dos y comprueba c\u00f3mo sus catorce par\u00e1metros entrenables producen una correcci\u00f3n inicial nula.", "headline": "Por qu\u00e9 LoRA empieza sin cambiar la salida", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "es", "name": "Por qu\u00e9 LoRA empieza sin cambiar la salida", "url": "https://llm.degismez.com/es/inicializacion-lora/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 13</div>
+    <h1>Por qué LoRA empieza sin cambiar la salida</h1><p>Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="Una rama estrecha discurre en paralelo a la capa congelada y se suma a su salida.">
+  </div>
+  <div class="copy">
+    <p>Acabas de añadir un adaptador LoRA a una capa lineal. La primera matriz del adaptador contiene números aleatorios, pero al comparar las salidas antes y después del cambio no encuentras diferencia alguna. ¿Te has olvidado de conectar el adaptador?</p>
+<h2>Sigue la entrada por dos caminos</h2>
+<p>En el capítulo 13 construyes <code>LoRALinear</code> paso a paso. Para ver qué ocurre en la primera pasada, basta una capa base que reciba cuatro componentes y devuelva tres. Congelar sus pesos significa que no vas a calcular gradientes para actualizarlos. La capa sigue haciendo su trabajo con cada entrada.</p>
+<p>En paralelo, la matriz <code>A</code> reduce la entrada a dos componentes y <code>B</code> vuelve a ampliarla a tres. Ya puedes sumar esa corrección a la salida de la base. Antes de sumarla, multiplícala por el cociente entre alfa y el rango, que aquí vale dos.</p>
+<p>La inicialización de Kaiming toma el número de entradas de la segunda dimensión de la matriz. Pásale la vista transpuesta <code>A.T</code> para que cuente cuatro entradas, no dos. Al escribir en esa vista, inicializa la propia matriz <code>A</code>.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rango, alfa = 2, 4
+A = nn.Parameter(torch.empty(4, rango))
+B = nn.Parameter(torch.zeros(rango, 3))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+x = torch.ones(1, 4)
+original = base(x)
+ajustada = original + (x @ A @ B) * (alfa / rango)
+parametros = (base.weight, A, B)
+print(torch.equal(original, ajustada))
+print(sum(p.numel() for p in parametros if p.requires_grad))
+</code></pre>
+<pre tabindex="0"><code class="language-text">True
+14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch13.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>La última multiplicación manda</h2>
+<p>Todas las entradas de <code>B</code> son cero. Por tanto, sea cual sea el resultado intermedio de <code>x @ A</code>, la segunda multiplicación devuelve tres ceros. El factor de escala tampoco los altera. La igualdad inicial es deliberada y no implica que la corrección vaya a seguir siendo nula durante el entrenamiento.</p>
+<p>Haz las cuentas antes de atribuirle un ahorro a LoRA. Hay ocho valores en la primera matriz y seis en la segunda. ¡Son dos más que los doce pesos que entrenarías si ajustaras directamente la base! Esta capa diminuta sirve para estudiar la inicialización, no para ahorrar parámetros.</p>
+<p>Cambia el rango a uno y deja alfa en cuatro. Ahora entrenarías cuatro valores más tres, siete en total. Aunque la escala se duplique, la primera comparación seguirá dando <code>True</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/siguiente-token/">← Artículo anterior: El siguiente token está una columna a la derecha</a>
+      <a rel="next" href="/es/prompts-con-ejemplos/">Artículo siguiente: Una reseña sin etiqueta al final del prompt →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

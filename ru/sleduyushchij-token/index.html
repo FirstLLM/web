@@ -1,0 +1,131 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как получить три задания из четырёх токенов · FirstLLM</title>
+  <meta name="description" content="Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <meta property="og:title" content="Как получить три задания из четырёх токенов">
+  <meta property="og:description" content="Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как получить три задания из четырёх токенов">
+  <meta name="twitter:description" content="Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0421\u0434\u0432\u0438\u043d\u0435\u043c \u0446\u0435\u043b\u0435\u0432\u044b\u0435 \u0442\u043e\u043a\u0435\u043d\u044b \u043d\u0430 \u043e\u0434\u043d\u0443 \u043f\u043e\u0437\u0438\u0446\u0438\u044e \u0438 \u0443\u0431\u0435\u0434\u0438\u043c\u0441\u044f, \u0447\u0442\u043e \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u0435 \u043f\u0435\u0440\u0432\u043e\u0439 \u043c\u0435\u0442\u043a\u0438 \u043d\u0435 \u0438\u0441\u043f\u043e\u0440\u0442\u0438\u043b\u043e \u0432\u0445\u043e\u0434\u043d\u044b\u0435 \u0434\u0430\u043d\u043d\u044b\u0435.", "headline": "\u041a\u0430\u043a \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0442\u0440\u0438 \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u0438\u0437 \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u0442\u043e\u043a\u0435\u043d\u043e\u0432", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "ru", "name": "\u041a\u0430\u043a \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u0442\u0440\u0438 \u0437\u0430\u0434\u0430\u043d\u0438\u044f \u0438\u0437 \u0447\u0435\u0442\u044b\u0440\u0451\u0445 \u0442\u043e\u043a\u0435\u043d\u043e\u0432", "url": "https://llm.degismez.com/ru/sleduyushchij-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 12</div>
+    <h1>Как получить три задания из четырёх токенов</h1><p>Сдвинем целевые токены на одну позицию и убедимся, что изменение первой метки не испортило входные данные.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="Полоска с целевыми токенами сдвинута на одну позицию относительно входной.">
+  </div>
+  <div class="copy">
+    <p>Вы решили не учитывать первую ошибку модели и поменяли одно число в списке правильных ответов. А при следующем запуске слой эмбеддингов жалуется на недопустимый номер токена. Как служебная метка из ответов могла попасть на вход?</p>
+<p>В главе 12 книги вы готовите данные для обучения модели предсказывать следующий токен. Для этого из одной последовательности получаются две таблицы одинакового размера. Разберём на четырёх числах, в чём удобство такого способа и почему одну из таблиц стоит скопировать.</p>
+<h2>Прочитайте обе строки по столбцам</h2>
+<p>Запишем четыре номера токенов в одну строку. Первое двоеточие в каждом срезе означает, что мы берём все строки батча. Сейчас такая строка всего одна. После запятой укажем, какие позиции в ней оставить.</p>
+<p>На вход подадим всё, кроме последнего токена: в нашем фрагменте за ним уже ничего нет. Из правильных ответов уберём первый токен, ведь перед ним пока нет контекста. Распечатаем обе таблицы, а затем для опыта заменим только первую целевую метку на служебное значение.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+inputs = ids[:, :-1]
+targets = ids[:, 1:].clone()
+print(inputs.tolist())
+print(targets.tolist())
+targets[0, 0] = -100
+print(targets.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[10, 20, 30]]
+[[20, 30, 40]]
+[[-100, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch12.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <p>После десятки ждём двадцатку. После десятки и двадцатки — тридцатку. Наконец, по первым трём токенам модель должна предсказать сорок. В каждом столбце стоит ответ на свой вопрос. Не заглядывать вперёд при расчёте этих прогнозов модели помогает каузальная маска внимания.</p>
+<h2>Два среза одной памяти</h2>
+<p>Обычный срез тензора в PyTorch даёт доступ к той же памяти, что и исходный тензор. Первая цель и второй вход указывают на одну и ту же двадцатку, пока мы не сделаем отдельную копию целей методом <code>clone</code>.</p>
+<p>Для функции потерь <code>CrossEntropyLoss</code> значение <code>-100</code> по умолчанию означает, что эту позицию при подсчёте ошибки нужно пропустить. Первый ответ мы исключили только для наглядности. В главе так помечают позиции заполнения, а настоящие токены оставляют в расчёте.</p>
+<p>Уберите вызов <code>clone()</code> и запустите ячейку заново. На экране появятся те же три строки, но последняя проверка не пройдёт: вместо двадцатки в исходных данных теперь стоит служебная метка.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/ru/svyazyvanie-vesov/">← Предыдущая статья: Как связать веса на входе и выходе модели</a>
+      <a rel="next" href="/ru/inicializaciya-lora/">Следующая статья: Почему адаптер LoRA сначала ничего не меняет →</a>
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

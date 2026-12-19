@@ -1,0 +1,129 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warum das H in «Hello» die Nummer 3 trägt · FirstLLM</title>
+  <meta name="description" content="Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.">
+  <link rel="canonical" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <meta property="og:title" content="Warum das H in «Hello» die Nummer 3 trägt">
+  <meta property="og:description" content="Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Warum das H in «Hello» die Nummer 3 trägt">
+  <meta name="twitter:description" content="Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Baue aus zehn Zeichen einen Tokenizer und pr\u00fcfe, ob die f\u00fcnf IDs von \u00abHello\u00bb wieder genau das urspr\u00fcngliche Wort ergeben.", "headline": "Warum das H in \u00abHello\u00bb die Nummer 3 tr\u00e4gt", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "de", "name": "Warum das H in \u00abHello\u00bb die Nummer 3 tr\u00e4gt", "url": "https://llm.degismez.com/de/zeichen-tokenizer/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 08</div>
+    <h1>Warum das H in «Hello» die Nummer 3 trägt</h1><p>Baue aus zehn Zeichen einen Tokenizer und prüfe, ob die fünf IDs von «Hello» wieder genau das ursprüngliche Wort ergeben.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Einzelne Schriftzeichen sind nummerierten Bausteinen zugeordnet.">
+  </div>
+  <div class="copy">
+    <p>Das erste Zeichen in «Hello, world!» ist ein grosses H. Warum gibt ihm der Tokenizer aus Kapitel 8 dann die ID 3 und nicht die 0? Die Antwort findest du, wenn du zwei Reihenfolgen auseinanderhältst: die der Zeichen im Text und die der Einträge im Vokabular.</p>
+<h2>Erst sammeln, dann nummerieren</h2>
+<p>Schreib jedes Zeichen des Grusses auf einen eigenen Zettel. Leg doppelte Zettel zur Seite, aber behalte unbedingt den für das Leerzeichen. Das erledigt im Code die Menge, die du mit <code>set</code> bildest. Für eine verlässliche Nummerierung brauchst du noch eine feste Reihenfolge.</p>
+<p>Python sortiert die einzelnen Zeichen hier nach ihren Unicode-Codepunkten. Ganz vorne liegt das Leerzeichen, gefolgt vom Ausrufezeichen und vom Komma. Wenn du jetzt bei null zu zählen beginnst, trägt das H tatsächlich die Nummer drei. Das kleine d kommt als Nächstes, obwohl es im Gruss ganz hinten steht, direkt vor dem Ausrufezeichen.</p>
+<pre tabindex="0"><code class="language-python">alphabet = sorted(set(&quot;Hello, world!&quot;))
+to_id = {char: i for i, char in enumerate(alphabet)}
+to_char = {i: char for char, i in to_id.items()}
+word = &quot;Hello&quot;
+ids = [to_id[char] for char in word]
+decoded = &quot;&quot;.join(to_char[i] for i in ids)
+print(len(alphabet))
+print(ids)
+print(decoded)
+assert ids == [3, 5, 6, 6, 7] and decoded == word
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch08.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Auf dem Rückweg zählt jede Stelle</h2>
+<p>Beim Aufbau des Vokabulars hast du die doppelten Zettel entfernt. Beim Kodieren gehst du dagegen das ursprüngliche Wort Zeichen für Zeichen durch. Deshalb steht die Sechs zweimal direkt hintereinander in der Liste. Für jedes kleine l gab es einen eigenen Platz im Wort, aber nur einen Eintrag im Vokabular.</p>
+<p>Das zweite Wörterbuch dreht die Zuordnung um. Ein leerer Trenner fügt die Zeichen wieder zusammen, ohne Leerzeichen einzuschmuggeln. Die letzte Codezeile prüft neben den konkreten IDs auch, ob der Rundweg für dieses Wort verlustfrei war. Ob das mit jedem deutschen Wort klappt, weisst du damit noch nicht. Schon für ein kleines h fehlt der Eintrag.</p>
+<p>Ersetze nur beim Aufbau des Alphabets den Gruss durch <code>Hello, world!?</code>. Das Fragezeichen sortiert sich vor dem H ein. Ersetze auch die erwartete Liste in der Prüfung durch <code>[4, 6, 7, 7, 8]</code>. Du solltest jetzt elf Zeichen zählen. Der dekodierte Text bleibt gleich.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/doppelte-daten/">← Vorheriger Artikel: Wie viel von deinem Datensatz ist doppelt?</a>
+      <a rel="next" href="/de/embedding-tabelle/">Nächster Artikel: Was die Embedding-Schicht mit einer Token-ID macht →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

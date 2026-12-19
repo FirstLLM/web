@@ -1,0 +1,125 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Por qué tres palabras distintas reciben el mismo ID? · FirstLLM</title>
+  <meta name="description" content="Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.">
+  <link rel="canonical" href="https://llm.degismez.com/es/palabras-desconocidas/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/unknown-words/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/bilinmeyen-kelimeler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/unbekannte-woerter/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/neznakomye-slova/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/agnostes-lexeis/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/palabras-desconocidas/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/mots-inconnus/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/unknown-words/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/palabras-desconocidas/">
+  <meta property="og:title" content="¿Por qué tres palabras distintas reciben el mismo ID?">
+  <meta property="og:description" content="Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Por qué tres palabras distintas reciben el mismo ID?">
+  <meta name="twitter:description" content="Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Codifica una frase con un vocabulario de dos entradas y comprueba qu\u00e9 pistas conserva el marcador de palabra desconocida.", "headline": "\u00bfPor qu\u00e9 tres palabras distintas reciben el mismo ID?", "image": "https://llm.degismez.com/assets/blog/ch05.png", "inLanguage": "es", "name": "\u00bfPor qu\u00e9 tres palabras distintas reciben el mismo ID?", "url": "https://llm.degismez.com/es/palabras-desconocidas/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/unknown-words/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/bilinmeyen-kelimeler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/unbekannte-woerter/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/neznakomye-slova/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/agnostes-lexeis/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/palabras-desconocidas/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/mots-inconnus/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/palavras-desconhecidas/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 05</div>
+    <h1>¿Por qué tres palabras distintas reciben el mismo ID?</h1><p>Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch05.png" alt="Cuatro fichas de palabras apuntan a dos ID: tres palabras distintas comparten el mismo destino.">
+  </div>
+  <div class="copy">
+    <p>Escribes <code>The neural network learns</code> y obtienes tres unos seguidos. ¿Has repetido una palabra sin darte cuenta? Un vistazo a la frase basta para descartarlo. Pero imagina que solo te llega la lista de números. ¿Cómo averiguarías si la última palabra era <code>learns</code> o <code>sleeps</code>?</p>
+<p>En el capítulo 5 construyes un tokenizador por palabras con un diccionario de Python. Para seguir el rastro de esos tres unos, vamos a quedarnos con las dos entradas del diccionario que intervienen en esta frase. Una identifica un artículo en inglés. La otra, <code>&lt;UNK&gt;</code>, ocupa el lugar de cualquier palabra desconocida.</p>
+<h2>Una consulta por palabra</h2>
+<p>Primero, <code>lower()</code> convierte las mayúsculas en minúsculas. Así, la primera palabra coincide con la clave <code>the</code>. A continuación, <code>split()</code> separa las palabras por los espacios en blanco. Ahora sí puedes consultar el diccionario en el orden en que aparecen.</p>
+<p>Si escribes <code>vocab[&quot;neural&quot;]</code>, Python interrumpe el programa porque la clave no existe. Con <code>get</code> puedes indicar qué devolver en ese caso. Fíjate en el segundo argumento: buscamos el ID del marcador en el propio diccionario. La consulta no añade ninguna entrada nueva.</p>
+<pre tabindex="0"><code class="language-python">vocab = {&quot;&lt;UNK&gt;&quot;: 1, &quot;the&quot;: 2}
+frase = &quot;The neural network learns&quot;
+palabras = frase.lower().split()
+ids = [vocab.get(p, vocab[&quot;&lt;UNK&gt;&quot;]) for p in palabras]
+print(ids)
+assert ids == [2, 1, 1, 1]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[2, 1, 1, 1]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch05.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>Lo que puedes reconstruir</h2>
+<p>Sabes que había cuatro palabras y que faltaban en el diccionario las tres últimas. No sabes si eran distintas. De hecho, <code>The network network network</code> produce exactamente la misma lista. Si inviertes el diccionario, leerás <code>the &lt;UNK&gt; &lt;UNK&gt; &lt;UNK&gt;</code> en ambos casos. Tampoco recuperarás la mayúscula inicial: esa pista se perdió antes de consultar el vocabulario. Incluso si añadieras todas las palabras que faltan, seguirías sin poder distinguir una frase escrita en mayúsculas de la misma frase escrita en minúsculas.</p>
+<p>Prueba a añadir <code>&quot;network&quot;: 3</code> al diccionario y actualiza la lista esperada en la comprobación. En la frase original solo cambiará el tercer número: obtendrás <code>[2, 1, 3, 1]</code>. ¿Y en la frase con la palabra repetida? Ahora podrás distinguirla por su secuencia de ID: <code>[2, 3, 3, 3]</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      
+      <a rel="next" href="/es/datos-duplicados/">Artículo siguiente: Dos filas iguales, ¿uno o dos duplicados? →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

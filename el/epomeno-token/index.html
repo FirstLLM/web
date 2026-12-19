@@ -1,0 +1,131 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Τέσσερα token, τρεις προβλέψεις · FirstLLM</title>
+  <meta name="description" content="Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.">
+  <link rel="canonical" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/epomeno-token/">
+  <meta property="og:title" content="Τέσσερα token, τρεις προβλέψεις">
+  <meta property="og:description" content="Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Τέσσερα token, τρεις προβλέψεις">
+  <meta name="twitter:description" content="Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u039c\u03b5\u03c4\u03b1\u03c4\u03cc\u03c0\u03b9\u03c3\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03c3\u03c4\u03cc\u03c7\u03bf\u03c5\u03c2 \u03ba\u03b1\u03c4\u03ac \u03bc\u03af\u03b1 \u03b8\u03ad\u03c3\u03b7 \u03ba\u03b1\u03b9 \u03b4\u03bf\u03ba\u03af\u03bc\u03b1\u03c3\u03b5 \u03bd\u03b1 \u03b5\u03be\u03b1\u03b9\u03c1\u03ad\u03c3\u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u03c0\u03c1\u03ce\u03c4\u03bf \u03b1\u03c0\u03cc \u03c4\u03bf\u03bd \u03c5\u03c0\u03bf\u03bb\u03bf\u03b3\u03b9\u03c3\u03bc\u03cc \u03c4\u03b7\u03c2 \u03b1\u03c0\u03ce\u03bb\u03b5\u03b9\u03b1\u03c2 \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03c0\u03b5\u03b9\u03c1\u03ac\u03be\u03b5\u03b9\u03c2 \u03c4\u03b7\u03bd \u03b5\u03af\u03c3\u03bf\u03b4\u03bf.", "headline": "\u03a4\u03ad\u03c3\u03c3\u03b5\u03c1\u03b1 token, \u03c4\u03c1\u03b5\u03b9\u03c2 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c8\u03b5\u03b9\u03c2", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "el", "name": "\u03a4\u03ad\u03c3\u03c3\u03b5\u03c1\u03b1 token, \u03c4\u03c1\u03b5\u03b9\u03c2 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c8\u03b5\u03b9\u03c2", "url": "https://llm.degismez.com/el/epomeno-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 12</div>
+    <h1>Τέσσερα token, τρεις προβλέψεις</h1><p>Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="Δύο σειρές από token, με τους στόχους μετατοπισμένους κατά μία θέση σε σχέση με τις εισόδους.">
+  </div>
+  <div class="copy">
+    <p>Αλλάζεις τον πρώτο στόχο μιας άσκησης πρόβλεψης και ξαφνικά βλέπεις το <code>-100</code> στη δεύτερη θέση της εισόδου. Πώς γίνεται να πείραξες έναν τανυστή και να άλλαξε κι ο άλλος;</p>
+<p>Για να εντοπίσεις το πρόβλημα, γύρνα στην άσκηση που έκανες στο Κεφάλαιο 12. Έχεις μια ακολουθία με τέσσερα αναγνωριστικά token. Το πρώτο είναι το 10. Αφού το διαβάσει, το μοντέλο καλείται να προβλέψει το 20. Έπειτα, έχοντας δει το 10 και το 20, καλείται να προβλέψει το 30. Ποιος είναι ο τελευταίος στόχος;</p>
+<h2>Διάβασε τις δύο σειρές ανά στήλη</h2>
+<p>Το <code>:</code> πριν από το κόμμα σημαίνει «κράτησε όλες τις γραμμές της παρτίδας». Εδώ έχεις μόνο μία γραμμή. Μετά το κόμμα διαλέγεις στήλες. Για τις εισόδους άφησε έξω την τελευταία στήλη, γιατί δεν ξέρεις τι ακολουθεί το 40. Για τους στόχους παράλειψε την πρώτη στήλη, ώστε κάθε απάντηση να βρίσκεται ακριβώς κάτω από το προηγούμενο token.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+inputs = ids[:, :-1]
+targets = ids[:, 1:].clone()
+print(inputs.tolist())
+print(targets.tolist())
+targets[0, 0] = -100
+print(targets.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+assert inputs.tolist() == [[10, 20, 30]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[10, 20, 30]]
+[[20, 30, 40]]
+[[-100, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch12.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <p>Η τελευταία στήλη του αρχικού ζεύγους δείχνει ότι μετά το 30 περιμένεις το 40. Από τέσσερα token έφτιαξες τρεις ευκαιρίες για πρόβλεψη. Για να μη βλέπει το μοντέλο τις επόμενες θέσεις της εισόδου όσο κάνει κάθε πρόβλεψη, χρειάζεσαι και αιτιακή μάσκα στην προσοχή.</p>
+<h2>Γιατί αντιγράφεις μόνο τους στόχους;</h2>
+<p>Στην PyTorch η απλή επιλογή συνεχόμενων στηλών με αυτόν τον τρόπο δίνει μια όψη των αρχικών δεδομένων. Το 20 που βλέπεις στις δύο σειρές θα βρισκόταν στην ίδια θέση μνήμης. Με την <code>clone()</code> δίνεις στους στόχους δικό τους χώρο, ώστε να μπορείς να γράψεις εκεί χωρίς να αλλάξεις την είσοδο.</p>
+<p>Η απώλεια διασταυρούμενης εντροπίας της PyTorch αγνοεί από προεπιλογή τον στόχο <code>-100</code>. Εδώ διάλεξες την πρώτη θέση μόνο για τη δοκιμή. Στην εκπαίδευση του κεφαλαίου η μάσκα δείχνει ποιες θέσεις χρησιμεύουν για συμπλήρωση.</p>
+<p>Δοκίμασε να αφαιρέσεις την <code>clone()</code>. Οι εκτυπώσεις θα φαίνονται σωστές, αλλά ο πρώτος έλεγχος θα αποτύχει. Το 20 θα έχει γίνει <code>-100</code> και στην αρχική ακολουθία.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/koina-vari/">← Προηγούμενο άρθρο: Ένας πίνακας βαρών για την είσοδο και την έξοδο</a>
+      <a rel="next" href="/el/archikopoiisi-lora/">Επόμενο άρθρο: Γιατί η LoRA ξεκινά με μηδενική διόρθωση; →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

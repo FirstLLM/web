@@ -1,0 +1,129 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warum eine Null die Zukunft nicht ausblendet · FirstLLM</title>
+  <meta name="description" content="An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.">
+  <link rel="canonical" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <meta property="og:title" content="Warum eine Null die Zukunft nicht ausblendet">
+  <meta property="og:description" content="An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Warum eine Null die Zukunft nicht ausblendet">
+  <meta name="twitter:description" content="An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das n\u00e4chste Token versperrt.", "headline": "Warum eine Null die Zukunft nicht ausblendet", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "de", "name": "Warum eine Null die Zukunft nicht ausblendet", "url": "https://llm.degismez.com/de/kausale-aufmerksamkeit/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 10</div>
+    <h1>Warum eine Null die Zukunft nicht ausblendet</h1><p>An einer Matrix mit vier Positionen siehst du, wie die kausale Maske vor Softmax den Blick auf das nächste Token versperrt.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="In einem Raster aus vier mal vier Feldern wächst der erlaubte Bereich Zeile für Zeile um ein Feld.">
+  </div>
+  <div class="copy">
+    <p>Stell dir vor, du sollst «Die Katze schläft» fortsetzen. Auf deinem Übungsblatt steht rechts daneben schon «tief». Wie verhinderst du, dass ein Transformer die Lösung einfach abliest, wenn er beim Training alle vier Wörter gleichzeitig verarbeitet?</p>
+<h2>Die dritte Zeile im Blick</h2>
+<p>Wie in der Abbildung zur kausalen Maske aus Kapitel 10 steht jede Zeile für die Position, von der aus du auf den Satz blickst. Jede Spalte ist eine Stelle, auf die du achten könntest. Für diesen Versuch behandeln wir jedes Wort als ein Token. Von «schläft» aus darfst du also die ersten drei Spalten sehen, einschliesslich des aktuellen Wortes.</p>
+<p>Wir geben allen vier Positionen zunächst denselben Rohwert, auch Score genannt. So lässt sich der Einfluss der Maske getrennt von den Vorlieben eines trainierten Modells untersuchen. PyTorch erzeugt mit <code>tril</code> das untere Dreieck samt Diagonale. Ein wahrer Eintrag bedeutet hier: Diese Stelle bleibt sichtbar.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+scores = torch.zeros(4, 4)
+allowed = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+masked = scores.masked_fill(~allowed, float(&quot;-inf&quot;))
+weights = torch.softmax(masked, dim=-1)
+assert torch.allclose(weights[2], torch.tensor([1/3, 1/3, 1/3, 0]))
+assert torch.allclose(weights.sum(dim=-1), torch.ones(4))
+assert torch.all(weights[~allowed] == 0)
+print([round(x, 3) for x in weights[2].tolist()])
+print(weights.sum(dim=-1).tolist())
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.333, 0.333, 0.333, 0.0]
+[1.0, 1.0, 1.0, 1.0]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch10.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Was aus den Rohwerten wird</h2>
+<p>Hättest du den gesperrten Score einfach auf null gesetzt, wären alle vier Einträge der dritten Zeile gleich geblieben. Softmax hätte das Gewicht gleichmässig auf alle vier Spalten verteilt. Das letzte Wort bekäme ein Viertel ab, obwohl es die Lösung enthält.</p>
+<p>Deshalb setzen wir gesperrte Werte vor Softmax auf minus unendlich. Ihr Beitrag zur Summe der Exponentialwerte fällt damit weg. Für die drei erlaubten Spalten bleibt jeweils ein Drittel. Die Anzeige rundet auf drei Nachkommastellen, die Prüfung rechnet mit den ungerundeten Gewichten. Sie erfasst auch die gesperrten Stellen in den anderen Zeilen.</p>
+<p>Ein trainiertes Modell muss die sichtbaren Wörter keineswegs gleich gewichten. Füge vor dem Maskieren die Zeile <code>scores[2, 0] = 2</code> ein. Jetzt bekommt «Die» mehr Gewicht als «Katze» und «schläft» zusammen. Die erste Prüfung schlägt deshalb fehl. Entferne für diesen Versuch nur diese Prüfung: Die Zeilensummen bleiben eins und «tief» bekommt weiterhin nichts ab.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/embedding-tabelle/">← Vorheriger Artikel: Was die Embedding-Schicht mit einer Token-ID macht</a>
+      <a rel="next" href="/de/geteilte-gewichte/">Nächster Artikel: Eine Gewichtsmatrix für Eingabe und Ausgabe →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

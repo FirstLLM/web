@@ -1,0 +1,185 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Πώς δουλεύει ένα γλωσσικό μοντέλο; · FirstLLM</title>
+  <meta name="description" content="Σε κάθε άρθρο θα δοκιμάσεις ένα μικρό παράδειγμα σε Python και θα προβλέψεις τι θα αλλάξει αν πειράξεις μια γραμμή του κώδικα.">
+  <link rel="canonical" href="https://llm.degismez.com/el/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/el/">
+  <meta property="og:title" content="Πώς δουλεύει ένα γλωσσικό μοντέλο;">
+  <meta property="og:description" content="Σε κάθε άρθρο θα δοκιμάσεις ένα μικρό παράδειγμα σε Python και θα προβλέψεις τι θα αλλάξει αν πειράξεις μια γραμμή του κώδικα.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Πώς δουλεύει ένα γλωσσικό μοντέλο;">
+  <meta name="twitter:description" content="Σε κάθε άρθρο θα δοκιμάσεις ένα μικρό παράδειγμα σε Python και θα προβλέψεις τι θα αλλάξει αν πειράξεις μια γραμμή του κώδικα.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "\u03a3\u03b5 \u03ba\u03ac\u03b8\u03b5 \u03ac\u03c1\u03b8\u03c1\u03bf \u03b8\u03b1 \u03b4\u03bf\u03ba\u03b9\u03bc\u03ac\u03c3\u03b5\u03b9\u03c2 \u03ad\u03bd\u03b1 \u03bc\u03b9\u03ba\u03c1\u03cc \u03c0\u03b1\u03c1\u03ac\u03b4\u03b5\u03b9\u03b3\u03bc\u03b1 \u03c3\u03b5 Python \u03ba\u03b1\u03b9 \u03b8\u03b1 \u03c0\u03c1\u03bf\u03b2\u03bb\u03ad\u03c8\u03b5\u03b9\u03c2 \u03c4\u03b9 \u03b8\u03b1 \u03b1\u03bb\u03bb\u03ac\u03be\u03b5\u03b9 \u03b1\u03bd \u03c0\u03b5\u03b9\u03c1\u03ac\u03be\u03b5\u03b9\u03c2 \u03bc\u03b9\u03b1 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae \u03c4\u03bf\u03c5 \u03ba\u03ce\u03b4\u03b9\u03ba\u03b1.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "el", "name": "\u03a0\u03ce\u03c2 \u03b4\u03bf\u03c5\u03bb\u03b5\u03cd\u03b5\u03b9 \u03ad\u03bd\u03b1 \u03b3\u03bb\u03c9\u03c3\u03c3\u03b9\u03ba\u03cc \u03bc\u03bf\u03bd\u03c4\u03ad\u03bb\u03bf;", "url": "https://llm.degismez.com/el/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Πώς δουλεύει ένα γλωσσικό μοντέλο;</h1><p>Σε κάθε άρθρο θα δοκιμάσεις ένα μικρό παράδειγμα σε Python και θα προβλέψεις τι θα αλλάξει αν πειράξεις μια γραμμή του κώδικα.</p>
+    <a class="button" href="#articles">Όλα τα άρθρα ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    <p>Ξεκίνα με χαρτί και μολύβι, μάθε όση Python χρειάζεσαι και φτιάξε έναν μικρό Transformer που θα εκπαιδεύσεις σε κείμενα του Σαίξπηρ.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">Προτεινόμενο άρθρο</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Κεφάλαιο 08 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/tokenizer-charaktiron/">Από το «Hello» σε πέντε αριθμούς και πάλι πίσω</a></h3>
+    <p>Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 05 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/agnostes-lexeis/">Τρεις άγνωστες λέξεις, ένας αριθμός</a></h3>
+    <p>Δες γιατί το μικρό σου λεξιλόγιο δίνει το ίδιο αναγνωριστικό στις λέξεις «neural», «network» και «learns» και τι χάνεται στην πορεία.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 07 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/diplotypa-dedomena/">Πώς μετράς τα διπλότυπα στα δεδομένα σου;</a></h3>
+    <p>Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 09 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/pinakas-embeddings/">Τι βρίσκει το μοντέλο στη γραμμή 3;</a></h3>
+    <p>Δώσε τα αναγνωριστικά 3, 5 και 3 σε ένα επίπεδο διανυσματικών αναπαραστάσεων και έλεγξε γιατί το πρώτο διάνυσμα εμφανίζεται ξανά στην τρίτη θέση.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 10 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/aitiaki-prosochi/">Πώς κρύβεις το επόμενο token από την προσοχή;</a></h3>
+    <p>Εφάρμοσε μια αιτιακή μάσκα σε τέσσερις θέσεις και δες γιατί στην τρίτη γραμμή τρία βάρη είναι ίσα με το ένα τρίτο και το τέταρτο μηδενίζεται.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 11 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/koina-vari/">Ένας πίνακας βαρών για την είσοδο και την έξοδο</a></h3>
+    <p>Σύνδεσε δύο επίπεδα της PyTorch με την ίδια παράμετρο και μέτρησε πώς τα 80 βάρη γίνονται 40 χωρίς να χαθεί καμία από τις δέκα βαθμολογίες εξόδου.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 12 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/epomeno-token/">Τέσσερα token, τρεις προβλέψεις</a></h3>
+    <p>Μετατόπισε τους στόχους κατά μία θέση και δοκίμασε να εξαιρέσεις τον πρώτο από τον υπολογισμό της απώλειας χωρίς να πειράξεις την είσοδο.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 13 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/archikopoiisi-lora/">Γιατί η LoRA ξεκινά με μηδενική διόρθωση;</a></h3>
+    <p>Αρχικοποίησε τους δύο πίνακες ενός προσαρμογέα LoRA και έλεγξε πώς γίνεται να έχει 14 εκπαιδεύσιμες παραμέτρους χωρίς να αλλάζει ακόμη την έξοδο.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 14 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/paradeigmata-sto-prompt/">Μία κριτική χωρίς απάντηση</a></h3>
+    <p>Σύγκρινε δύο προτροπές για κριτικές ταινιών, τη μία με ένα λυμένο παράδειγμα και την άλλη με τρία, χωρίς να καλέσεις μοντέλο.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Κεφάλαιο 15 · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time></div>
+    <h3><a href="/el/epikalypsi-tmimaton/">Όταν μια απάντηση κόβεται στα δύο</a></h3>
+    <p>Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

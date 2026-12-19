@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hedefi değiştirince girdi neden bozuldu? · FirstLLM</title>
+  <meta name="description" content="Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/sonraki-token/">
+  <meta property="og:title" content="Hedefi değiştirince girdi neden bozuldu?">
+  <meta property="og:description" content="Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hedefi değiştirince girdi neden bozuldu?">
+  <meta name="twitter:description" content="Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "D\u00f6rt token\u2019dan \u00fc\u00e7 tahmin hedefi \u00e7\u0131kar ve ilk etiketi maskelerken as\u0131l diziyi nas\u0131l koruyaca\u011f\u0131n\u0131 g\u00f6r.", "headline": "Hedefi de\u011fi\u015ftirince girdi neden bozuldu?", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "tr", "name": "Hedefi de\u011fi\u015ftirince girdi neden bozuldu?", "url": "https://llm.degismez.com/tr/sonraki-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 12</div>
+    <h1>Hedefi değiştirince girdi neden bozuldu?</h1><p>Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="İki token dizisinde hedefler girdilere göre bir konum kaydırılmış.">
+  </div>
+  <div class="copy">
+    <p>İlk tahmini kayıp hesabının dışında bırakmak istedin. Hedeflerin başına özel bir değer yazdın. Bir de baktın ki modelin okuyacağı ikinci token da değişmiş. Sen yalnızca hedefe dokunduğuna göre bu değer girdiye nereden geldi?</p>
+<p>Bölüm 12’deki kaydırılmış girdi ve hedef çizimini dört sayıyla yeniden kur. Bir kâğıda soldan sağa on, yirmi, otuz ve kırk yaz. İlk sayının altına hemen sağındaki sayıyı geçir. Aynı işlemi sağında komşusu olan her sayı için tekrarla. Son sayının altı boş kalacak. Elindeki dizide ondan sonra ne geldiğini bilmiyorsun.</p>
+<h2>Aynı sayı iki farklı görevde</h2>
+<p>Üst satırın sonundaki sayıyı çıkarırsan geriye modelin okuyacağı üç girdi kalır. Alt satırdaki üç hedefi elde etmek için de asıl dizinin ilk sayısını atman yeterli. İlk sütunu yukarıdan aşağıya oku: Model 10’u gördüğünde 20’yi tahmin etmeli. İkinci sütuna geçtiğinde bu kez yirmi girdinin parçası.</p>
+<p>PyTorch’ta bu iki satırı dilimleyerek oluşturabilirsin. Virgülün solundaki iki nokta bütün örnekleri tutar. Sağındaki dilim ise her örnekte hangi konumları alacağını belirler. Bu defa tek bir örneğin var. Şimdi iki satırdaki sayıları aynı sütun hizasında okuyarak her hedefin doğru girdiyle eşleştiğini kontrol et.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+inputs = ids[:, :-1]
+targets = ids[:, 1:].clone()
+print(inputs.tolist())
+print(targets.tolist())
+targets[0, 0] = -100
+print(targets.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[10, 20, 30]]
+[[20, 30, 40]]
+[[-100, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch12.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>Kopyayı nerede almalısın?</h2>
+<p>Bu dilimler başlangıçta aynı belleğe bakar. Birindeki ilk hedefle diğerindeki ikinci girdi aynı yere karşılık gelir. Hedeflerin üzerine yazacağın için <code>clone()</code> ile onlara ayrı bir yer ayırdın. Yalnızca okuyacağın girdiler için bir kopya daha çıkarmadın.</p>
+<p>Buradaki <code>-100</code>, PyTorch’un çapraz entropi kaybında varsayılan olarak yok saydığı etikettir. Bu sayıyı gömme tablosunda aramıyorsun. İlk tahminin hatasını hesaba katmamak da modelin ilk token’ı görmesini engellemiyor. Hücre yalnızca eğitim verisini hazırlıyor; henüz bir tahmin üretmedin ya da kayıp hesaplamadın.</p>
+<p>Şimdi hedef diliminin sonundaki <code>clone()</code> çağrısını kaldır. Ekrandaki üç satır da öncekiyle aynı görünecek ama sondaki denetim başarısız olacak. İlk iki satırı değişiklikten önce yazdırdığını hatırla. Hangi sayı bozuldu diye merak edersen son denetimin hemen önünde girdiyi bir kez daha yazdır.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/agirlik-paylasimi/">← Önceki yazı: İki katman, tek ağırlık matrisi</a>
+      <a rel="next" href="/tr/lora-baslangici/">Sonraki yazı: LoRA ilk adımda çıktıyı neden değiştirmez? →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

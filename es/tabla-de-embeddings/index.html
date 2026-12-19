@@ -1,0 +1,129 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Qué fila elige una capa de embeddings? · FirstLLM</title>
+  <meta name="description" content="Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.">
+  <link rel="canonical" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/embedding-tablosu/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/tablica-embeddingov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tabela-de-embeddings/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <meta property="og:title" content="¿Qué fila elige una capa de embeddings?">
+  <meta property="og:description" content="Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Qué fila elige una capa de embeddings?">
+  <meta name="twitter:description" content="Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Consulta tres ID en PyTorch y comprueba la selecci\u00f3n de filas sin tener que adivinar los valores aleatorios de la tabla.", "headline": "\u00bfQu\u00e9 fila elige una capa de embeddings?", "image": "https://llm.degismez.com/assets/blog/ch09.png", "inLanguage": "es", "name": "\u00bfQu\u00e9 fila elige una capa de embeddings?", "url": "https://llm.degismez.com/es/tabla-de-embeddings/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/embedding-lookup/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/embedding-tablosu/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/embedding-tabelle/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/tablica-embeddingov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/pinakas-embeddings/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tabla-de-embeddings/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/table-de-plongements/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tabela-de-embeddings/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 09</div>
+    <h1>¿Qué fila elige una capa de embeddings?</h1><p>Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch09.png" alt="Dos filas resaltadas en una tabla de embeddings; una de ellas se selecciona dos veces.">
+  </div>
+  <div class="copy">
+    <p>Ejecutas dos veces una celda de PyTorch y el vector del primer <em>token</em> cambia por completo. ¿Has consultado la fila equivocada? Si la celda crea una tabla de <em>embeddings</em> cada vez que la ejecutas, lo normal es que los valores cambien. Necesitas una prueba que sirva incluso cuando no conoces de antemano ni uno solo de esos números.</p>
+<h2>Una dirección dentro de la tabla</h2>
+<p>En el capítulo 9 buscas un <em>token</em> de GPT-2 en una tabla con más de cincuenta mil filas. Reduzcamos el vocabulario a diez entradas y el ancho de cada vector a cuatro componentes. Así puedes dibujar la tabla en un papel y seguir las consultas con el dedo.</p>
+<p>Numera las filas del cero al nueve. El ID 3 te lleva a la cuarta fila, el 5 a la sexta y el 3 de nuevo a la cuarta. En la hoja de resultados necesitas tres renglones, aunque solo hayas visitado dos filas distintas. ¿Cómo compruebas que la capa hace ese mismo recorrido?</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+tabla = torch.nn.Embedding(10, 4)
+ids = torch.tensor([3, 5, 3])
+vectores = tabla(ids)
+print(tuple(vectores.shape))
+print(torch.equal(vectores, tabla.weight[ids]))
+print(torch.equal(vectores[0], vectores[2]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">(3, 4)
+True
+True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch09.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>Dos formas de leer los mismos pesos</h2>
+<p>El primer <code>True</code> compara la salida completa con las filas que has pedido directamente a la matriz de pesos. Importa el orden: una función que agrupara los ID repetidos podría seleccionar las filas correctas y aun así equivocarse al devolverlas. El segundo <code>True</code> confirma que en esta consulta las posiciones primera y tercera reciben el mismo vector.</p>
+<p>Todavía no hemos incorporado la posición de cada <em>token</em> ni lo que dicen sus vecinos. En un <em>transformer</em>, dos apariciones de la misma palabra pueden acabar con representaciones distintas tras procesar el contexto. Tampoco puedes deducir de la cercanía de dos ID que sus significados se parezcan.</p>
+<p>Añade otro 5 al final de la lista y compara <code>vectores[1]</code> con <code>vectores[3]</code>. Obtendrás otra vez <code>True</code>. La salida crecerá hasta cuatro filas, pero la tabla seguirá teniendo diez.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/tokenizador-por-caracteres/">← Artículo anterior: De «Hello» a cinco números y de vuelta</a>
+      <a rel="next" href="/es/atencion-causal/">Artículo siguiente: ¿Por qué un cero no basta para ocultar el futuro? →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

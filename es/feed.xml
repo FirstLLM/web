@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="es">
+  <title>Un LLM por dentro</title>
+  <id>https://llm.degismez.com/es/</id>
+  <link href="https://llm.degismez.com/es/" />
+  <link rel="self" href="https://llm.degismez.com/es/feed.xml" />
+  <author>
+    <name>Hasan Degismez</name>
+  </author>
+  <updated>2026-12-19T00:00:00Z</updated>
+  <entry>
+    <id>https://llm.degismez.com/es/palabras-desconocidas/</id>
+    <link href="https://llm.degismez.com/es/palabras-desconocidas/" />
+    <title>¿Por qué tres palabras distintas reciben el mismo ID?</title>
+    <summary>Codifica una frase con un vocabulario de dos entradas y comprueba qué pistas conserva el marcador de palabra desconocida.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/datos-duplicados/</id>
+    <link href="https://llm.degismez.com/es/datos-duplicados/" />
+    <title>Dos filas iguales, ¿uno o dos duplicados?</title>
+    <summary>Calcula por qué sobra una de cada cuatro filas y descubre cómo una coincidencia entre entrenamiento y validación puede pasar inadvertida.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/tokenizador-por-caracteres/</id>
+    <link href="https://llm.degismez.com/es/tokenizador-por-caracteres/" />
+    <title>De «Hello» a cinco números y de vuelta</title>
+    <summary>Construye un tokenizador por caracteres y averigua por qué la H recibe el número 3 aunque sea la primera letra del saludo.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/tabla-de-embeddings/</id>
+    <link href="https://llm.degismez.com/es/tabla-de-embeddings/" />
+    <title>¿Qué fila elige una capa de embeddings?</title>
+    <summary>Consulta tres ID en PyTorch y comprueba la selección de filas sin tener que adivinar los valores aleatorios de la tabla.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/atencion-causal/</id>
+    <link href="https://llm.degismez.com/es/atencion-causal/" />
+    <title>¿Por qué un cero no basta para ocultar el futuro?</title>
+    <summary>Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/pesos-compartidos/</id>
+    <link href="https://llm.degismez.com/es/pesos-compartidos/" />
+    <title>Una sola matriz para leer y puntuar tokens</title>
+    <summary>Comparte los pesos de dos capas de PyTorch y comprueba por qué sigues obteniendo diez puntuaciones con la mitad de los parámetros.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/siguiente-token/</id>
+    <link href="https://llm.degismez.com/es/siguiente-token/" />
+    <title>El siguiente token está una columna a la derecha</title>
+    <summary>Desplaza los objetivos una posición y descubre por qué al marcar una etiqueta podrías alterar también las entradas del modelo.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/inicializacion-lora/</id>
+    <link href="https://llm.degismez.com/es/inicializacion-lora/" />
+    <title>Por qué LoRA empieza sin cambiar la salida</title>
+    <summary>Inicializa un adaptador de rango dos y comprueba cómo sus catorce parámetros entrenables producen una corrección inicial nula.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/prompts-con-ejemplos/</id>
+    <link href="https://llm.degismez.com/es/prompts-con-ejemplos/" />
+    <title>Una reseña sin etiqueta al final del prompt</title>
+    <summary>Prepara dos versiones de un prompt para clasificar reseñas de cine, una con un ejemplo y otra con tres, sin consultar a un modelo.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <id>https://llm.degismez.com/es/fragmentos-solapados/</id>
+    <link href="https://llm.degismez.com/es/fragmentos-solapados/" />
+    <title>Cómo evitar que un corte separe dos palabras clave</title>
+    <summary>Desliza una ventana de cuatro palabras y comprueba si una cifra y su unidad quedan juntas al solapar los fragmentos.</summary>
+    <published>2026-12-19T00:00:00Z</published>
+    <updated>2026-12-19T00:00:00Z</updated>
+  </entry>
+</feed>

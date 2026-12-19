@@ -1,0 +1,123 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Почему у трёх разных слов один номер · FirstLLM</title>
+  <meta name="description" content="Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.">
+  <link rel="canonical" href="https://llm.degismez.com/ru/neznakomye-slova/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Лента Atom" href="https://llm.degismez.com/ru/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/unknown-words/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/bilinmeyen-kelimeler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/unbekannte-woerter/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/neznakomye-slova/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/agnostes-lexeis/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/palabras-desconocidas/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/mots-inconnus/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/palavras-desconhecidas/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/unknown-words/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/ru/neznakomye-slova/">
+  <meta property="og:title" content="Почему у трёх разных слов один номер">
+  <meta property="og:description" content="Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Почему у трёх разных слов один номер">
+  <meta name="twitter:description" content="Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch05.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0417\u0430\u043a\u043e\u0434\u0438\u0440\u0443\u0435\u043c \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u0441 \u043f\u043e\u043c\u043e\u0449\u044c\u044e \u0441\u043b\u043e\u0432\u0430\u0440\u044f \u0438\u0437 \u0434\u0432\u0443\u0445 \u0437\u0430\u043f\u0438\u0441\u0435\u0439 \u0438 \u0432\u044b\u044f\u0441\u043d\u0438\u043c, \u0447\u0442\u043e \u043c\u043e\u0436\u043d\u043e \u0432\u043e\u0441\u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u044c \u043f\u043e \u0447\u0435\u0442\u044b\u0440\u0451\u043c \u0447\u0438\u0441\u043b\u0430\u043c.", "headline": "\u041f\u043e\u0447\u0435\u043c\u0443 \u0443 \u0442\u0440\u0451\u0445 \u0440\u0430\u0437\u043d\u044b\u0445 \u0441\u043b\u043e\u0432 \u043e\u0434\u0438\u043d \u043d\u043e\u043c\u0435\u0440", "image": "https://llm.degismez.com/assets/blog/ch05.png", "inLanguage": "ru", "name": "\u041f\u043e\u0447\u0435\u043c\u0443 \u0443 \u0442\u0440\u0451\u0445 \u0440\u0430\u0437\u043d\u044b\u0445 \u0441\u043b\u043e\u0432 \u043e\u0434\u0438\u043d \u043d\u043e\u043c\u0435\u0440", "url": "https://llm.degismez.com/ru/neznakomye-slova/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/ru/">Блог</a>
+  <a href="/ru/#book">Книга</a>
+  <details><summary>Языки</summary>
+    <div class="choices">
+    
+      <a href="/en/unknown-words/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/bilinmeyen-kelimeler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/unbekannte-woerter/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/neznakomye-slova/" lang="ru" hreflang="ru" aria-current="page">Русский</a>
+    
+      <a href="/el/agnostes-lexeis/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/palabras-desconocidas/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/mots-inconnus/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/palavras-desconhecidas/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/ru/">Блог</a> / Глава 05</div>
+    <h1>Почему у трёх разных слов один номер</h1><p>Закодируем предложение с помощью словаря из двух записей и выясним, что можно восстановить по четырём числам.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 декабря 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch05.png" alt="Четыре слова получают два идентификатора: у трёх незнакомых слов номер один и тот же.">
+  </div>
+  <div class="copy">
+    <p>Вы отправили коллеге четыре числа. В ответ он спрашивает: «Вы правда написали одно и то же слово три раза подряд?» Как доказать ему, что слова были разными, если исходное предложение вы уже стёрли?</p>
+<p>В главе 5 книги вы строите словарь на Python. Возьмём оттуда предложение о том, как учится нейронная сеть, и оставим в словаре всего две записи. Одна нужна для английского артикля, другая пригодится каждый раз, когда очередного слова в словаре не окажется.</p>
+<h2>Что делать, если ключа нет</h2>
+<p>Для начала посмотрите на первую букву предложения. В словаре есть только строчное <code>the</code>. Если сразу искать <code>The</code>, мы не узнаем даже артикль. Поэтому сначала приведём всю строку к нижнему регистру, а затем разобьём её по пробельным символам.</p>
+<p>Теперь можно брать по одному слову и искать его номер. При обращении через квадратные скобки Python остановился бы на втором слове с ошибкой <code>KeyError</code>. Вместо этого вызовем метод <code>get</code>. Вторым аргументом передадим номер специального токена для неизвестных слов. Сам этот токен мы заранее внесли в словарь.</p>
+<pre tabindex="0"><code class="language-python">vocab = {&quot;the&quot;: 2, &quot;&lt;UNK&gt;&quot;: 1}
+sentence = &quot;The neural network learns&quot;
+words = sentence.lower().split()
+ids = [vocab.get(word, vocab[&quot;&lt;UNK&gt;&quot;]) for word in words]
+print(ids)
+</code></pre>
+<pre tabindex="0"><code class="language-text">[2, 1, 1, 1]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Пример адаптирован из книги <cite>Создайте свою первую языковую модель</cite> · Hasan Degismez</strong>
+      <p>Чтобы повторить только этот пример, скопируйте ячейку в новый блокнот. В полном блокноте главы сначала выполните раздел настройки (Setup). При первом запуске могут загружаться пакеты и данные. Colab не гарантирует доступ к GPU. Запросы к облачным сервисам необязательны.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ru/ch05.ipynb">Открыть полный блокнот главы в Colab ↗</a>
+    </aside>
+    <h2>Что уцелело в записи</h2>
+<p>Двойка говорит, что первым стоял артикль. Три единицы подряд говорят только о том, что за ним шли три незнакомых словарю слова. Даже если коллега знает обе записи словаря, ему не отличить исходную фразу от <code>The cat cat cat</code>. Проверьте мысленно каждую позицию: результат совпадёт до последней цифры.</p>
+<p>Часть сведений мы потеряли ещё до обращения к словарю. По двойке не узнать, с большой ли буквы начиналось предложение. По длине списка не определить, сколько пробелов было между словами. Если вам важна точная запись, сохраните исходную строку отдельно.</p>
+<p>Добавьте в словарь запись <code>&quot;network&quot;: 3</code> и снова закодируйте исходное предложение. Получится <code>[2, 1, 3, 1]</code>. Теперь вы сможете указать коллеге точное место одного существительного, а вот глагол в конце так и останется загадкой.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/ru-cover.jpg" alt="Обложка книги Создайте свою первую языковую модель" width="800" height="1101">
+  <div><h2>Создайте свою первую языковую модель</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Russian">Купить на Leanpub (PDF и EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      
+      <a rel="next" href="/ru/dublikaty-dannyh/">Следующая статья: Как посчитать дубликаты и не пропустить утечку →</a>
+      <a href="/ru/#articles">Все статьи</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/ru/feed.xml">Лента Atom</a>
+  <a href="/assets/blog/code-license.txt">Лицензия на примеры кода</a>
+  <a href="/#translations">Все издания книги</a>
+</div></footer>
+</body>
+</html>

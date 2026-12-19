@@ -1,0 +1,135 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Como evitar que um corte separe duas palavras importantes · FirstLLM</title>
+  <meta name="description" content="Desloque uma janela de quatro palavras e veja quando a sobreposição preserva uma expressão na fronteira entre trechos.">
+  <link rel="canonical" href="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Feed Atom" href="https://llm.degismez.com/pt-br/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ortusen-parcalar/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/ueberlappende-abschnitte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/fragmentos-solapados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <meta property="og:title" content="Como evitar que um corte separe duas palavras importantes">
+  <meta property="og:description" content="Desloque uma janela de quatro palavras e veja quando a sobreposição preserva uma expressão na fronteira entre trechos.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Como evitar que um corte separe duas palavras importantes">
+  <meta name="twitter:description" content="Desloque uma janela de quatro palavras e veja quando a sobreposição preserva uma expressão na fronteira entre trechos.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Desloque uma janela de quatro palavras e veja quando a sobreposi\u00e7\u00e3o preserva uma express\u00e3o na fronteira entre trechos.", "headline": "Como evitar que um corte separe duas palavras importantes", "image": "https://llm.degismez.com/assets/blog/ch15.png", "inLanguage": "pt-BR", "name": "Como evitar que um corte separe duas palavras importantes", "url": "https://llm.degismez.com/pt-br/trechos-sobrepostos/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/pt-br/">Blog</a>
+  <a href="/pt-br/#book">Livro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/overlapping-chunks/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ortusen-parcalar/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/ueberlappende-abschnitte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/perekrytie-fragmentov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epikalypsi-tmimaton/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/fragmentos-solapados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/chevauchement-des-segments/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/trechos-sobrepostos/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/pt-br/">Blog</a> / Capítulo 15</div>
+    <h1>Como evitar que um corte separe duas palavras importantes</h1><p>Desloque uma janela de quatro palavras e veja quando a sobreposição preserva uma expressão na fronteira entre trechos.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de dezembro de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch15.png" alt="Faixas sobrepostas repetem os marcadores nas bordas de trechos vizinhos.">
+  </div>
+  <div class="copy">
+    <p>Imagine que um manual diga “Envie o formulário até sexta”. Um corte logo depois de “até” deixa o prazo de um lado e a instrução do outro. Se a busca devolver só o primeiro trecho, quem lê vai ficar sem a informação mais importante.</p>
+<p>No capítulo 15, você divide documentos em trechos para montar uma aplicação de geração aumentada por recuperação, ou RAG. Vamos testar os cortes antes de gerar qualquer embedding. Para acompanhar a posição de cada palavra, represente oito palavras pelas letras de A a H. Pense em D e E como as duas partes de “até sexta”.</p>
+<h2>Escolha quanto avançar</h2>
+<p>A janela comporta quatro palavras. Sem sobreposição, cada passo avança quatro casas. Para repetir a última palavra de uma janela no início da próxima, avance apenas três. A diferença entre o tamanho da janela e a sobreposição determina o passo.</p>
+<p>Quando uma janela incluir a última palavra, encerre o laço. Isso evita criar outro trecho composto apenas de palavras que já estavam no final do anterior.</p>
+<pre tabindex="0"><code class="language-python">words = &quot;A B C D E F G H&quot;.split()
+
+def chunks(overlap):
+    size = 4
+    assert 0 &lt;= overlap &lt; size
+    result = []
+    for i in range(0, len(words), size - overlap):
+        result.append(&quot; &quot;.join(words[i:i + size]))
+        if i + size &gt;= len(words):
+            break
+    return result
+
+for overlap in (0, 1):
+    print(&quot; / &quot;.join(chunks(overlap)))
+</code></pre>
+<pre tabindex="0"><code class="language-text">A B C D / E F G H
+A B C D / D E F G / G H
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemplo adaptado do livro <cite>Construa seu primeiro modelo de linguagem de grande porte</cite> · Hasan Degismez</strong>
+      <p>Para testar só o exemplo, copie a célula acima para um notebook novo. No notebook completo, comece pela seção Configuração (Setup). A primeira execução pode baixar pacotes e dados. O Colab não garante acesso a uma GPU. As chamadas a serviços na nuvem são opcionais.</p>
+      
+      <p class="preview">O link para a versão main é só uma prévia. Antes de abrir ou executar o notebook, confira se a revisão do registro corresponde à sua edição. Baixe o arquivo do commit indicado e verifique o SHA-256 da cópia de trabalho com o manifesto conferido, conforme as instruções do registro. <a href="https://github.com/FirstLLM/code/tree/main/releases/pt-br/colab-2026-12-18/">Registro dos arquivos complementares</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/pt-br/ch15.ipynb">Ver o notebook completo do capítulo no Colab ↗</a>
+    </aside>
+    <h2>Confira o que atravessou a fronteira</h2>
+<p>Na primeira linha, nenhum trecho contém D e E juntos. Na segunda, o trecho do meio começa justamente com esse par. O preço aparece no fim da linha: agora há três trechos para indexar em vez de dois. O último repete G para dar algum contexto a H.</p>
+<p>Conservar o par em um trecho não garante que a busca vá encontrar esse trecho. E há outra limitação: a célula conta palavras separadas por espaços. Uma palavra pode ocupar vários tokens. Para respeitar o limite do modelo que gera os embeddings, meça os trechos com o tokenizador desse modelo, incluindo os tokens especiais que ele acrescentar.</p>
+<p>Experimente uma sobreposição de duas palavras. O passo cairá para duas casas e as janelas começarão em A, C e E. A última terminará em H, sem acrescentar um quarto trecho.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/pt-br-cover.jpg" alt="Capa do livro Construa seu primeiro modelo de linguagem de grande porte" width="800" height="1101">
+  <div><h2>Construa seu primeiro modelo de linguagem de grande porte</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Brazilian-Portuguese">Comprar na Leanpub (PDF e EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/pt-br/prompts-com-exemplos/">← Artigo anterior: Uma resenha de exemplo ou três? Leia o prompt antes de enviar</a>
+      
+      <a href="/pt-br/#articles">Todos os artigos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/pt-br/feed.xml">Feed Atom</a>
+  <a href="/assets/blog/code-license.txt">Licença MIT dos exemplos de código</a>
+  <a href="/#translations">Edições em outros idiomas</a>
+</div></footer>
+</body>
+</html>

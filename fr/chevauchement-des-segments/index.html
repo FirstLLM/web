@@ -1,0 +1,135 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quand la réponse tombe entre deux passages · FirstLLM</title>
+  <meta name="description" content="Faites glisser une fenêtre de quatre mots et observez comment un mot en commun relie deux extraits.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ortusen-parcalar/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/ueberlappende-abschnitte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/fragmentos-solapados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <meta property="og:title" content="Quand la réponse tombe entre deux passages">
+  <meta property="og:description" content="Faites glisser une fenêtre de quatre mots et observez comment un mot en commun relie deux extraits.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quand la réponse tombe entre deux passages">
+  <meta name="twitter:description" content="Faites glisser une fenêtre de quatre mots et observez comment un mot en commun relie deux extraits.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Faites glisser une fen\u00eatre de quatre mots et observez comment un mot en commun relie deux extraits.", "headline": "Quand la r\u00e9ponse tombe entre deux passages", "image": "https://llm.degismez.com/assets/blog/ch15.png", "inLanguage": "fr", "name": "Quand la r\u00e9ponse tombe entre deux passages", "url": "https://llm.degismez.com/fr/chevauchement-des-segments/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/overlapping-chunks/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ortusen-parcalar/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/ueberlappende-abschnitte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/perekrytie-fragmentov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epikalypsi-tmimaton/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/fragmentos-solapados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/chevauchement-des-segments/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/trechos-sobrepostos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 15</div>
+    <h1>Quand la réponse tombe entre deux passages</h1><p>Faites glisser une fenêtre de quatre mots et observez comment un mot en commun relie deux extraits.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch15.png" alt="Des bandes se chevauchent et reprennent le dernier repère de la bande précédente.">
+  </div>
+  <div class="copy">
+    <p>Une notice indique « Conserver au réfrigérateur après ouverture ». Votre application retrouve un extrait qui se termine par « après ». L’information décisive, « ouverture », figure au début de l’extrait suivant. Comment garder ces deux mots ensemble sans envoyer la notice entière au modèle ?</p>
+<p>Dans le chapitre 15, la génération augmentée par récupération, ou RAG, commence par la préparation de passages que vous pourrez retrouver séparément. Avant de calculer leurs représentations vectorielles, examinez les coupures. Pour suivre chaque mot à la trace, remplacez les huit mots d’un document imaginaire par les lettres de A à H. La difficulté se situe entre D et E.</p>
+<h2>De combien avancer ?</h2>
+<p>Ouvrez une fenêtre de quatre mots au début du texte. Si vous avancez de quatre, la prochaine fenêtre commencera par E. Si vous voulez reprendre D, avancez seulement de trois. Plus généralement, le pas correspond à la largeur de la fenêtre moins le nombre de mots à reprendre. Ce dernier doit rester strictement inférieur à la largeur pour que la lecture progresse.</p>
+<pre tabindex="0"><code class="language-python">mots = &quot;A B C D E F G H&quot;.split()
+
+def decouper(chevauchement):
+    largeur = 4
+    assert 0 &lt;= chevauchement &lt; largeur
+    pas = largeur - chevauchement
+    for debut in range(0, len(mots), pas):
+        fin = debut + largeur
+        yield &quot; &quot;.join(mots[debut:fin])
+        if fin &gt;= len(mots):
+            break
+
+for communs in (0, 1):
+    print(&quot; / &quot;.join(decouper(communs)))
+</code></pre>
+<pre tabindex="0"><code class="language-text">A B C D / E F G H
+A B C D / D E F G / G H
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch15.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Le prix d’un mot de contexte</h2>
+<p>Sur la première ligne, aucun passage ne contient la paire D E. Sur la seconde, vous la retrouvez au début du passage central. Regardez aussi la fin : G figure deux fois et le dernier extrait ne contient que deux mots. Pour couvrir le même document, votre application aura trois passages à indexer au lieu de deux. Rien ne garantit encore qu’elle retrouvera le bon.</p>
+<p>Cette expérience compte des mots séparés par des espaces. Un encodeur impose en revanche une limite en jetons. Un terme technique peut à lui seul en occuper plusieurs. Pour éviter de perdre la fin d’un extrait, comptez ses jetons avec le segmenteur de l’encodeur, marqueurs spéciaux compris.</p>
+<h2>Reprenez deux mots</h2>
+<p>Dans la dernière boucle, remplacez le couple <code>(0, 1)</code> par <code>(0, 2)</code>. La seconde ligne deviendra <code>A B C D / C D E F / E F G H</code>. Dès que la fenêtre atteint H, la boucle s’arrête : elle n’ajoute pas un extrait redondant limité à G et H.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/prompts-avec-exemples/">← Article précédent: Une critique de film à classer : un ou trois exemples ?</a>
+      
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoRA : ajouter quatorze paramètres sans changer la sortie · FirstLLM</title>
+  <meta name="description" content="Initialisez les deux matrices d’un adaptateur de faible rang et mesurez sa correction avant tout entraînement.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/initialisation-lora/">
+  <meta property="og:title" content="LoRA : ajouter quatorze paramètres sans changer la sortie">
+  <meta property="og:description" content="Initialisez les deux matrices d’un adaptateur de faible rang et mesurez sa correction avant tout entraînement.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LoRA : ajouter quatorze paramètres sans changer la sortie">
+  <meta name="twitter:description" content="Initialisez les deux matrices d’un adaptateur de faible rang et mesurez sa correction avant tout entraînement.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Initialisez les deux matrices d\u2019un adaptateur de faible rang et mesurez sa correction avant tout entra\u00eenement.", "headline": "LoRA\u00a0: ajouter quatorze param\u00e8tres sans changer la sortie", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "fr", "name": "LoRA\u00a0: ajouter quatorze param\u00e8tres sans changer la sortie", "url": "https://llm.degismez.com/fr/initialisation-lora/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 13</div>
+    <h1>LoRA : ajouter quatorze paramètres sans changer la sortie</h1><p>Initialisez les deux matrices d’un adaptateur de faible rang et mesurez sa correction avant tout entraînement.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="Une branche fine rejoint le trajet principal de la couche gelée.">
+  </div>
+  <div class="copy">
+    <p>Vous venez de brancher un adaptateur sur une couche linéaire. Vous lui fournissez quatre nombres, comparez les sorties avant et après l’ajout et constatez que rien n’a bougé. Avez-vous oublié de raccorder l’adaptateur ? Dans la construction de <code>LoRALinear</code> au chapitre 13, cette absence de changement est précisément le premier résultat recherché.</p>
+<h2>Suivre le trajet de la correction</h2>
+<p>Isolez les deux chemins du calcul. Sur le premier, une couche sans biais transforme quatre composantes en trois. Gelez ses poids : ils ne doivent pas être ajustés pendant l’affinage. Sur le second chemin, la matrice A réduit la largeur de quatre à deux, puis B la ramène à trois. Vous pourrez donc additionner les deux résultats, composante par composante.</p>
+<p>Le choix décisif concerne le départ. Remplissez A de valeurs aléatoires et B de zéros. Pour l’initialisation de Kaiming, présentez la vue transposée de A à PyTorch. L’outil lit la largeur d’entrée sur le second axe : il y trouvera bien quatre et non deux. Les valeurs écrites dans cette vue se retrouvent directement dans A.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rang, alpha = 2, 4
+A = nn.Parameter(torch.empty(4, rang))
+B = nn.Parameter(torch.zeros(rang, 3))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+
+x = torch.tensor([[1., 2., 3., 4.]])
+initiale = base(x)
+correction = (x @ A @ B) * (alpha / rang)
+sortie = initiale + correction
+parametres = (base.weight, A, B)
+nombre = sum(p.numel() for p in parametres if p.requires_grad)
+print(correction.abs().max().item())
+print(nombre)
+assert torch.equal(initiale, sortie) and nombre == 14
+</code></pre>
+<pre tabindex="0"><code class="language-text">0.0
+14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch13.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Pourquoi la correction vaut zéro</h2>
+<p>Le passage par A peut produire deux nombres quelconques. Pour former chacune des trois sorties, vous les multipliez ensuite par des coefficients tous nuls. Le facteur d’échelle, ici égal à deux, n’y change rien. Tant que B reste nulle, la branche supplémentaire n’apporte aucune correction. Cela ne prédit pas ce qui se passera après une mise à jour des poids.</p>
+<p>Comptez maintenant huit coefficients dans A et six dans B. À elles deux, ces matrices ont davantage de paramètres entraînables que les douze poids qu’aurait exigés l’affinage direct de la couche de base. Avec ces dimensions minuscules, LoRA ne fait donc aucune économie.</p>
+<h2>Réduisez le rang</h2>
+<p>Passez le rang à un et adaptez le nombre attendu dans l’assertion. Il restera quatre coefficients dans A et trois dans B, soit sept à entraîner. Le facteur d’échelle doublera, mais la correction initiale sera toujours nulle.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/prochain-token/">← Article précédent: Décaler les cibles sans abîmer les entrées</a>
+      <a rel="next" href="/fr/prompts-avec-exemples/">Article suivant: Une critique de film à classer : un ou trois exemples ? →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

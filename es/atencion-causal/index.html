@@ -1,0 +1,132 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Por qué un cero no basta para ocultar el futuro? · FirstLLM</title>
+  <meta name="description" content="Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.">
+  <link rel="canonical" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Canal Atom" href="https://llm.degismez.com/es/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/es/atencion-causal/">
+  <meta property="og:title" content="¿Por qué un cero no basta para ocultar el futuro?">
+  <meta property="og:description" content="Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="¿Por qué un cero no basta para ocultar el futuro?">
+  <meta name="twitter:description" content="Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Aplica una m\u00e1scara causal a cuatro posiciones y comprueba c\u00f3mo se reparte la atenci\u00f3n cuando empatan todas las puntuaciones permitidas.", "headline": "\u00bfPor qu\u00e9 un cero no basta para ocultar el futuro?", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "es", "name": "\u00bfPor qu\u00e9 un cero no basta para ocultar el futuro?", "url": "https://llm.degismez.com/es/atencion-causal/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/es/">Blog</a>
+  <a href="/es/#book">El libro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es" aria-current="page">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/es/">Blog</a> / Capítulo 10</div>
+    <h1>¿Por qué un cero no basta para ocultar el futuro?</h1><p>Aplica una máscara causal a cuatro posiciones y comprueba cómo se reparte la atención cuando empatan todas las puntuaciones permitidas.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de diciembre de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="Cuadrícula de cuatro por cuatro con un escalón más de atención permitida en cada fila.">
+  </div>
+  <div class="copy">
+    <p>Imagina que el modelo tiene que completar «Hoy sale el…» y que durante el entrenamiento ya tiene delante la palabra «sol». Supón que cada palabra ocupa un solo <em>token</em>. Si la tercera posición puede consultar la cuarta, tiene la respuesta a la vista. ¿Bastaría con poner a cero la puntuación que corresponde a «sol»?</p>
+<h2>El empate que delata el problema</h2>
+<p>En el capítulo 10 usas una máscara causal para impedir que cada posición consulte las siguientes. Vamos a ponerla a prueba en una situación en la que todas las puntuaciones ya valen cero. Si pones otro cero en la última columna, nada cambia. La función <em>softmax</em> calcula la exponencial de cada puntuación y divide por la suma de las exponenciales de la fila. La exponencial de cero vale uno: en un empate entre cuatro, cada posición recibe un cuarto de la atención.</p>
+<p>Construye una máscara de valores booleanos que conserve el triángulo inferior de la matriz, incluida la diagonal. Cada fila puede consultar su propia posición y las anteriores. El operador <code>~</code> invierte la máscara para señalar justo las casillas que hay que sustituir por infinito negativo. Su exponencial sí vale cero.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+puntos = torch.zeros(4, 4)
+permitidas = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+filtrados = puntos.masked_fill(~permitidas, float(&quot;-inf&quot;))
+pesos = torch.softmax(filtrados, dim=-1)
+print([round(p, 4) for p in pesos[2].tolist()])
+sumas = pesos.sum(dim=-1)
+print(sumas.tolist())
+assert torch.all(pesos[~permitidas] == 0)
+torch.testing.assert_close(sumas, torch.ones(4))
+torch.testing.assert_close(pesos[2], torch.tensor([1/3, 1/3, 1/3, 0]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.3333, 0.3333, 0.3333, 0.0]
+[1.0, 1.0, 1.0, 1.0]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Ejemplo adaptado de <cite>Construye tu primer LLM</cite> · Hasan Degismez</strong>
+      <p>Para probar solo el ejemplo, copia la celda en un cuaderno nuevo. En el cuaderno completo, ejecuta primero la sección Preparación (Setup). La primera ejecución puede descargar paquetes, datos y pesos. Colab no garantiza una GPU. Las llamadas a servicios alojados son opcionales.</p>
+      
+      <p class="preview">El cuaderno de la rama main es una vista previa sin verificar. Busca en el registro la revisión que figura en la página legal de tu libro. Antes de abrir, subir o ejecutar la copia de trabajo, compara su huella SHA-256 con la que figura en el manifiesto verificado de esa revisión. Si usas una copia local de llm_helper.py, verifícala también. <a href="https://github.com/FirstLLM/code/tree/main/releases/es/colab-2026-12-18/">Registro de la edición</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/es/ch10.ipynb">Abrir el cuaderno completo del capítulo en Colab ↗</a>
+    </aside>
+    <h2>Lee la tercera fila</h2>
+<p>Los tres primeros pesos valen un tercio cada uno, aunque los veas redondeados. La suma se calcula antes de redondear. El último peso es exactamente cero, y la primera comprobación exige lo mismo en todas las casillas situadas por encima de la diagonal.</p>
+<p>La máscara decide qué posiciones participan en el reparto. El empate se debe a las puntuaciones que elegimos para la prueba. En una cabeza de atención entrenada, las posiciones permitidas pueden recibir pesos muy distintos.</p>
+<p>Intenta darle ventaja al futuro: añade <code>puntos[2, 3] = 100</code> justo antes de aplicar la máscara. El resultado seguirá siendo idéntico. Por grande que sea esa puntuación, la sustituyes antes de calcular el reparto.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/es-cover.jpg" alt="Cubierta de Construye tu primer LLM" width="800" height="1101">
+  <div><h2>Construye tu primer LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Spanish">Comprar en Leanpub (PDF y EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/es/tabla-de-embeddings/">← Artículo anterior: ¿Qué fila elige una capa de embeddings?</a>
+      <a rel="next" href="/es/pesos-compartidos/">Artículo siguiente: Una sola matriz para leer y puntuar tokens →</a>
+      <a href="/es/#articles">Todos los artículos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/es/feed.xml">Canal Atom</a>
+  <a href="/assets/blog/code-license.txt">Licencia MIT de los ejemplos de código</a>
+  <a href="/#translations">Todas las ediciones</a>
+</div></footer>
+</body>
+</html>

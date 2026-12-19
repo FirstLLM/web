@@ -1,0 +1,128 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which row does a token get? · FirstLLM</title>
+  <meta name="description" content="Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.">
+  <link rel="canonical" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/embedding-lookup/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/embedding-tablosu/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/embedding-tabelle/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/tablica-embeddingov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/pinakas-embeddings/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tabla-de-embeddings/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/table-de-plongements/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tabela-de-embeddings/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/embedding-lookup/">
+  <meta property="og:title" content="Which row does a token get?">
+  <meta property="og:description" content="Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Which row does a token get?">
+  <meta name="twitter:description" content="Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch09.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.", "headline": "Which row does a token get?", "image": "https://llm.degismez.com/assets/blog/ch09.png", "inLanguage": "en", "name": "Which row does a token get?", "url": "https://llm.degismez.com/en/embedding-lookup/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/embedding-lookup/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/embedding-tablosu/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/embedding-tabelle/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/tablica-embeddingov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/pinakas-embeddings/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tabla-de-embeddings/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/table-de-plongements/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tabela-de-embeddings/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 09</div>
+    <h1>Which row does a token get?</h1><p>Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch09.png" alt="Two rows stand out in an embedding table, one selected twice.">
+  </div>
+  <div class="copy">
+    <p>The word “bank” appears twice in “I left the bank and walked to the river bank.” If both occurrences have the same token ID, will the embedding layer give you two different vectors for the two meanings?</p>
+<p>You can settle the lookup part of that question without choosing a tokenizer or training a model. In this smaller version of the embedding table from Chapter 9, let 3 stand for the repeated token and put a different ID between its two appearances.</p>
+<h2>Read the shape before the values</h2>
+<p>The first argument to <code>Embedding</code> sets the number of rows. With ten rows, the valid IDs run from zero through nine. The second argument sets the width of each row. Here you get four numbers every time you supply an ID.</p>
+<p>Try retrieving the vectors in two ways. Call the layer as you would inside a model, then use the IDs as row indices directly on its <code>weight</code> tensor. The first comparison checks the entire result, including the order of the rows.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+table = torch.nn.Embedding(10, 4)
+ids = torch.tensor([3, 5, 3])
+vectors = table(ids)
+print(tuple(vectors.shape))
+print(torch.equal(vectors, table.weight[ids]))
+print(torch.equal(vectors[0], vectors[2]))
+</code></pre>
+<pre tabindex="0"><code class="language-text">(3, 4)
+True
+True
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch09.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Separate the address from the position</h2>
+<p>The first and third output positions both hold a copy of row 3. Be careful with the two sets of numbers here: <code>vectors[0]</code> means the first result, while <code>table.weight[3]</code> means the fourth row of the original table.</p>
+<p>PyTorch initializes the table randomly, so printing the actual coordinates would give you different numbers across runs. The comparisons still hold. At this stage the surrounding words haven’t had any say in the lookup. Later layers can use position and context to distinguish the two senses of “bank.”</p>
+<p>Replace the three IDs with <code>[5, 3, 5, 3]</code>. Predict the shape before running the cell. You should get four rows of width four, and both comparisons should still print <code>True</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/character-tokenizer/">← Previous article: Turn Hello into five numbers and back</a>
+      <a rel="next" href="/en/causal-attention/">Next article: Why zero won’t hide the next token →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

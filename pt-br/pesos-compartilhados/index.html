@@ -1,0 +1,138 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uma matriz para ler tokens e calcular dez pontuações · FirstLLM</title>
+  <meta name="description" content="Use o teste de identidade do Python para conferir se a entrada e a saída de um Transformer compartilham os mesmos pesos.">
+  <link rel="canonical" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Feed Atom" href="https://llm.degismez.com/pt-br/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/weight-tying/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/agirlik-paylasimi/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/geteilte-gewichte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/svyazyvanie-vesov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/koina-vari/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/pesos-compartidos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/partage-des-poids/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/weight-tying/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/pt-br/pesos-compartilhados/">
+  <meta property="og:title" content="Uma matriz para ler tokens e calcular dez pontuações">
+  <meta property="og:description" content="Use o teste de identidade do Python para conferir se a entrada e a saída de um Transformer compartilham os mesmos pesos.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Uma matriz para ler tokens e calcular dez pontuações">
+  <meta name="twitter:description" content="Use o teste de identidade do Python para conferir se a entrada e a saída de um Transformer compartilham os mesmos pesos.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch11.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Use o teste de identidade do Python para conferir se a entrada e a sa\u00edda de um Transformer compartilham os mesmos pesos.", "headline": "Uma matriz para ler tokens e calcular dez pontua\u00e7\u00f5es", "image": "https://llm.degismez.com/assets/blog/ch11.png", "inLanguage": "pt-BR", "name": "Uma matriz para ler tokens e calcular dez pontua\u00e7\u00f5es", "url": "https://llm.degismez.com/pt-br/pesos-compartilhados/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/pt-br/">Blog</a>
+  <a href="/pt-br/#book">Livro</a>
+  <details><summary>Idiomas</summary>
+    <div class="choices">
+    
+      <a href="/en/weight-tying/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/agirlik-paylasimi/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/geteilte-gewichte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/svyazyvanie-vesov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/koina-vari/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/pesos-compartidos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/partage-des-poids/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/pesos-compartilhados/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/pt-br/">Blog</a> / Capítulo 11</div>
+    <h1>Uma matriz para ler tokens e calcular dez pontuações</h1><p>Use o teste de identidade do Python para conferir se a entrada e a saída de um Transformer compartilham os mesmos pesos.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 de dezembro de 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch11.png" alt="Dois caminhos em sentidos opostos passam pela mesma matriz de pesos.">
+  </div>
+  <div class="copy">
+    <p>Duas matrizes têm exatamente os mesmos valores hoje. Se o otimizador alterar uma delas amanhã, a outra vai acompanhar a mudança? Uma comparação número por número não resolve essa dúvida. Você precisa descobrir se há duas cópias ou duas referências ao mesmo parâmetro.</p>
+<p>No capítulo 11, um dos testes do MiniGPT verifica o compartilhamento de pesos entre a camada de embeddings e a camada de saída. Vamos isolar essas duas peças e contar quantos parâmetros escalares o otimizador teria de ajustar. Aqui, dois números em posições diferentes contam separadamente, mesmo que coincidam em valor.</p>
+<h2>Confira o formato antes de compartilhar</h2>
+<p>Na entrada, cada um dos dez tokens tem um vetor com quatro componentes. Na saída, queremos transformar um vetor de quatro componentes em dez pontuações, uma por candidato. O PyTorch armazena os pesos da camada linear com uma linha por saída e uma coluna por entrada. Portanto, as duas matrizes já têm o mesmo formato. Desative o viés para contar só os pesos.</p>
+<pre tabindex="0"><code class="language-python">import torch
+from torch import nn
+
+embedding = nn.Embedding(10, 4)
+head = nn.Linear(4, 10, bias=False)
+
+def count():
+    unique = {id(p): p for p in (embedding.weight, head.weight)}
+    return sum(p.numel() for p in unique.values())
+
+print(count())
+head.weight = embedding.weight
+print(head.weight is embedding.weight)
+print(count())
+logits = head(torch.ones(4))
+print(logits.numel())
+</code></pre>
+<pre tabindex="0"><code class="language-text">80
+True
+40
+10
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemplo adaptado do livro <cite>Construa seu primeiro modelo de linguagem de grande porte</cite> · Hasan Degismez</strong>
+      <p>Para testar só o exemplo, copie a célula acima para um notebook novo. No notebook completo, comece pela seção Configuração (Setup). A primeira execução pode baixar pacotes e dados. O Colab não garante acesso a uma GPU. As chamadas a serviços na nuvem são opcionais.</p>
+      
+      <p class="preview">O link para a versão main é só uma prévia. Antes de abrir ou executar o notebook, confira se a revisão do registro corresponde à sua edição. Baixe o arquivo do commit indicado e verifique o SHA-256 da cópia de trabalho com o manifesto conferido, conforme as instruções do registro. <a href="https://github.com/FirstLLM/code/tree/main/releases/pt-br/colab-2026-12-18/">Registro dos arquivos complementares</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/pt-br/ch11.ipynb">Ver o notebook completo do capítulo no Colab ↗</a>
+    </aside>
+    <h2>Conte cada objeto uma vez</h2>
+<p>A função de contagem usa a identidade do objeto como chave do dicionário. Antes da atribuição, entram duas chaves, cada qual associada a uma matriz de quarenta elementos. Depois, sobra uma única chave. O operador <code>is</code> confirma que as duas camadas apontam para o mesmo parâmetro.</p>
+<p>Mesmo assim, o trabalho de cada camada continua diferente. Uma seleciona uma linha pelo ID. A outra calcula o produto escalar do vetor recebido com cada linha. O resultado são dez logits, ou seja, pontuações brutas, não probabilidades. A economia de metade dos pesos vale para esse par de camadas, não para o Transformer inteiro.</p>
+<p>Experimente comentar a linha <code>head.weight = embedding.weight</code>. O teste de identidade passará a dar <code>False</code>, a segunda contagem voltará a oitenta e a saída ainda terá dez pontuações.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/pt-br-cover.jpg" alt="Capa do livro Construa seu primeiro modelo de linguagem de grande porte" width="800" height="1101">
+  <div><h2>Construa seu primeiro modelo de linguagem de grande porte</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Brazilian-Portuguese">Comprar na Leanpub (PDF e EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/pt-br/atencao-causal/">← Artigo anterior: Como impedir que a atenção leia a resposta</a>
+      <a rel="next" href="/pt-br/proximo-token/">Próximo artigo: Como criar três previsões com quatro tokens →</a>
+      <a href="/pt-br/#articles">Todos os artigos</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/pt-br/feed.xml">Feed Atom</a>
+  <a href="/assets/blog/code-license.txt">Licença MIT dos exemplos de código</a>
+  <a href="/#translations">Edições em outros idiomas</a>
+</div></footer>
+</body>
+</html>

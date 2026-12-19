@@ -1,0 +1,137 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why a new LoRA adapter adds exactly zero · FirstLLM</title>
+  <meta name="description" content="Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.">
+  <link rel="canonical" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:title" content="Why a new LoRA adapter adds exactly zero">
+  <meta property="og:description" content="Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why a new LoRA adapter adds exactly zero">
+  <meta name="twitter:description" content="Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.", "headline": "Why a new LoRA adapter adds exactly zero", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "en", "name": "Why a new LoRA adapter adds exactly zero", "url": "https://llm.degismez.com/en/lora-initialization/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 13</div>
+    <h1>Why a new LoRA adapter adds exactly zero</h1><p>Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="A narrow adapter path runs alongside a frozen layer and rejoins its output.">
+  </div>
+  <div class="copy">
+    <p>You’ve added a randomly initialized matrix to a layer you want to fine-tune. Before you’ve taken a single training step, how much have you changed the output? With the initialization in Chapter 13, you can answer that question without knowing any of the random values.</p>
+<p>Low-rank adaptation, or LoRA, keeps the original layer fixed and learns a correction alongside it. In this stripped-down version of <code>LoRALinear</code>, the base takes four inputs to three outputs without a bias. The correction takes a detour through just two coordinates. That middle width is the rank.</p>
+<h2>Follow one row through the detour</h2>
+<p>Multiply the input by <code>A</code> to get two numbers. Multiply those by <code>B</code> to get three, matching the base output. Finally, scale the correction by alpha divided by rank. Here that factor is two.</p>
+<p>The first matrix gets random values. We initialize through <code>A.T</code> because PyTorch’s Kaiming initializer expects the input width in the second dimension. The transposed view puts four there and writes back into <code>A</code>. The second matrix starts entirely at zero.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rank, alpha = 2, 4
+A = nn.Parameter(torch.empty(4, rank))
+B = nn.Parameter(torch.zeros(rank, 3))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+x = torch.tensor([[1., 2., 3., 4.]])
+original = base(x)
+change = (x @ A @ B) * (alpha / rank)
+print(change.abs().tolist())
+print(torch.equal(original + change, original))
+params = (base.weight, A, B)
+print(sum(p.numel() for p in params if p.requires_grad))
+</code></pre>
+<pre tabindex="0"><code class="language-text">[[0.0, 0.0, 0.0]]
+True
+14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch13.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Count the cost of the detour</h2>
+<p>The first line shows the absolute change in each coordinate. Whatever reaches <code>B</code> gets multiplied by zeros. That explains the exact match on the first pass. It doesn’t mean the adapter is frozen. During training, the intermediate values from <code>A</code> can give <code>B</code> a gradient, allowing the correction to change.</p>
+<p>There’s a surprise in the count. Eight entries in <code>A</code> plus six in <code>B</code> give fourteen trainable numbers. The original matrix has only twelve. At this tiny size, the adapter costs more trainable parameters than tuning the base directly.</p>
+<p>Set <code>rank</code> to one and keep alpha at four. The adapter should now have seven trainable entries. Despite the larger scale factor, the initial correction should still be zero.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/next-token/">← Previous article: Shift the targets without changing the inputs</a>
+      <a rel="next" href="/en/few-shot-prompts/">Next article: Where should a few-shot prompt stop? →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

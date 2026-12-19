@@ -1,0 +1,124 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Πώς μετράς τα διπλότυπα στα δεδομένα σου; · FirstLLM</title>
+  <meta name="description" content="Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.">
+  <link rel="canonical" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/tekrarlanan-veriler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/dublikaty-dannyh/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/donnees-en-double/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <meta property="og:title" content="Πώς μετράς τα διπλότυπα στα δεδομένα σου;">
+  <meta property="og:description" content="Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Πώς μετράς τα διπλότυπα στα δεδομένα σου;">
+  <meta name="twitter:description" content="Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u03a5\u03c0\u03bf\u03bb\u03cc\u03b3\u03b9\u03c3\u03b5 \u03b3\u03b9\u03b1\u03c4\u03af \u03ad\u03bd\u03b1 \u03b6\u03b5\u03c5\u03b3\u03ac\u03c1\u03b9 \u03af\u03b4\u03b9\u03c9\u03bd \u03b5\u03b3\u03b3\u03c1\u03ac\u03c6\u03c9\u03bd \u03c3\u03b5 \u03c4\u03ad\u03c3\u03c3\u03b5\u03c1\u03b9\u03c2 \u03b5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03c2 \u03b4\u03af\u03bd\u03b5\u03b9 \u03c0\u03bf\u03c3\u03bf\u03c3\u03c4\u03cc \u03b4\u03b9\u03c0\u03bb\u03bf\u03c4\u03cd\u03c0\u03c9\u03bd 25% \u03ba\u03b1\u03b9 \u03ad\u03bb\u03b5\u03b3\u03be\u03b5 \u03c4\u03b9 \u03c3\u03b7\u03bc\u03b1\u03af\u03bd\u03b5\u03b9 \u03b1\u03c5\u03c4\u03cc \u03b3\u03b9\u03b1 \u03c4\u03b7\u03bd \u03b1\u03be\u03b9\u03bf\u03bb\u03cc\u03b3\u03b7\u03c3\u03b7.", "headline": "\u03a0\u03ce\u03c2 \u03bc\u03b5\u03c4\u03c1\u03ac\u03c2 \u03c4\u03b1 \u03b4\u03b9\u03c0\u03bb\u03cc\u03c4\u03c5\u03c0\u03b1 \u03c3\u03c4\u03b1 \u03b4\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03b1 \u03c3\u03bf\u03c5;", "image": "https://llm.degismez.com/assets/blog/ch07.png", "inLanguage": "el", "name": "\u03a0\u03ce\u03c2 \u03bc\u03b5\u03c4\u03c1\u03ac\u03c2 \u03c4\u03b1 \u03b4\u03b9\u03c0\u03bb\u03cc\u03c4\u03c5\u03c0\u03b1 \u03c3\u03c4\u03b1 \u03b4\u03b5\u03b4\u03bf\u03bc\u03ad\u03bd\u03b1 \u03c3\u03bf\u03c5;", "url": "https://llm.degismez.com/el/diplotypa-dedomena/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/duplicate-data/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/tekrarlanan-veriler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/doppelte-daten/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/dublikaty-dannyh/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/diplotypa-dedomena/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/datos-duplicados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/donnees-en-double/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/dados-duplicados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 07</div>
+    <h1>Πώς μετράς τα διπλότυπα στα δεδομένα σου;</h1><p>Υπολόγισε γιατί ένα ζευγάρι ίδιων εγγράφων σε τέσσερις εγγραφές δίνει ποσοστό διπλοτύπων 25% και έλεγξε τι σημαίνει αυτό για την αξιολόγηση.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch07.png" alt="Τέσσερις κάρτες εγγράφων, από τις οποίες δύο φέρουν το ίδιο μοτίβο.">
+  </div>
+  <div class="copy">
+    <p>Έχεις τέσσερα έγγραφα μπροστά σου. Το πρώτο και το τρίτο είναι ίδια. Σημειώνεις και τα δύο με μολύβι και υπολογίζεις ότι τα μισά έγγραφα είναι διπλότυπα. Γιατί τότε ο έλεγχος που κάνεις στο Κεφάλαιο 7 δίνει μόλις 25%;</p>
+<p>Η απάντηση εξαρτάται από την ερώτηση που κάνεις. Με το μολύβι σημείωσες κάθε έγγραφο που έχει τουλάχιστον ένα αντίγραφο. Η συνάρτηση <code>duplicate_rate</code> μετρά πόσες εγγραφές θα περίσσευαν αν κρατούσες μόνο ένα αντίτυπο από κάθε διαφορετικό έγγραφο.</p>
+<h2>Πόσες εγγραφές θα κρατούσες;</h2>
+<p>Στο βιβλίο συγκρίνεις σύντομα ψηφιακά αποτυπώματα των κειμένων. Εδώ κάθε έγγραφο αποτελείται από μία μόνο λέξη, οπότε μπορείς να συγκρίνεις απευθείας τα κείμενα. Η λίστα κρατά όλες τις εμφανίσεις τους. Ένα σύνολο της Python κρατά κάθε διαφορετική τιμή μία φορά.</p>
+<pre tabindex="0"><code class="language-python">docs = [&quot;alpha&quot;, &quot;beta&quot;, &quot;alpha&quot;, &quot;gamma&quot;]
+
+def duplicate_rate(items):
+    return 1 - len(set(items)) / len(items)
+
+print(f&quot;{duplicate_rate(docs):.0%}&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">25%
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch07.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <p>Στο σύνολο μένουν τρεις διαφορετικές λέξεις. Το κλάσμα τρία τέταρτα εκφράζει το μέρος της αρχικής συλλογής που θα κρατούσες. Το αφαιρείς από τη μονάδα και βρίσκεις τι θα πετούσες: μία επιπλέον εμφάνιση του <code>alpha</code> στις τέσσερις εγγραφές. Ο υπολογισμός προϋποθέτει ότι η συλλογή δεν είναι άδεια.</p>
+<h2>Πού κατέληξαν τα δύο αντίτυπα;</h2>
+<p>Χώρισε νοερά τη λίστα στη μέση. Δώσε τα πρώτα δύο έγγραφα για εκπαίδευση και τα υπόλοιπα για αξιολόγηση. Αν μετρήσεις τα διπλότυπα σε κάθε μισό ξεχωριστά, θα βρεις μηδέν και στις δύο περιπτώσεις. Κι όμως, ένα από τα κείμενα της αξιολόγησης το έχει ήδη δει το μοντέλο στην εκπαίδευση. Αυτό είναι διαρροή δεδομένων.</p>
+<p>Για να εντοπίσεις τέτοια διαρροή, αναζήτησε κοινά στοιχεία ανάμεσα στα δύο σύνολα. Για παραφράσεις ή κείμενα που διαφέρουν μόνο στη στίξη θα χρειαστείς και άλλους ελέγχους.</p>
+<p>Δοκίμασε να ανταλλάξεις το δεύτερο με το τρίτο έγγραφο και χώρισε πάλι τη λίστα στη μέση. Το συνολικό ποσοστό θα μείνει 25%, αλλά τώρα και τα δύο αντίτυπα θα βρίσκονται στην εκπαίδευση. Τα δύο σύνολα δεν θα έχουν πια κανένα κοινό κείμενο.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/agnostes-lexeis/">← Προηγούμενο άρθρο: Τρεις άγνωστες λέξεις, ένας αριθμός</a>
+      <a rel="next" href="/el/tokenizer-charaktiron/">Επόμενο άρθρο: Από το «Hello» σε πέντε αριθμούς και πάλι πίσω →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

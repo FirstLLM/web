@@ -1,0 +1,153 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Film yorumunu yaz, son etiketi boş bırak · FirstLLM</title>
+  <meta name="description" content="Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/ornekli-istemler/">
+  <meta property="og:title" content="Film yorumunu yaz, son etiketi boş bırak">
+  <meta property="og:description" content="Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Film yorumunu yaz, son etiketi boş bırak">
+  <meta name="twitter:description" content="Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Ayn\u0131 film yorumu i\u00e7in bir ve \u00fc\u00e7 \u00f6rnekli iki prompt haz\u0131rla, ard\u0131ndan hangi etiketlerin \u00f6rneklerde yer ald\u0131\u011f\u0131n\u0131 kar\u015f\u0131la\u015ft\u0131r.", "headline": "Film yorumunu yaz, son etiketi bo\u015f b\u0131rak", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "tr", "name": "Film yorumunu yaz, son etiketi bo\u015f b\u0131rak", "url": "https://llm.degismez.com/tr/ornekli-istemler/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 14</div>
+    <h1>Film yorumunu yaz, son etiketi boş bırak</h1><p>Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Üç konuşma balonunda örnek yanıtlar var, son balon yanıt bekliyor.">
+  </div>
+  <div class="copy">
+    <p>“Oyunculara bayıldım ama sonu tam bir hayal kırıklığıydı.” Bu yorumu bir film sitesinde okusan hangi kutuyu işaretlerdin? Olumlu mu, olumsuz mu, yoksa ikisinin arasında bir yerde mi? Site senden tek bir kelime istiyorsa kullanabileceğin etiketleri bilmek işini kolaylaştırır.</p>
+<p>Bölüm 14’teki film yorumu örneğini bu kez bir modele göndermeden inceleyeceksin. Amacın, yazdığın prompt’u baştan sona okuyup yeni yorumla daha önce yanıtlanmış örnekleri birbirinden ayırabilmek. Bunu yaparken bir örnekten üç örneğe geçtiğinde metne tam olarak ne eklendiğine bak.</p>
+<h2>Son satırın sahibi kim?</h2>
+<p>Her örnek iki satırdan oluşsun. İlk satıra seyircinin yorumunu, ikinciye senin seçtiğin duygu etiketini yaz. Bir örnekle diğeri arasına boş bir satır koy. En sona yeni yorumu aynı biçimde ekle ama iki noktadan sonra dur. Oraya ne yazılacağı henüz belli değil.</p>
+<p>İki sürüm arasında yalnızca tamamlanmış örneklerin sayısı değişsin. Görevi tarif eden cümleyi ve yanıt bekleyen yorumu bir kez tanımla. Böylece iki metni karşılaştırırken yanlışlıkla soruyu da değiştirmiş olmazsın.</p>
+<pre tabindex="0"><code class="language-python">examples = [
+    (&quot;Yarın yine giderim!&quot;, &quot;olumlu&quot;),
+    (&quot;Arada çıkıp eve döndüm.&quot;, &quot;olumsuz&quot;),
+    (&quot;Sıradan bir polisiye.&quot;, &quot;nötr&quot;),
+]
+review = &quot;Oyunculara bayıldım ama sonu tam bir hayal kırıklığıydı.&quot;
+
+def prompt(n):
+    parts = [&quot;Film yorumundaki duyguyu tek kelimeyle belirt.&quot;]
+    for text, label in examples[:n]:
+        parts.append(f&quot;Yorum: {text}\nDuygu: {label}&quot;)
+    parts.append(f&quot;Yorum: {review}\nDuygu:&quot;)
+    return &quot;\n\n&quot;.join(parts)
+
+print(prompt(1), prompt(3), sep=&quot;\n---\n&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">Film yorumundaki duyguyu tek kelimeyle belirt.
+
+Yorum: Yarın yine giderim!
+Duygu: olumlu
+
+Yorum: Oyunculara bayıldım ama sonu tam bir hayal kırıklığıydı.
+Duygu:
+---
+Film yorumundaki duyguyu tek kelimeyle belirt.
+
+Yorum: Yarın yine giderim!
+Duygu: olumlu
+
+Yorum: Arada çıkıp eve döndüm.
+Duygu: olumsuz
+
+Yorum: Sıradan bir polisiye.
+Duygu: nötr
+
+Yorum: Oyunculara bayıldım ama sonu tam bir hayal kırıklığıydı.
+Duygu:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch14.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>Gösterdiğinle istediğin aynı mı?</h2>
+<p>Kesik çizginin üstündeki metinde yanıtın nereye yazılacağı açık. Fakat biri yalnızca bu örneğe bakarak diğer iki etiket için hangi kelimeleri seçtiğini bilemez. Alttaki metinde ise üç etiketi de birer kez gösterdin. Birkaç örnekle nasıl yanıt beklediğini gösterme yöntemine “few-shot” deniyor.</p>
+<p>Yine de ikinci metinde bir karar eksik. Sıradan bulduğun bir filmle hem sevdiğin hem eleştirdiğin bir film aynı sınıfa mı girmeli? Örneklerin bu soruya açık bir yanıt vermiyor. Son iki noktanın ardından bir yanıt gelmesini bekleme. Hücre yalnızca metin oluşturdu. Daha fazla örneğin daha doğru sınıflandırma sağlayıp sağlamadığını ölçmek için ayrıca etiketlenmiş yorumlar üzerinde deneme yapman gerekir.</p>
+<p>Son olarak üçüncü örneğin yorumunu “Müzikleri harikaydı, senaryosu berbattı.” diye değiştir ve etiketini koru. İlk prompt olduğu gibi kalacak. İkincisinde ise artık iki zıt yargıyı birlikte içeren bir yorumu nasıl sınıflandırdığını da göstermiş olacaksın.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/lora-baslangici/">← Önceki yazı: LoRA ilk adımda çıktıyı neden değiştirmez?</a>
+      <a rel="next" href="/tr/ortusen-parcalar/">Sonraki yazı: Parçanın sınırı tam iki kelimenin arasına düşerse →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

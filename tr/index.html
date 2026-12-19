@@ -1,0 +1,185 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dil modelinin içinde neler oluyor? · FirstLLM</title>
+  <meta name="description" content="Kısa Python örnekleriyle bir cümlenin nasıl sayılara dönüştüğünü ve modelin bir sonraki token’ı nasıl tahmin ettiğini adım adım keşfet.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/tr/">
+  <meta property="og:title" content="Dil modelinin içinde neler oluyor?">
+  <meta property="og:description" content="Kısa Python örnekleriyle bir cümlenin nasıl sayılara dönüştüğünü ve modelin bir sonraki token’ı nasıl tahmin ettiğini adım adım keşfet.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dil modelinin içinde neler oluyor?">
+  <meta name="twitter:description" content="Kısa Python örnekleriyle bir cümlenin nasıl sayılara dönüştüğünü ve modelin bir sonraki token’ı nasıl tahmin ettiğini adım adım keşfet.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "K\u0131sa Python \u00f6rnekleriyle bir c\u00fcmlenin nas\u0131l say\u0131lara d\u00f6n\u00fc\u015ft\u00fc\u011f\u00fcn\u00fc ve modelin bir sonraki token\u2019\u0131 nas\u0131l tahmin etti\u011fini ad\u0131m ad\u0131m ke\u015ffet.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "tr", "name": "Dil modelinin i\u00e7inde neler oluyor?", "url": "https://llm.degismez.com/tr/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Dil modelinin içinde neler oluyor?</h1><p>Kısa Python örnekleriyle bir cümlenin nasıl sayılara dönüştüğünü ve modelin bir sonraki token’ı nasıl tahmin ettiğini adım adım keşfet.</p>
+    <a class="button" href="#articles">Tüm yazılar ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    <p>İlk Python programından başlayıp kendi küçük dil modelini kur, Shakespeare’in metinleriyle eğit ve öğrendiklerini bir uygulamada kullan.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">Öne çıkan yazı</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Bölüm 08 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/karakter-tokenizer/">Hello’yu beş sayıya çevirip geri al</a></h3>
+    <p>On karakterlik bir dağarcık kur ve yan yana gelen iki l harfinin kodu çözerken nasıl korunduğunu izle.</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 05 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/bilinmeyen-kelimeler/">Üç ayrı kelime nasıl aynı sayıya dönüşür?</a></h3>
+    <p>Dört kelimelik bir cümleyi kodla ve bilinmeyen kelimelerin yerini tek bir sayı aldığında hangi ipuçlarının kaybolduğunu gör.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 07 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/tekrarlanan-veriler/">Dört belgeden ikisi aynıysa tekrar oranı neden %25?</a></h3>
+    <p>Fazladan tutulan kopyaları say ve aynı tekrar oranının iki farklı veri bölüşümünde ne anlama geldiğini karşılaştır.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 09 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/embedding-tablosu/">Gömme tablosunda aynı satırı iki kez seçersen</a></h3>
+    <p>Üç token kimliğinden nasıl üç satırlı bir tensör çıktığını PyTorch tablosundaki satırlarla karşılaştırarak denetle.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 10 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/nedensel-dikkat/">Dikkat maskesinde sıfır neden yetmez?</a></h3>
+    <p>Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 11 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/agirlik-paylasimi/">İki katman, tek ağırlık matrisi</a></h3>
+    <p>Gömme katmanıyla dil modeli başını aynı parametreye bağla ve on skor üretmek için kaç ağırlık gerektiğini say.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 12 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/sonraki-token/">Hedefi değiştirince girdi neden bozuldu?</a></h3>
+    <p>Dört token’dan üç tahmin hedefi çıkar ve ilk etiketi maskelerken asıl diziyi nasıl koruyacağını gör.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 13 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/lora-baslangici/">LoRA ilk adımda çıktıyı neden değiştirmez?</a></h3>
+    <p>İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 14 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/ornekli-istemler/">Film yorumunu yaz, son etiketi boş bırak</a></h3>
+    <p>Aynı film yorumu için bir ve üç örnekli iki prompt hazırla, ardından hangi etiketlerin örneklerde yer aldığını karşılaştır.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Bölüm 15 · <time datetime="2026-12-19">19 Aralık 2026</time></div>
+    <h3><a href="/tr/ortusen-parcalar/">Parçanın sınırı tam iki kelimenin arasına düşerse</a></h3>
+    <p>Sekiz kelimeyi dörderli parçalara ayır ve bir kelimelik örtüşmenin hangi komşuları yeniden bir araya getirdiğini gör.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

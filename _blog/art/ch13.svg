@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#DCEBFF"/>
+<g stroke="#0A1628" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M95 357H1104" fill="none" stroke="#0A1628" stroke-width="28"/>
+<path d="M220 357V181Q220 135 266 135H934Q980 135 980 181V357" fill="none" stroke="#0A1628" stroke-width="10"/>
+<circle cx="220" cy="357" r="16" fill="#F9B93E"/>
+<circle cx="980" cy="357" r="16" fill="#F9B93E"/>
+<rect x="337" y="276" width="546" height="197" rx="16" fill="#0A1628" stroke-width="8"/><rect x="327" y="264" width="546" height="197" rx="16" fill="#3458CF" stroke-width="8"/>
+<rect x="384" y="86" width="145" height="116" rx="16" fill="#0A1628" stroke-width="8"/><rect x="374" y="74" width="145" height="116" rx="16" fill="#68D8B1" stroke-width="8"/>
+<rect x="691" y="86" width="145" height="116" rx="16" fill="#0A1628" stroke-width="8"/><rect x="681" y="74" width="145" height="116" rx="16" fill="#FA795F" stroke-width="8"/>
+<path d="M565 310v100m-43 -75l86 50m-86 0l86 -50M660 310v100m-43 -75l86 50m-86 0l86 -50" fill="none" stroke="#FFFDF5" stroke-width="11"/>
+<path d="M425 132h43m-22 -22v44M732 133h43m-22 -22v44M1076 321l37 36 -37 36" fill="none" stroke="#0A1628" stroke-width="13"/>
+</g>
+</svg>

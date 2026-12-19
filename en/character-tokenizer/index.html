@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turn Hello into five numbers and back · FirstLLM</title>
+  <meta name="description" content="Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.">
+  <link rel="canonical" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:title" content="Turn Hello into five numbers and back">
+  <meta property="og:description" content="Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Turn Hello into five numbers and back">
+  <meta name="twitter:description" content="Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.", "headline": "Turn Hello into five numbers and back", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "en", "name": "Turn Hello into five numbers and back", "url": "https://llm.degismez.com/en/character-tokenizer/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/en/">Blog</a> / Chapter 08</div>
+    <h1>Turn Hello into five numbers and back</h1><p>Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">December 19, 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Individual characters line up with numbered blocks in a character vocabulary.">
+  </div>
+  <div class="copy">
+    <p>Why would the first letter of “Hello” get the number 3? It’s the first thing you see in the text, and there’s no obvious reason to skip the numbers before it. The answer depends on when you start counting.</p>
+<p>In Chapter 8, you fit a character tokenizer on <code>Hello, world!</code> before asking it to encode the shorter word <code>Hello</code>. Fitting gives every distinct character a permanent place in a table for this run. Encoding looks up places in that table, even for characters that occur several times in a row.</p>
+<h2>Give the space a seat</h2>
+<p>First, collect the distinct characters with <code>set</code>. That removes repetitions from the vocabulary, so the two consecutive letters <code>l</code> need only one entry. A set doesn’t promise the ordering we want. Sort the characters before numbering them so anyone using the same sample can reproduce the IDs.</p>
+<p>In Python’s character order, the space comes first, followed by the exclamation point and comma. Starting at zero leaves slot 3 for the capital <code>H</code>. The lowercase <code>d</code> from <code>world</code> gets slot 4, even though you won’t need it to spell <code>Hello</code>.</p>
+<pre tabindex="0"><code class="language-python">alphabet = sorted(set(&quot;Hello, world!&quot;))
+to_id = {char: i for i, char in enumerate(alphabet)}
+to_char = {i: char for char, i in to_id.items()}
+word = &quot;Hello&quot;
+ids = [to_id[char] for char in word]
+decoded = &quot;&quot;.join(to_char[i] for i in ids)
+print(len(alphabet))
+print(ids)
+print(decoded)
+assert decoded == word
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Example adapted from <cite>Build Your First LLM</cite> · Hasan Degismez</strong>
+      <p>For this example alone, copy the Python cell into a fresh notebook. For the full chapter, run Setup first. The first run may download packages, data, tokenizers and model weights. A GPU isn’t guaranteed, and calls to hosted services are optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/ch08.ipynb">Open the full chapter notebook in Colab ↗</a>
+    </aside>
+    <h2>Read the two sixes</h2>
+<p>Each 6 sends the decoder to the same entry. It visits that entry twice because the list preserves every occurrence in order. An empty separator stitches the characters together without adding spaces.</p>
+<p>The round trip proves you can recover this particular word. It doesn’t guarantee that the table can handle unseen characters. A lowercase <code>h</code> would fail the lookup.</p>
+<p>Keep the original alphabet and change only <code>word</code> to <code>&quot;well&quot;</code>. That word never appeared in the sample, but all four characters did. Expect <code>[9, 5, 6, 6]</code> and the spelling <code>well</code> on the way back.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/en/duplicate-data/">← Previous article: What does a 25% duplicate rate count?</a>
+      <a rel="next" href="/en/embedding-lookup/">Next article: Which row does a token get? →</a>
+      <a href="/en/#articles">All articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

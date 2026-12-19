@@ -1,0 +1,127 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie viel von deinem Datensatz ist doppelt? · FirstLLM</title>
+  <meta name="description" content="An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.">
+  <link rel="canonical" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/duplicate-data/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/tekrarlanan-veriler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/doppelte-daten/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/dublikaty-dannyh/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/diplotypa-dedomena/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/datos-duplicados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/donnees-en-double/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/dados-duplicados/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/duplicate-data/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/doppelte-daten/">
+  <meta property="og:title" content="Wie viel von deinem Datensatz ist doppelt?">
+  <meta property="og:description" content="An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wie viel von deinem Datensatz ist doppelt?">
+  <meta name="twitter:description" content="An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch07.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "An vier Dokumenten siehst du, wie du Wiederholungen z\u00e4hlst und warum du Training und Validierung zus\u00e4tzlich miteinander vergleichen musst.", "headline": "Wie viel von deinem Datensatz ist doppelt?", "image": "https://llm.degismez.com/assets/blog/ch07.png", "inLanguage": "de", "name": "Wie viel von deinem Datensatz ist doppelt?", "url": "https://llm.degismez.com/de/doppelte-daten/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/duplicate-data/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/tekrarlanan-veriler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/doppelte-daten/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/dublikaty-dannyh/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/diplotypa-dedomena/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/datos-duplicados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/donnees-en-double/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/dados-duplicados/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 07</div>
+    <h1>Wie viel von deinem Datensatz ist doppelt?</h1><p>An vier Dokumenten siehst du, wie du Wiederholungen zählst und warum du Training und Validierung zusätzlich miteinander vergleichen musst.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch07.png" alt="Vier Dokumentkarten, davon zwei mit demselben Muster.">
+  </div>
+  <div class="copy">
+    <p>Zwei von vier Dokumenten sind identisch. Ist nun die Hälfte deines Datensatzes überflüssig? Stell dir vor, du legst die vier Ausdrucke auf den Tisch und sollst von jedem Text genau ein Exemplar behalten. Wie viele Blätter wandern ins Altpapier?</p>
+<h2>Zähle die Exemplare, die du weglegen kannst</h2>
+<p>In Kapitel 7 berechnest du die Duplikatrate anhand von Prüfwerten für ganze Dokumente. Hier vertreten kurze Namen die Prüfwerte. Zwei Karten mit dem Namen <code>alpha</code> stehen also für denselben Text. Die Reihenfolge behalten wir bei, damit wir später genau sagen können, wo die beiden Exemplare gelandet sind.</p>
+<p>Eine Menge enthält jeden Namen nur einmal. Teile ihre Grösse durch die ursprüngliche Zahl der Dokumente. Damit hast du den Anteil berechnet, den du beim Aussortieren behalten würdest. Für die Duplikatrate brauchst du den Rest bis eins.</p>
+<pre tabindex="0"><code class="language-python">def duplicate_rate(hashes):
+    return 1 - len(set(hashes)) / len(hashes)
+
+docs = [&quot;alpha&quot;, &quot;beta&quot;, &quot;alpha&quot;, &quot;gamma&quot;]
+rate = duplicate_rate(docs)
+print(f&quot;Duplikatrate: {rate:.0%}&quot;)
+train, valid = docs[:2], docs[2:]
+print(&quot;In beiden Teilen:&quot;, sorted(set(train) &amp; set(valid)))
+assert rate == 0.25
+</code></pre>
+<pre tabindex="0"><code class="language-text">Duplikatrate: 25%
+In beiden Teilen: ['alpha']
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch07.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Eine zweite Frage an dieselben Daten</h2>
+<p>Du behältst drei Blätter und legst eines weg. Für die Auswertung deines Modells spielt es allerdings eine Rolle, wo dieses eine Blatt liegt. Im Beispiel trainierst du mit den ersten beiden Dokumenten und prüfst das Modell mit den letzten beiden. Innerhalb jedes Teils kommt jeder Name genau einmal vor. Beide Duplikatraten wären für sich genommen null.</p>
+<p>Die Schnittmenge zeigt dir das Problem: Einen der beiden Prüfungstexte hat das Modell schon beim Training gesehen. Das kann das Ergebnis der Validierung besser aussehen lassen, als es bei neuen Texten wäre. Wie stark sich der Effekt auswirkt, kannst du an der Duplikatrate nicht ablesen. Leicht umgeschriebene Kopien würde der Vergleich exakter Prüfwerte ohnehin übersehen.</p>
+<p>Vertausche in der Liste das zweite und das dritte Dokument. Jetzt liegen beide Exemplare von <code>alpha</code> im Training. Die erste Zeile bleibt bei 25 Prozent, die zweite endet mit <code>[]</code>. Die Wiederholung bleibt, die Überschneidung zwischen den beiden Teilen verschwindet.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/unbekannte-woerter/">← Vorheriger Artikel: Warum drei verschiedene Wörter dieselbe ID bekommen</a>
+      <a rel="next" href="/de/zeichen-tokenizer/">Nächster Artikel: Warum das H in «Hello» die Nummer 3 trägt →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

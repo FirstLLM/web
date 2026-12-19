@@ -1,0 +1,131 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Από το «Hello» σε πέντε αριθμούς και πάλι πίσω · FirstLLM</title>
+  <meta name="description" content="Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».">
+  <link rel="canonical" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <meta property="og:title" content="Από το «Hello» σε πέντε αριθμούς και πάλι πίσω">
+  <meta property="og:description" content="Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Από το «Hello» σε πέντε αριθμούς και πάλι πίσω">
+  <meta name="twitter:description" content="Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u03a6\u03c4\u03b9\u03ac\u03be\u03b5 \u03ad\u03bd\u03b1\u03bd tokenizer \u03bc\u03b5 \u03b4\u03ad\u03ba\u03b1 \u03c7\u03b1\u03c1\u03b1\u03ba\u03c4\u03ae\u03c1\u03b5\u03c2 \u03ba\u03b1\u03b9 \u03b4\u03b5\u03c2 \u03c0\u03ce\u03c2 \u03b8\u03b1 \u03b1\u03bd\u03b1\u03ba\u03c4\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c4\u03b7 \u03bb\u03ad\u03be\u03b7 \u00abHello\u00bb \u03b1\u03c0\u03cc \u03c4\u03b1 \u03b1\u03bd\u03b1\u03b3\u03bd\u03c9\u03c1\u03b9\u03c3\u03c4\u03b9\u03ba\u03ac \u03c4\u03b7\u03c2, \u03c7\u03c9\u03c1\u03af\u03c2 \u03bd\u03b1 \u03c7\u03b1\u03b8\u03b5\u03af \u03c4\u03bf \u03b4\u03b9\u03c0\u03bb\u03cc \u00abl\u00bb.", "headline": "\u0391\u03c0\u03cc \u03c4\u03bf \u00abHello\u00bb \u03c3\u03b5 \u03c0\u03ad\u03bd\u03c4\u03b5 \u03b1\u03c1\u03b9\u03b8\u03bc\u03bf\u03cd\u03c2 \u03ba\u03b1\u03b9 \u03c0\u03ac\u03bb\u03b9 \u03c0\u03af\u03c3\u03c9", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "el", "name": "\u0391\u03c0\u03cc \u03c4\u03bf \u00abHello\u00bb \u03c3\u03b5 \u03c0\u03ad\u03bd\u03c4\u03b5 \u03b1\u03c1\u03b9\u03b8\u03bc\u03bf\u03cd\u03c2 \u03ba\u03b1\u03b9 \u03c0\u03ac\u03bb\u03b9 \u03c0\u03af\u03c3\u03c9", "url": "https://llm.degismez.com/el/tokenizer-charaktiron/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 08</div>
+    <h1>Από το «Hello» σε πέντε αριθμούς και πάλι πίσω</h1><p>Φτιάξε έναν tokenizer με δέκα χαρακτήρες και δες πώς θα ανακτήσεις τη λέξη «Hello» από τα αναγνωριστικά της, χωρίς να χαθεί το διπλό «l».</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Χαρακτήρες και αριθμημένα πλακίδια δείχνουν πώς κάθε σύμβολο αποκτά το δικό του αναγνωριστικό.">
+  </div>
+  <div class="copy">
+    <p>Πώς γίνεται να κρατήσεις κάθε χαρακτήρα μόνο μία φορά και να μη χάσεις το δεύτερο <code>l</code> στο <code>Hello</code>; Χρειάζεται να ξεχωρίσεις δύο δουλειές. Όταν φτιάχνεις το λεξιλόγιο, θέλεις να ξέρεις ποιοι χαρακτήρες υπάρχουν στο κείμενο. Όταν κωδικοποιείς μια λέξη, σε ενδιαφέρει κάθε εμφάνιση ενός χαρακτήρα και η θέση της.</p>
+<p>Στο Κεφάλαιο 8 χτίζεις βήμα βήμα έναν tokenizer χαρακτήρων. Εδώ θα κάνεις τη διαδρομή και προς τις δύο κατευθύνσεις με δύο λεξικά της Python. Το ένα απαντά στην ερώτηση «ποιος αριθμός αντιστοιχεί σε αυτόν τον χαρακτήρα;» και το άλλο στην αντίστροφη.</p>
+<h2>Από πού προκύπτει το 3;</h2>
+<p>Για το λεξιλόγιο χρησιμοποίησε ολόκληρο το <code>Hello, world!</code>. Μέτρησε και το διάστημα μετά το κόμμα. Η <code>set</code> κρατά κάθε διαφορετικό χαρακτήρα μία φορά, αλλά δεν σου εγγυάται συγκεκριμένη σειρά. Με τη <code>sorted</code> βάζεις τους χαρακτήρες σε σταθερή σειρά με βάση τις τιμές τους στο Unicode. Έπειτα τους αριθμείς ξεκινώντας από το μηδέν.</p>
+<pre tabindex="0"><code class="language-python">chars = sorted(set(&quot;Hello, world!&quot;))
+char_to_id = {c: i for i, c in enumerate(chars)}
+id_to_char = {i: c for c, i in char_to_id.items()}
+
+word = &quot;Hello&quot;
+ids = [char_to_id[c] for c in word]
+decoded = &quot;&quot;.join(id_to_char[i] for i in ids)
+print(len(chars))
+print(ids)
+print(decoded)
+assert decoded == word
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch08.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <p>Πριν από το κεφαλαίο <code>H</code> έρχονται το διάστημα, το θαυμαστικό και το κόμμα. Έτσι εξηγείται το 3, παρόλο που το <code>H</code> είναι ο πρώτος χαρακτήρας του αρχικού κειμένου.</p>
+<h2>Γιατί βλέπεις δύο εξάρια;</h2>
+<p>Για την κωδικοποίηση διατρέχεις την ίδια τη λέξη, όχι το σύνολο των χαρακτήρων της. Συναντάς το <code>l</code> δύο φορές στη σειρά και γράφεις δύο εξάρια. Στην επιστροφή η <code>join</code> ενώνει τους χαρακτήρες χωρίς να βάζει ανάμεσά τους επιπλέον κενά.</p>
+<p>Ο έλεγχος επιβεβαιώνει ότι ανέκτησες ακριβώς τη λέξη που έδωσες. Δεν σημαίνει ότι ο tokenizer ξέρει κάθε λέξη που θα του ζητήσεις. Για παράδειγμα, το πεζό <code>h</code> λείπει από το λεξιλόγιο, οπότε η αναζήτησή του θα αποτύχει.</p>
+<p>Δοκίμασε να αλλάξεις μόνο τη λέξη προς κωδικοποίηση σε <code>Hello!</code>. Το θαυμαστικό υπάρχει ήδη στο λεξιλόγιο. Θα δεις έναν ακόμη αριθμό στο τέλος της λίστας, το 1, και θα πάρεις πίσω ολόκληρο το <code>Hello!</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/diplotypa-dedomena/">← Προηγούμενο άρθρο: Πώς μετράς τα διπλότυπα στα δεδομένα σου;</a>
+      <a rel="next" href="/el/pinakas-embeddings/">Επόμενο άρθρο: Τι βρίσκει το μοντέλο στη γραμμή 3; →</a>
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

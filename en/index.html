@@ -1,0 +1,188 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside a language model · FirstLLM</title>
+  <meta name="description" content="Run a short Python example, change one thing and predict what your model will see next.">
+  <link rel="canonical" href="https://llm.degismez.com/en/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://llm.degismez.com/en/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://llm.degismez.com/en/">
+  <meta property="og:title" content="Inside a language model">
+  <meta property="og:description" content="Run a short Python example, change one thing and predict what your model will see next.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inside a language model">
+  <meta name="twitter:description" content="Run a short Python example, change one thing and predict what your model will see next.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "author": {"@type": "Person", "name": "Hasan Degismez"}, "description": "Run a short Python example, change one thing and predict what your model will see next.", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "en", "name": "Inside a language model", "url": "https://llm.degismez.com/en/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/en/">Blog</a>
+  <a href="/en/#book">Book</a>
+  <details><summary>Languages</summary>
+    <div class="choices">
+    
+      <a href="/en/" lang="en" hreflang="en" aria-current="page">English</a>
+    
+      <a href="/tr/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<div class="spread">
+  <div class="intro"><h1>Inside a language model</h1><p>Run a short Python example, change one thing and predict what your model will see next.</p>
+    <a class="button" href="#articles">All articles ↓</a>
+  </div>
+  <aside id="book" class="book">
+  <img src="/assets/covers/en-cover.jpg" alt="Book cover: Build Your First LLM" width="800" height="1101">
+  <div><h2>Build Your First LLM</h2><strong>Hasan Degismez</strong>
+    <p>Start with a pencil and paper, build a transformer in Python and train it on Shakespeare. Then put a pretrained model to work in your own app.</p>
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM">Buy PDF and EPUB on Leanpub</a>
+      
+      <a href="https://www.amazon.de/dp/B0HW825SGR">Kindle</a>
+      <a href="https://www.amazon.de/dp/B0HW7W59NT">Paperback</a>
+      
+    </div>
+  </div>
+</aside>
+</div>
+<section id="articles">
+  <h2 class="rule">Featured article</h2>
+  
+<article class="lead">
+  <img src="/assets/blog/ch08.png" width="1200" height="630" alt="">
+  <div>
+    <div class="stamp">Chapter 08 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/character-tokenizer/">Turn Hello into five numbers and back</a></h3>
+    <p>Build a ten-character vocabulary and use two dictionaries to recover the exact spelling of Hello.</p>
+  </div>
+</article>
+
+  <div class="grid">
+    
+<article>
+  <img src="/assets/blog/ch05.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 05 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/unknown-words/">Where did three different words go?</a></h3>
+    <p>Trace four words through a Python dictionary to see exactly what survives an unknown-word lookup.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch07.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 07 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/duplicate-data/">What does a 25% duplicate rate count?</a></h3>
+    <p>Count extra copies in four documents, then check whether the repeated text crosses a train–test boundary.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch09.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 09 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/embedding-lookup/">Which row does a token get?</a></h3>
+    <p>Check a PyTorch embedding against direct indexing and see what happens when the same ID occurs twice.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch10.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 10 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/causal-attention/">Why zero won’t hide the next token</a></h3>
+    <p>Mask a four-by-four grid of equal scores and check that future positions get exactly zero attention.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch11.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 11 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/weight-tying/">One matrix, two jobs, forty weights</a></h3>
+    <p>Tie an embedding to an output layer and count the distinct parameters without changing the number of token scores.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch12.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 12 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/next-token/">Shift the targets without changing the inputs</a></h3>
+    <p>Build three next-token pairs from four IDs and mask a training label without overwriting the original sequence.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch13.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 13 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/lora-initialization/">Why a new LoRA adapter adds exactly zero</a></h3>
+    <p>Trace a rank-two adapter through its first forward pass and count all fourteen trainable scalars.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch14.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 14 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/few-shot-prompts/">Where should a few-shot prompt stop?</a></h3>
+    <p>Assemble one-example and three-example movie review prompts and check which sentiment label is left blank.</p>
+  </div>
+</article>
+
+<article>
+  <img src="/assets/blog/ch15.png" width="1200" height="630" alt="" loading="lazy">
+  <div>
+    <div class="stamp">Chapter 15 · <time datetime="2026-12-19">December 19, 2026</time></div>
+    <h3><a href="/en/overlapping-chunks/">What falls between two chunks?</a></h3>
+    <p>Slide a four-word window across eight words to see which boundary pairs survive a one-word overlap.</p>
+  </div>
+</article>
+
+  </div>
+</section>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/en/feed.xml">Atom feed</a>
+  <a href="/assets/blog/code-license.txt">Code license (MIT)</a>
+  <a href="/#translations">All book editions</a>
+</div></footer>
+</body>
+</html>

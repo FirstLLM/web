@@ -1,0 +1,136 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoRA ilk adımda çıktıyı neden değiştirmez? · FirstLLM</title>
+  <meta name="description" content="İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/lora-initialization/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/lora-baslangici/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/lora-initialisierung/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/inicializaciya-lora/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/archikopoiisi-lora/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/inicializacion-lora/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/initialisation-lora/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/inicializacao-lora/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/lora-initialization/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/lora-baslangici/">
+  <meta property="og:title" content="LoRA ilk adımda çıktıyı neden değiştirmez?">
+  <meta property="og:description" content="İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LoRA ilk adımda çıktıyı neden değiştirmez?">
+  <meta name="twitter:description" content="İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch13.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u0130ki k\u00fc\u00e7\u00fck matrisle bir LoRA adapt\u00f6r\u00fc kur ve ba\u015flang\u0131\u00e7ta katk\u0131s\u0131 s\u0131f\u0131r olan bu yolun ka\u00e7 e\u011fitilebilir a\u011f\u0131rl\u0131\u011f\u0131 bulundu\u011funu hesapla.", "headline": "LoRA ilk ad\u0131mda \u00e7\u0131kt\u0131y\u0131 neden de\u011fi\u015ftirmez?", "image": "https://llm.degismez.com/assets/blog/ch13.png", "inLanguage": "tr", "name": "LoRA ilk ad\u0131mda \u00e7\u0131kt\u0131y\u0131 neden de\u011fi\u015ftirmez?", "url": "https://llm.degismez.com/tr/lora-baslangici/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/lora-initialization/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/lora-baslangici/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/lora-initialisierung/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/inicializaciya-lora/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/archikopoiisi-lora/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/inicializacion-lora/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/initialisation-lora/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/inicializacao-lora/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 13</div>
+    <h1>LoRA ilk adımda çıktıyı neden değiştirmez?</h1><p>İki küçük matrisle bir LoRA adaptörü kur ve başlangıçta katkısı sıfır olan bu yolun kaç eğitilebilir ağırlığı bulunduğunu hesapla.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch13.png" alt="Dondurulmuş ana yola paralel uzanan dar bir kol çıkışta ana yolla birleşiyor.">
+  </div>
+  <div class="copy">
+    <p>Eğittiğin modele yeni bir katman ekledin. Henüz tek bir eğitim örneği göstermeden aynı soruyu tekrar sorduğunda modelin verdiği skorlar değişti. Bu farkın ince ayardan gelmediğini biliyorsun. Peki eklediğin ağırlıkların daha ilk anda sonucu değiştirmesini nasıl önlersin?</p>
+<p>Bölüm 13’te adım adım kurduğun <code>LoRALinear</code> katmanının iki yolunu ayrı ayrı inceleyelim. Ana yolda dört sayı alıp üç sayı veren bir doğrusal katman var. Bu küçük deneyde eski bir modeli yüklemek yerine katmanı burada oluşturup ağırlıklarını donduracaksın. Yan yolda ise aynı dört sayıyı önce ikiye indirip sonra üçe çıkaracaksın. Böylece iki yolun çıktılarını toplayabilirsin.</p>
+<h2>Yalnızca ikinci matrisi sıfırla</h2>
+<p>Ara genişliğe LoRA’nın rank değeri deniyor. İlk matrisin dört satırı ve iki sütunu var. PyTorch’un Kaiming başlatma işlevi giriş genişliğini ikinci boyuttan okuduğu için ona matrisin devriğini ver. Bu görünüm aynı belleği kullandığından rastgele değerler doğrudan ilk matrise yazılacak.</p>
+<p>İkinci matrisin bütün elemanlarını sıfırla. Yan yolun katkısını ayarlayan ölçeği bulmak için de alfa değerini ara genişliğe böl.</p>
+<pre tabindex="0"><code class="language-python">import math
+import torch
+from torch import nn
+
+base = nn.Linear(4, 3, bias=False)
+base.requires_grad_(False)
+rank, alpha = 2, 4
+A = nn.Parameter(torch.empty(4, rank))
+nn.init.kaiming_uniform_(A.T, a=math.sqrt(5))
+B = nn.Parameter(torch.zeros(rank, 3))
+x = torch.tensor([[1., 2., 3., 4.]])
+y = base(x)
+delta = (x @ A @ B) * (alpha / rank)
+print(torch.count_nonzero(delta).item())
+assert torch.equal(y + delta, y)
+params = (base.weight, A, B)
+print(sum(p.numel() for p in params if p.requires_grad))
+</code></pre>
+<pre tabindex="0"><code class="language-text">0
+14
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch13.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>Katkı yok, eğitilecek ağırlık var</h2>
+<p>İlk sayı, düzeltme vektöründe sıfırdan farklı tek bir eleman bile bulunmadığını gösteriyor. İlk çarpımdan hangi değerler çıkarsa çıksın ikinci çarpım hepsini sıfırlıyor. Ölçeğin iki olması da sonucu değiştirmiyor. İki matrisi birden sıfırlasaydın bu denetim yine geçerdi ama çarpımın her iki matrise göre gradyanı da başlangıçta sıfır olurdu. Adaptörün öğrenmeye başlaması için bu önemli bir ayrım.</p>
+<p>Parametre hesabında bir sürpriz var. İlk matriste sekiz, ikincide altı ağırlık bulunuyor. Ana katmanda ise toplam on iki ağırlık vardı. Demek ki bu boyutlarda adaptör kullanarak eğitilebilir parametre sayısını azaltmadın. Deney yalnızca başlangıç davranışını gösteriyor.</p>
+<p>Bu kez ara genişliği bire indirip alfayı sabit tut. Eğitilebilir ağırlık sayısı yediye düşecek. Ölçek iki katına çıksa bile ilk çıktı satırında yine sıfır göreceksin.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/sonraki-token/">← Önceki yazı: Hedefi değiştirince girdi neden bozuldu?</a>
+      <a rel="next" href="/tr/ornekli-istemler/">Sonraki yazı: Film yorumunu yaz, son etiketi boş bırak →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

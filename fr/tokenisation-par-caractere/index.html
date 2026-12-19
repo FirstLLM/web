@@ -1,0 +1,135 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comment retrouver « Hello » à partir de cinq nombres ? · FirstLLM</title>
+  <meta name="description" content="Construisez un segmenteur réversible et découvrez pourquoi le premier caractère de la phrase reçoit le numéro 3.">
+  <link rel="canonical" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Flux Atom" href="https://llm.degismez.com/fr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/character-tokenizer/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/karakter-tokenizer/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/zeichen-tokenizer/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/posimvolnyj-tokenizator/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/tokenizer-charaktiron/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/tokenizador-por-caracteres/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/tokenizador-de-caracteres/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/character-tokenizer/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/fr/tokenisation-par-caractere/">
+  <meta property="og:title" content="Comment retrouver « Hello » à partir de cinq nombres ?">
+  <meta property="og:description" content="Construisez un segmenteur réversible et découvrez pourquoi le premier caractère de la phrase reçoit le numéro 3.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Comment retrouver « Hello » à partir de cinq nombres ?">
+  <meta name="twitter:description" content="Construisez un segmenteur réversible et découvrez pourquoi le premier caractère de la phrase reçoit le numéro 3.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch08.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Construisez un segmenteur r\u00e9versible et d\u00e9couvrez pourquoi le premier caract\u00e8re de la phrase re\u00e7oit le num\u00e9ro 3.", "headline": "Comment retrouver \u00ab\u00a0Hello\u00a0\u00bb \u00e0 partir de cinq nombres\u202f?", "image": "https://llm.degismez.com/assets/blog/ch08.png", "inLanguage": "fr", "name": "Comment retrouver \u00ab\u00a0Hello\u00a0\u00bb \u00e0 partir de cinq nombres\u202f?", "url": "https://llm.degismez.com/fr/tokenisation-par-caractere/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/fr/">Blog</a>
+  <a href="/fr/#book">Le livre</a>
+  <details><summary>Langues</summary>
+    <div class="choices">
+    
+      <a href="/en/character-tokenizer/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/karakter-tokenizer/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/zeichen-tokenizer/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/posimvolnyj-tokenizator/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/tokenizer-charaktiron/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/tokenizador-por-caracteres/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/tokenisation-par-caractere/" lang="fr" hreflang="fr" aria-current="page">Français</a>
+    
+      <a href="/pt-br/tokenizador-de-caracteres/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/fr/">Blog</a> / Chapitre 08</div>
+    <h1>Comment retrouver « Hello » à partir de cinq nombres ?</h1><p>Construisez un segmenteur réversible et découvrez pourquoi le premier caractère de la phrase reçoit le numéro 3.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 décembre 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch08.png" alt="Des caractères correspondent à des blocs numérotés qui représentent leurs identifiants.">
+  </div>
+  <div class="copy">
+    <p>Le premier caractère de <code>Hello, world!</code> est un H. Pourquoi son identifiant ne serait-il pas zéro ? Dans le segmenteur par caractère du chapitre 8, l’ordre de lecture sert à composer la suite de jetons. Pour numéroter les caractères, vous allez employer un autre ordre. Toute la différence tient à une ligne de Python.</p>
+<h2>Dresser l’inventaire</h2>
+<p>Comptez les caractères de la phrase, en incluant la virgule, l’espace et le point d’exclamation. Vous en trouverez treize. Combien de cases faut-il réserver dans le vocabulaire ? La lettre <em>l</em> apparaît trois fois et le <em>o</em> deux fois. Une seule case par caractère distinct suffit, soit dix cases en tout.</p>
+<p>Un ensemble élimine les répétitions, mais son ordre de parcours n’est pas garanti. Triez donc les caractères avant de les numéroter. Python les classe ici selon leur point de code Unicode. L’espace arrive en tête, suivi du point d’exclamation et de la virgule. Voilà pourquoi le H majuscule occupe la quatrième case, celle de numéro 3 si vous comptez à partir de zéro.</p>
+<pre tabindex="0"><code class="language-python">texte = &quot;Hello, world!&quot;
+caracteres = sorted(set(texte))
+vers_id = {c: i for i, c in enumerate(caracteres)}
+vers_caractere = {i: c for c, i in vers_id.items()}
+
+mot = &quot;Hello&quot;
+ids = [vers_id[c] for c in mot]
+retour = &quot;&quot;.join(vers_caractere[i] for i in ids)
+print(len(caracteres))
+print(ids)
+print(retour)
+assert len(caracteres) == 10
+assert ids == [3, 5, 6, 6, 7] and retour == mot
+</code></pre>
+<pre tabindex="0"><code class="language-text">10
+[3, 5, 6, 6, 7]
+Hello
+</code></pre>
+
+    <aside class="lab">
+      <strong>Exemple adapté du livre <cite>Construisez votre premier grand modèle de langage</cite> · Hasan Degismez</strong>
+      <p>Pour essayer seulement cet exemple, copiez la cellule dans un notebook vierge. Dans le notebook complet, exécutez d’abord la cellule de configuration (Setup). La première exécution peut télécharger des dépendances et des données. Colab ne garantit pas l’accès à un GPU. Les appels à des services hébergés sont facultatifs.</p>
+      
+      <p class="preview">Le lien Colab donne un aperçu de la branche main, qui peut évoluer. Avant d’ouvrir, d’importer ou d’exécuter le notebook du livre, choisissez la fiche dont la révision correspond à la page de copyright. Suivez ses instructions pour vérifier le commit, le manifeste et l’empreinte SHA-256 du fichier téléchargé à cette révision. En cas d’écart, arrêtez-vous. <a href="https://github.com/FirstLLM/code/tree/main/releases/fr/colab-2026-12-18/">Fiche de l’édition française du 18 décembre 2026</a></p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/fr/ch08.ipynb">Ouvrir le notebook complet du chapitre dans Colab ↗</a>
+    </aside>
+    <h2>Le retour, lettre à lettre</h2>
+<p>Les deux 6 consécutifs montrent que le vocabulaire et le message obéissent à des règles différentes. Le dictionnaire ne contient qu’une entrée pour la lettre <em>l</em>. Le message, lui, la réclame deux fois. Pour décoder, relisez chaque nombre et accolez les caractères sans séparateur. S’il y avait une espace à restituer, elle aurait déjà son propre identifiant.</p>
+<p>Cet aller-retour fonctionne pour les caractères connus. Il ne vous donne aucun numéro pour le é de « Héloïse ». Et les numéros obtenus ne sont valables qu’avec ce vocabulaire précis.</p>
+<h2>Faites entrer un nouveau signe</h2>
+<p>Ajoutez un point à la fin de <code>texte</code>, sans toucher au mot à encoder. Prévoyez le résultat avant de modifier les assertions : le point se classe entre la virgule et le H. Vous compterez onze symboles et lirez <code>[4, 6, 7, 7, 8]</code>. Le mot restitué, lui, sera toujours <code>Hello</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/fr-cover.jpg" alt="Couverture du livre Construisez votre premier grand modèle de langage" width="800" height="1101">
+  <div><h2>Construisez votre premier grand modèle de langage</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-French">Acheter sur Leanpub (PDF et EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/fr/donnees-en-double/">← Article précédent: Deux exemplaires, combien de doublons ?</a>
+      <a rel="next" href="/fr/table-de-plongements/">Article suivant: Un jeton répété donne-t-il deux vecteurs identiques ? →</a>
+      <a href="/fr/#articles">Tous les articles</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/fr/feed.xml">Flux Atom</a>
+  <a href="/assets/blog/code-license.txt">Licence MIT du code uniquement</a>
+  <a href="/#translations">Toutes les éditions du livre</a>
+</div></footer>
+</body>
+</html>

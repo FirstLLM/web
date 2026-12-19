@@ -1,0 +1,147 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Was drei Filmkritiken im Prompt vormachen · FirstLLM</title>
+  <meta name="description" content="Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.">
+  <link rel="canonical" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ornekli-istemler/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/few-shot-prompts/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/primery-v-prompte/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/paradeigmata-sto-prompt/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/prompts-con-ejemplos/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prompts-avec-exemples/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/prompts-com-exemplos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/few-shot-prompts/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/few-shot-prompts/">
+  <meta property="og:title" content="Was drei Filmkritiken im Prompt vormachen">
+  <meta property="og:description" content="Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Was drei Filmkritiken im Prompt vormachen">
+  <meta name="twitter:description" content="Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch14.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.", "headline": "Was drei Filmkritiken im Prompt vormachen", "image": "https://llm.degismez.com/assets/blog/ch14.png", "inLanguage": "de", "name": "Was drei Filmkritiken im Prompt vormachen", "url": "https://llm.degismez.com/de/few-shot-prompts/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/few-shot-prompts/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ornekli-istemler/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/few-shot-prompts/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/primery-v-prompte/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/paradeigmata-sto-prompt/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/prompts-con-ejemplos/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prompts-avec-exemples/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/prompts-com-exemplos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 14</div>
+    <h1>Was drei Filmkritiken im Prompt vormachen</h1><p>Baue zwei Prompts mit derselben offenen Filmkritik und vergleiche, was ein einzelnes Beispiel vormacht und was erst drei Beispiele zeigen.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch14.png" alt="Auf drei ausgefüllte Sprechblasen folgt eine vierte mit Platz für die Antwort.">
+  </div>
+  <div class="copy">
+    <p>«Tolle Bilder, aber die Handlung war ein Rätsel.» Soll die Antwort auf diese Filmkritik aus einem Wort bestehen oder aus einer ausführlichen Begründung? Noch bevor du ein Modell fragst, kannst du prüfen, welches Antwortmuster dein Prompt tatsächlich vorgibt.</p>
+<h2>Halte die letzte Frage fest</h2>
+<p>Kapitel 14 führt das Few-Shot-Prompting anhand von Filmrezensionen ein. Dabei zeigst du an einigen gelösten Aufgaben, wie eine Antwort aussehen soll. Für diesen Versuch verwenden wir deutsche Kritiken und deutsche Kategorien. Der automatische Vergleich im Begleitnotebook erwartet dagegen die englischen Bezeichnungen. Lass sie dort stehen, wenn du später die vollständige Auswertung ausführst.</p>
+<p>Wir schreiben die Anweisung nur einmal und verwenden für beide Fassungen dieselbe offene Kritik. Der einzige Unterschied ist die Zahl der gelösten Beispiele. Achte beim Lesen besonders auf den letzten Doppelpunkt in jedem Prompt.</p>
+<pre tabindex="0"><code class="language-python">examples = [
+    (&quot;Ich würde sofort wieder reingehen.&quot;, &quot;positiv&quot;),
+    (&quot;Schade um den freien Abend.&quot;, &quot;negativ&quot;),
+    (&quot;Ganz in Ordnung, mehr auch nicht.&quot;, &quot;neutral&quot;),
+]
+review = &quot;Tolle Bilder, aber die Handlung war ein Rätsel.&quot;
+
+def prompt(n):
+    parts = [&quot;Ordne die Filmkritik ein: positiv, negativ oder neutral.&quot;]
+    for text, label in examples[:n]:
+        parts.append(f&quot;Kritik: {text}\nUrteil: {label}&quot;)
+    parts.append(f&quot;Kritik: {review}\nUrteil:&quot;)
+    return &quot;\n&quot;.join(parts)
+
+print(prompt(1), prompt(3), sep=&quot;\n\n&quot;)
+</code></pre>
+<pre tabindex="0"><code class="language-text">Ordne die Filmkritik ein: positiv, negativ oder neutral.
+Kritik: Ich würde sofort wieder reingehen.
+Urteil: positiv
+Kritik: Tolle Bilder, aber die Handlung war ein Rätsel.
+Urteil:
+
+Ordne die Filmkritik ein: positiv, negativ oder neutral.
+Kritik: Ich würde sofort wieder reingehen.
+Urteil: positiv
+Kritik: Schade um den freien Abend.
+Urteil: negativ
+Kritik: Ganz in Ordnung, mehr auch nicht.
+Urteil: neutral
+Kritik: Tolle Bilder, aber die Handlung war ein Rätsel.
+Urteil:
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch14.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Welche Entscheidung bleibt offen?</h2>
+<p>Die kurze Fassung nennt bereits alle drei Kategorien. Sie führt aber nur für ein Lob vor, wie du von einer ganzen Kritik zu einem einzelnen Wort kommst. Die längere Fassung zeigt zusätzlich, wie ein Verriss und ein verhaltenes Urteil in dasselbe Schema passen. In beiden Fällen endet der Text direkt hinter dem letzten Doppelpunkt. Keine der drei Kategorien ist dort schon eingetragen.</p>
+<p>Nun steckt in der offenen Kritik sowohl Lob als auch ein Einwand. Soll beides gleich viel zählen? Die Beispiele geben dafür noch keine eindeutige Regel vor. Selbst ein perfekt formatiertes Urteil könnte also von deiner eigenen Einschätzung abweichen.</p>
+<p>Die Zelle baut ausschliesslich Texte zusammen. Sie schickt keine Anfrage ab und sagt dir auch nicht, welche Fassung häufiger zu einem richtigen Urteil führen würde. Dafür müsstest du beide mit denselben neuen Kritiken und vorher festgelegten Antworten vergleichen.</p>
+<p>Ändere den zweiten Aufruf von <code>prompt(3)</code> auf <code>prompt(2)</code>. Im zweiten Text verschwindet das gelöste Beispiel für «neutral». Das Wort selbst bleibt in der Anweisung stehen, und die offene Kritik ist weiterhin dieselbe.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/lora-initialisierung/">← Vorheriger Artikel: Warum LoRA am Anfang genau null addiert</a>
+      <a rel="next" href="/de/ueberlappende-abschnitte/">Nächster Artikel: Was an der Grenze zwischen zwei Textabschnitten verloren geht →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

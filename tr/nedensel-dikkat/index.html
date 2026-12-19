@@ -1,0 +1,131 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dikkat maskesinde sıfır neden yetmez? · FirstLLM</title>
+  <meta name="description" content="Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.">
+  <link rel="canonical" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom akışı" href="https://llm.degismez.com/tr/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/causal-attention/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/kausale-aufmerksamkeit/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/kauzalnoe-vnimanie/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/aitiaki-prosochi/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/atencion-causal/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/attention-causale/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/atencao-causal/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/causal-attention/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/tr/nedensel-dikkat/">
+  <meta property="og:title" content="Dikkat maskesinde sıfır neden yetmez?">
+  <meta property="og:description" content="Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dikkat maskesinde sıfır neden yetmez?">
+  <meta name="twitter:description" content="Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch10.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "D\u00f6rt konumlu bir dikkat tablosunda \u00fc\u00e7\u00fcnc\u00fc sat\u0131r\u0131n a\u011f\u0131rl\u0131\u011f\u0131n\u0131 hangi \u00fc\u00e7 konumun payla\u015ft\u0131\u011f\u0131n\u0131 hesapla.", "headline": "Dikkat maskesinde s\u0131f\u0131r neden yetmez?", "image": "https://llm.degismez.com/assets/blog/ch10.png", "inLanguage": "tr", "name": "Dikkat maskesinde s\u0131f\u0131r neden yetmez?", "url": "https://llm.degismez.com/tr/nedensel-dikkat/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/tr/">Blog</a>
+  <a href="/tr/#book">Kitap</a>
+  <details><summary>Diller</summary>
+    <div class="choices">
+    
+      <a href="/en/causal-attention/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/nedensel-dikkat/" lang="tr" hreflang="tr" aria-current="page">Türkçe</a>
+    
+      <a href="/de/kausale-aufmerksamkeit/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/kauzalnoe-vnimanie/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/aitiaki-prosochi/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/atencion-causal/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/attention-causale/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/atencao-causal/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/tr/">Blog</a> / Bölüm 10</div>
+    <h1>Dikkat maskesinde sıfır neden yetmez?</h1><p>Dört konumlu bir dikkat tablosunda üçüncü satırın ağırlığını hangi üç konumun paylaştığını hesapla.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Aralık 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch10.png" alt="Dörde dört dikkat tablosunda açık hücreler her satırda bir basamak genişliyor.">
+  </div>
+  <div class="copy">
+    <p>“Yarın sabah erkenden kalkacağım” cümlesini okurken son kelimeyi elinle kapat. İlk üç kelimeye bakarak devamını tahmin edebilirsin. Peki eğitim sırasında cümlenin tamamını aynı anda verdiğin bir modelin son kelimeye bakmasını nasıl önlersin?</p>
+<p>Bölüm 10’daki nedensel maske örneğini dört konumla deneyelim. Kolaylık olsun diye her kelimeyi bir token say. Dikkat tablosunda her satır bir soru sorar: Bulunduğum konumdan hangi konumlara bakabilirim? Sütunlar da bakabileceğin yerleri gösterir. Üçüncü satırda ilk iki kelimeyi ve bulunduğun kelimeyi görmene izin var. Dördüncü kelime henüz gelecekte.</p>
+<h2>İzinleri skorlardan ayır</h2>
+<p>Satır ve sütun numaraları eşitse kendine bakıyorsun. Bunun için köşegeni açık bırak. Köşegenin altı geçmişe, üstü geleceğe karşılık gelir. <code>tril</code> ile köşegeni ve altını tutunca istediğin merdiven biçimini elde edersin.</p>
+<p>Bütün dikkat skorlarını bilerek sıfırdan başlat. Başlangıçta hiçbir konum diğerine göre daha yüksek bir skorla öne çıkmasın. Böylece üçüncü satırda göreceğin farkların tek nedeni maske olacak. İzin tablosunu <code>~</code> ile tersine çevirip yalnızca yasaklı konumlardaki skorları eksi sonsuzla değiştir. Ardından her satırı kendi içinde ağırlıklara dönüştür.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+scores = torch.zeros(4, 4)
+allowed = torch.tril(torch.ones(4, 4, dtype=torch.bool))
+masked = scores.masked_fill(~allowed, -torch.inf)
+weights = masked.softmax(dim=-1)
+expected = torch.tensor([1/3, 1/3, 1/3, 0.0])
+assert torch.allclose(weights[2], expected)
+assert torch.count_nonzero(weights.triu(1)) == 0
+assert torch.allclose(weights.sum(-1), torch.ones(4))
+print([round(x, 4) for x in weights[2].tolist()])
+print(weights.sum(-1).tolist())
+</code></pre>
+<pre tabindex="0"><code class="language-text">[0.3333, 0.3333, 0.3333, 0.0]
+[1.0, 1.0, 1.0, 1.0]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Örneğin uyarlandığı kitap: <cite>İlk Dil Modelinizi Oluşturun</cite> · Hasan Degismez</strong>
+      <p>Yalnızca bu örneği denemek için kodu yeni bir not defterinde tek bir hücreye kopyala. Bölümün tamamını çalıştıracaksan önce kurulum (Setup) hücresini çalıştır. İlk çalıştırmada paketler ve veriler indirilebilir. Colab’da GPU her zaman bulunmayabilir. Bulut hizmetlerine istek göndermek isteğe bağlıdır.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/tr/ch10.ipynb">Bölümün tam not defterini Colab’da aç ↗</a>
+    </aside>
+    <h2>Sıfır skorun da payı var</h2>
+<p>Softmax hesabında her skorun üstel değerini tüm üstel değerlerin toplamına bölersin. Sıfır için sonuç birdir. Yasaklı yere sıfır yazsaydın üçüncü satırda dört konumun her biri dörtte bir pay alırdı. Eksi sonsuz kullandığında ise son konumun payı sıfıra düşer. Kalan üç eşit skorun her birine üçte bir düşer. Ekrandaki yuvarlama yalnızca ilk çıktı satırına uygulanıyor.</p>
+<p>Gerçek bir dikkat katmanında izin verilen skorların birbirine eşit olması gerekmez. Bu nedenle her satırın toplamını denetlemekle yetinme. Geleceğe hiç pay gitmediğini de ayrıca denetle. Yanlış taraftaki konumları kapatsan bile toplamlar bir çıkabilir.</p>
+<p>Son olarak maskeyi uygulamadan önce <code>scores[2, 3] = 100</code> satırını ekle. Dördüncü kelimeye çok yüksek bir skor verdin. Yine de maske o skoru sileceği için iki çıktı satırı da değişmeyecek.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/tr-cover.jpg" alt="Kitap kapağı: İlk Dil Modelinizi Oluşturun" width="800" height="1101">
+  <div><h2>İlk Dil Modelinizi Oluşturun</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Turkish">Leanpub’dan satın al (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/tr/embedding-tablosu/">← Önceki yazı: Gömme tablosunda aynı satırı iki kez seçersen</a>
+      <a rel="next" href="/tr/agirlik-paylasimi/">Sonraki yazı: İki katman, tek ağırlık matrisi →</a>
+      <a href="/tr/#articles">Tüm yazılar</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/tr/feed.xml">Atom akışı</a>
+  <a href="/assets/blog/code-license.txt">Kod örneklerinin lisansı</a>
+  <a href="/#translations">Kitabın tüm dil seçenekleri</a>
+</div></footer>
+</body>
+</html>

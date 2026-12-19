@@ -1,0 +1,130 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vier Tokens, drei Vorhersagen und eine nötige Kopie · FirstLLM</title>
+  <meta name="description" content="Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.">
+  <link rel="canonical" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom-Feed" href="https://llm.degismez.com/de/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/next-token/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/sonraki-token/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/naechstes-token/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/sleduyushchij-token/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epomeno-token/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/siguiente-token/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/prochain-token/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/proximo-token/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/next-token/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/de/naechstes-token/">
+  <meta property="og:title" content="Vier Tokens, drei Vorhersagen und eine nötige Kopie">
+  <meta property="og:description" content="Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vier Tokens, drei Vorhersagen und eine nötige Kopie">
+  <meta name="twitter:description" content="Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch12.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "Verschiebe die Zielwerte um eine Stelle und pr\u00fcfe, warum das Maskieren eines Ziels sonst auch deine Eingabe ver\u00e4ndert.", "headline": "Vier Tokens, drei Vorhersagen und eine n\u00f6tige Kopie", "image": "https://llm.degismez.com/assets/blog/ch12.png", "inLanguage": "de", "name": "Vier Tokens, drei Vorhersagen und eine n\u00f6tige Kopie", "url": "https://llm.degismez.com/de/naechstes-token/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/de/">Blog</a>
+  <a href="/de/#book">Buch</a>
+  <details><summary>Sprachen</summary>
+    <div class="choices">
+    
+      <a href="/en/next-token/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/sonraki-token/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/naechstes-token/" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+    
+      <a href="/ru/sleduyushchij-token/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epomeno-token/" lang="el" hreflang="el">Ελληνικά</a>
+    
+      <a href="/es/siguiente-token/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/prochain-token/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/proximo-token/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/de/">Blog</a> / Kapitel 12</div>
+    <h1>Vier Tokens, drei Vorhersagen und eine nötige Kopie</h1><p>Verschiebe die Zielwerte um eine Stelle und prüfe, warum das Maskieren eines Ziels sonst auch deine Eingabe verändert.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19. Dezember 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch12.png" alt="Zwei Streifen mit Tokens sind um eine Stelle gegeneinander verschoben.">
+  </div>
+  <div class="copy">
+    <p>Du markierst einen Zielwert, den dein Modell beim Training ignorieren soll. Kurz darauf beschwert sich die Embedding-Schicht über eine ungültige Token-ID. Wie ist die Markierung aus den Zielen in die Eingabe geraten?</p>
+<h2>Aus einer Folge werden zwei</h2>
+<p>Für die Übung aus Kapitel 12 nehmen wir vier IDs. Nach der Zehn soll das Modell die Zwanzig vorhersagen. Hat es die Zehn und die Zwanzig gesehen, ist die Dreissig an der Reihe. Danach fehlt nur noch die Vierzig. Für eine vierte Vorhersage gibt es in diesem Ausschnitt keine Lösung mehr.</p>
+<p>Schreib die vier Zahlen in eine Zeile und decke die letzte ab. Was sichtbar bleibt, ist die Eingabefolge. Deckst du stattdessen die erste Zahl ab, siehst du die drei zugehörigen Ziele. In PyTorch steht der Doppelpunkt vor dem Komma für alle Zeilen des Stapels. Hier besteht der Stapel aus einer einzigen Zeile.</p>
+<pre tabindex="0"><code class="language-python">import torch
+
+ids = torch.tensor([[10, 20, 30, 40]])
+inputs = ids[:, :-1]
+targets = ids[:, 1:].clone()
+print(&quot;Eingabe:&quot;, inputs.tolist())
+print(&quot;Ziele:&quot;, targets.tolist())
+targets[0, 0] = -100
+print(&quot;Maskierte Ziele:&quot;, targets.tolist())
+assert ids.tolist() == [[10, 20, 30, 40]]
+</code></pre>
+<pre tabindex="0"><code class="language-text">Eingabe: [[10, 20, 30]]
+Ziele: [[20, 30, 40]]
+Maskierte Ziele: [[-100, 30, 40]]
+</code></pre>
+
+    <aside class="lab">
+      <strong>Beispiel in Anlehnung an <cite>Baue dein erstes Sprachmodell</cite> · Hasan Degismez</strong>
+      <p>Für dieses Beispiel genügt es, die einzelne Python-Zelle in ein neues Notebook zu kopieren. Der Link öffnet das vollständige Begleitnotebook zum Kapitel. Führe dort zuerst die Setup-Zelle aus. Beim ersten Lauf können Pakete, Daten und Modellgewichte heruntergeladen werden. Eine kostenlose GPU ist nicht garantiert. Anfragen an externe Modelldienste sind optional.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/de/ch12.ipynb">Vollständiges Kapitel in Colab öffnen ↗</a>
+    </aside>
+    <h2>Die Zwanzig hat zwei Rollen</h2>
+<p>Das erste Ziel ist zugleich die zweite Eingabe. Beide Ausschnitte wären ohne die Kopie nur verschiedene Ansichten desselben Speichers. Mit <code>clone()</code> bekommt die Zielfolge ihren eigenen Speicher. Du kannst ihren ersten Wert überschreiben, ohne die Zwanzig im Original anzutasten.</p>
+<p>Bei der Kreuzentropie in PyTorch ist <code>-100</code> standardmässig der Zielwert, den die Verlustfunktion ignoriert. Hier markieren wir die erste Stelle nur zur Probe. Im Kapitel entscheidest du anhand einer Maske, welche Stellen zum Auffüllen kürzerer Folgen dienen. Allein an der ID kannst du das nicht zuverlässig erkennen, wenn dasselbe Token auch ein echtes Satzende kennzeichnet.</p>
+<p>Die Zelle bereitet nur die Daten vor. Dass eine Vorhersage keine späteren Eingaben sehen darf, stellt im Transformer die kausale Maske sicher.</p>
+<p>Lass beim nächsten Durchlauf <code>clone()</code> samt vorangestelltem Punkt weg. Die drei gedruckten Zeilen werden genauso aussehen wie zuvor. Trotzdem wird die letzte Prüfung fehlschlagen: Im Original steht jetzt an zweiter Stelle <code>-100</code> statt <code>20</code>.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/de-cover.jpg" alt="Buchcover: Baue dein erstes Sprachmodell" width="800" height="1101">
+  <div><h2>Baue dein erstes Sprachmodell</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-German">Bei Leanpub kaufen (PDF und EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/de/geteilte-gewichte/">← Vorheriger Artikel: Eine Gewichtsmatrix für Eingabe und Ausgabe</a>
+      <a rel="next" href="/de/lora-initialisierung/">Nächster Artikel: Warum LoRA am Anfang genau null addiert →</a>
+      <a href="/de/#articles">Alle Artikel</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/de/feed.xml">Atom-Feed</a>
+  <a href="/assets/blog/code-license.txt">MIT-Lizenz für die Codebeispiele</a>
+  <a href="/#translations">Alle Sprachausgaben</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+
+<!doctype html>
+<!-- FirstLLM magazine -->
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Όταν μια απάντηση κόβεται στα δύο · FirstLLM</title>
+  <meta name="description" content="Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.">
+  <link rel="canonical" href="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/blog/magazine.css">
+  <link rel="alternate" type="application/atom+xml" title="Ροή Atom" href="https://llm.degismez.com/el/feed.xml">
+  <link rel="alternate" hreflang="en" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <link rel="alternate" hreflang="tr" href="https://llm.degismez.com/tr/ortusen-parcalar/">
+  <link rel="alternate" hreflang="de" href="https://llm.degismez.com/de/ueberlappende-abschnitte/">
+  <link rel="alternate" hreflang="ru" href="https://llm.degismez.com/ru/perekrytie-fragmentov/">
+  <link rel="alternate" hreflang="el" href="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <link rel="alternate" hreflang="es" href="https://llm.degismez.com/es/fragmentos-solapados/">
+  <link rel="alternate" hreflang="fr" href="https://llm.degismez.com/fr/chevauchement-des-segments/">
+  <link rel="alternate" hreflang="pt-BR" href="https://llm.degismez.com/pt-br/trechos-sobrepostos/">
+  <link rel="alternate" hreflang="x-default" href="https://llm.degismez.com/en/overlapping-chunks/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://llm.degismez.com/el/epikalypsi-tmimaton/">
+  <meta property="og:title" content="Όταν μια απάντηση κόβεται στα δύο">
+  <meta property="og:description" content="Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.">
+  <meta property="og:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Όταν μια απάντηση κόβεται στα δύο">
+  <meta name="twitter:description" content="Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.">
+  <meta name="twitter:image" content="https://llm.degismez.com/assets/blog/ch15.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "Hasan Degismez"}, "datePublished": "2026-12-19", "description": "\u03a7\u03ce\u03c1\u03b9\u03c3\u03b5 \u03bf\u03ba\u03c4\u03ce \u03bb\u03ad\u03be\u03b5\u03b9\u03c2 \u03c3\u03b5 \u03b1\u03c0\u03bf\u03c3\u03c0\u03ac\u03c3\u03bc\u03b1\u03c4\u03b1 \u03c4\u03c9\u03bd \u03c4\u03b5\u03c3\u03c3\u03ac\u03c1\u03c9\u03bd \u03ba\u03b1\u03b9 \u03b4\u03b5\u03c2 \u03c0\u03bf\u03b9\u03b1 \u03b6\u03b5\u03c5\u03b3\u03ac\u03c1\u03b9\u03b1 \u03bb\u03ad\u03be\u03b5\u03c9\u03bd \u03bc\u03ad\u03bd\u03bf\u03c5\u03bd \u03bc\u03b1\u03b6\u03af \u03b1\u03bd \u03b5\u03c0\u03b1\u03bd\u03b1\u03bb\u03ac\u03b2\u03b5\u03b9\u03c2 \u03bc\u03af\u03b1 \u03bb\u03ad\u03be\u03b7 \u03c3\u03b5 \u03ba\u03ac\u03b8\u03b5 \u03cc\u03c1\u03b9\u03bf.", "headline": "\u038c\u03c4\u03b1\u03bd \u03bc\u03b9\u03b1 \u03b1\u03c0\u03ac\u03bd\u03c4\u03b7\u03c3\u03b7 \u03ba\u03cc\u03b2\u03b5\u03c4\u03b1\u03b9 \u03c3\u03c4\u03b1 \u03b4\u03cd\u03bf", "image": "https://llm.degismez.com/assets/blog/ch15.png", "inLanguage": "el", "name": "\u038c\u03c4\u03b1\u03bd \u03bc\u03b9\u03b1 \u03b1\u03c0\u03ac\u03bd\u03c4\u03b7\u03c3\u03b7 \u03ba\u03cc\u03b2\u03b5\u03c4\u03b1\u03b9 \u03c3\u03c4\u03b1 \u03b4\u03cd\u03bf", "url": "https://llm.degismez.com/el/epikalypsi-tmimaton/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header><nav class="frame bar">
+  <a class="brand" href="/">FirstLLM</a>
+  <a href="/el/">Ιστολόγιο</a>
+  <a href="/el/#book">Βιβλίο</a>
+  <details><summary>Γλώσσες</summary>
+    <div class="choices">
+    
+      <a href="/en/overlapping-chunks/" lang="en" hreflang="en">English</a>
+    
+      <a href="/tr/ortusen-parcalar/" lang="tr" hreflang="tr">Türkçe</a>
+    
+      <a href="/de/ueberlappende-abschnitte/" lang="de" hreflang="de">Deutsch</a>
+    
+      <a href="/ru/perekrytie-fragmentov/" lang="ru" hreflang="ru">Русский</a>
+    
+      <a href="/el/epikalypsi-tmimaton/" lang="el" hreflang="el" aria-current="page">Ελληνικά</a>
+    
+      <a href="/es/fragmentos-solapados/" lang="es" hreflang="es">Español</a>
+    
+      <a href="/fr/chevauchement-des-segments/" lang="fr" hreflang="fr">Français</a>
+    
+      <a href="/pt-br/trechos-sobrepostos/" lang="pt-BR" hreflang="pt-BR">Português do Brasil</a>
+    
+    </div>
+  </details>
+</nav></header>
+<main class="frame" id="main">
+<article class="story">
+  <div class="opening">
+    <div class="stamp"><a href="/el/">Ιστολόγιο</a> / Κεφάλαιο 15</div>
+    <h1>Όταν μια απάντηση κόβεται στα δύο</h1><p>Χώρισε οκτώ λέξεις σε αποσπάσματα των τεσσάρων και δες ποια ζευγάρια λέξεων μένουν μαζί αν επαναλάβεις μία λέξη σε κάθε όριο.</p>
+    <strong>Hasan Degismez</strong> · <time datetime="2026-12-19">19 Δεκεμβρίου 2026</time>
+    <img width="1200" height="630" src="/assets/blog/ch15.png" alt="Λωρίδες κειμένου με κοινά σημάδια στα σημεία όπου επικαλύπτονται διαδοχικά αποσπάσματα.">
+  </div>
+  <div class="copy">
+    <p>Ψάχνεις σε ένα εγχειρίδιο πότε λήγει μια προθεσμία. Η αναζήτηση επιστρέφει το απόσπασμα «Η αίτηση υποβάλλεται μέχρι». Το επόμενο αρχίζει με τη φράση «την Παρασκευή στις δώδεκα». Πώς θα μπορούσες να κρατήσεις το «μέχρι» μαζί με την πληροφορία που το συμπληρώνει;</p>
+<p>Στο Κεφάλαιο 15 φτιάχνεις μια εφαρμογή παραγωγής με υποβοήθηση ανάκτησης (RAG). Πριν υποβάλεις την ερώτησή σου στο γλωσσικό μοντέλο, αναζητάς σχετικά αποσπάσματα και τα προσθέτεις στην προτροπή. Ο τρόπος που χωρίζεις το έγγραφο καθορίζει ποια κομμάτια της απάντησης μπορείς να ανακτήσεις μαζί.</p>
+<h2>Πού αρχίζει το επόμενο απόσπασμα;</h2>
+<p>Αντικατάστησε τις οκτώ λέξεις του εγχειριδίου με οκτώ γράμματα για να βλέπεις καθαρά τα όρια. Το <code>D</code> είναι το «μέχρι» και το <code>E</code> είναι το «την». Πάρε κάθε φορά το πολύ τέσσερις λέξεις. Χωρίς επικάλυψη προχωράς κατά τέσσερις θέσεις. Για να κρατήσεις μία κοινή λέξη, προχωράς μόνο κατά τρεις.</p>
+<pre tabindex="0"><code class="language-python">words = &quot;A B C D E F G H&quot;.split()
+
+def chunks(overlap):
+    size = 4
+    assert 0 &lt;= overlap &lt; size
+    for start in range(0, len(words), size - overlap):
+        yield &quot; &quot;.join(words[start:start + size])
+
+print(&quot; / &quot;.join(chunks(0)))
+print(&quot; / &quot;.join(chunks(1)))
+</code></pre>
+<pre tabindex="0"><code class="language-text">A B C D / E F G H
+A B C D / D E F G / G H
+</code></pre>
+
+    <aside class="lab">
+      <strong>Διασκευή παραδείγματος από το βιβλίο <cite>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</cite> · Hasan Degismez</strong>
+      <p>Για να δοκιμάσεις μόνο το παράδειγμα, αντίγραψε το αυτοτελές κελί σε νέο notebook. Ο σύνδεσμος ανοίγει το συνοδευτικό notebook ολόκληρου του κεφαλαίου. Έλεγξε πρώτα τις ρυθμίσεις στην ενότητα Setup και εκτέλεσε τα κελιά της με τη σειρά. Την πρώτη φορά μπορεί να χρειαστεί να κατέβουν πακέτα και δεδομένα. Το Colab δεν εγγυάται πρόσβαση σε GPU. Οι κλήσεις σε εξωτερικούς παρόχους είναι προαιρετικές.</p>
+      
+      <a class="button" href="https://colab.research.google.com/github/FirstLLM/code/blob/main/notebooks/el/ch15.ipynb">Άνοιξε ολόκληρο το κεφάλαιο στο Colab ↗</a>
+    </aside>
+    <p>Στην πρώτη γραμμή κανένα απόσπασμα δεν περιέχει μαζί το <code>D</code> και το <code>E</code>. Στη δεύτερη τα βρίσκεις δίπλα δίπλα στην αρχή του μεσαίου αποσπάσματος. Πρόσεξε όμως τι συνέβη στο τέλος: η ώρα, το <code>H</code>, έμεινε έξω από το μεσαίο απόσπασμα. Η επικάλυψη βοηθά να μη χαθεί η σύνδεση στα όρια, αλλά δεν εγγυάται ότι θα χωρέσει όλη η απάντηση.</p>
+<h2>Ποια μονάδα μετράς;</h2>
+<p>Εδώ η <code>split()</code> ξεχωρίζει λέξεις με βάση τα κενά. Ο κωδικοποιητής που μετατρέπει κάθε απόσπασμα σε διάνυσμα έχει όριο σε token. Ακόμη και μία λέξη μπορεί να αντιστοιχεί σε πολλά token. Για να μη χαθεί το τέλος ενός μεγάλου αποσπάσματος, μέτρησέ το με τον tokenizer του κωδικοποιητή και άφησε χώρο για τα ειδικά token που προσθέτει.</p>
+<p>Δοκίμασε να αλλάξεις το μέγεθος του παραθύρου από τέσσερις λέξεις σε πέντε. Με επικάλυψη μίας λέξης θα πάρεις <code>A B C D E / E F G H</code>. Το πρώτο απόσπασμα θα περιέχει πια το ζευγάρι που σε ενδιέφερε και στο δεύτερο θα βρίσκεις μαζί την ημέρα και την ώρα.</p>
+
+    <aside id="book" class="book compact">
+  <img src="/assets/covers/el-cover.jpg" alt="Εξώφυλλο του βιβλίου Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο" width="800" height="1101">
+  <div><h2>Φτιάξε το πρώτο σου μεγάλο γλωσσικό μοντέλο</h2><strong>Hasan Degismez</strong>
+    
+    <div class="actions">
+      <a class="button" href="https://leanpub.com/FirstLLM-Greek">Αγόρασε το βιβλίο στο Leanpub (PDF/EPUB)</a>
+      
+    </div>
+  </div>
+</aside>
+    <nav class="series">
+      <a rel="prev" href="/el/paradeigmata-sto-prompt/">← Προηγούμενο άρθρο: Μία κριτική χωρίς απάντηση</a>
+      
+      <a href="/el/#articles">Όλα τα άρθρα</a>
+    </nav>
+  </div>
+</article>
+</main>
+<footer><div class="frame bar">
+  <strong>Hasan Degismez</strong>
+  <a href="/el/feed.xml">Ροή Atom</a>
+  <a href="/assets/blog/code-license.txt">Άδεια χρήσης του κώδικα</a>
+  <a href="/#translations">Όλες οι εκδόσεις του βιβλίου</a>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% macro card(item, lead=false) %}
+<article{% if lead %} class="lead"{% endif %}>
+  <img src="{{ item.image }}" width="1200" height="630" alt=""{% if not lead %} loading="lazy"{% endif %}>
+  <div>
+    <div class="stamp">{{ ui.chapter }} {{ item.number }} · <time datetime="{{ item.published }}">{{ item.display }}</time></div>
+    <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+    <p>{{ item.summary }}</p>
+  </div>
+</article>
+{% endmacro %}
+{% block content %}
+<div class="spread">
+  <div class="intro"><h1>{{ ui.headline }}</h1><p>{{ ui.promise }}</p>
+    <a class="button" href="#articles">{{ ui.articles }} ↓</a>
+  </div>
+  {{ book() }}
+</div>
+<section id="articles">
+  <h2 class="rule">{{ ui.featured }}</h2>
+  {{ card(feature, true) }}
+  <div class="grid">
+    {% for item in stories if item.number != '08' %}{{ card(item) }}{% endfor %}
+  </div>
+</section>
+{% endblock %}
